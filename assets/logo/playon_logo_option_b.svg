@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="100%" height="100%">
+  <!-- Option B: Bold 1:1 Visual Weight Balance with Sculpted 'ㅗ' Geometry -->
+  <defs>
+    <linearGradient id="purpleGradientB" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9658D4"/>
+      <stop offset="100%" stop-color="#7542B8"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .symbol-stroke { stroke: #211936; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  </style>
+
+  <g transform="translate(40, 30)">
+    <!-- Play Icon Symbol -->
+    <path d="M 30,75 L 30,185" class="symbol-stroke" />
+    <path d="M 125,40 L 195,80 L 195,180 L 125,220 L 70,185" class="symbol-stroke" />
+    <path d="M 70,75 L 125,40" class="symbol-stroke" />
+    <path d="M 105,95 L 155,130 L 105,165 Z" fill="url(#purpleGradientB)" rx="4" />
+    
+    <!-- P -->
+    <g transform="translate(240, 0)">
+      <path d="M 25,50 L 25,210" stroke="#211936" stroke-width="44" stroke-linecap="round" />
+      <path d="M 25,50 L 80,50 C 120,50 145,72 145,102 C 145,132 120,154 80,154 L 25,154" fill="none" stroke="#211936" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- L -->
+    <g transform="translate(415, 0)">
+      <path d="M 25,50 L 25,190 C 25,202 34,210 46,210 L 125,210" fill="none" stroke="#211936" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- A -->
+    <g transform="translate(565, 0)">
+      <path d="M 20,210 L 75,50 C 78,42 88,42 91,50 L 146,210" fill="none" stroke="#211936" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 45,150 L 121,150" stroke="#211936" stroke-width="38" stroke-linecap="round" />
+    </g>
+
+    <!-- Y -->
+    <g transform="translate(735, 0)">
+      <path d="M 20,50 L 75,130 L 130,50" fill="none" stroke="#211936" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 75,130 L 75,210" stroke="#211936" stroke-width="42" stroke-linecap="round" />
+    </g>
+
+    <!-- 온 (Option B: Bold 1:1 Visual Weight & Sculpted Geometric 'ㅗ') -->
+    <g transform="translate(895, 0)">
+      <!-- 초성 ㅇ : Bold Outer Ring (Stroke 36px) -->
+      <circle cx="65" cy="78" r="37" fill="none" stroke="#211936" stroke-width="34" />
+      <!-- 중앙 악센트 코어 (Purple) -->
+      <circle cx="65" cy="78" r="14" fill="#7542B8" />
+      <!-- 중성 ㅗ : 굵고 단단한 수직 기둥 (Stroke 34px, 114 -> 150) -->
+      <path d="M 65,114 L 65,150" stroke="#211936" stroke-width="32" stroke-linecap="round" />
+      <!-- 중성 ㅗ : 수평 가로선 (Stroke 32px) -->
+      <path d="M 12,152 L 118,152" stroke="#211936" stroke-width="32" stroke-linecap="round" />
+      <!-- 종성 ㄴ : 완벽한 수평 베이스라인 y=210 일치 (Stroke 34px) -->
+      <path d="M 20,178 L 20,210 L 112,210" fill="none" stroke="#211936" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>
+

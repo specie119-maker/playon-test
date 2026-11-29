@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI CALL 서비스 (Pickle AI 안심 안부전화) - PLAY온</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary": "#787774",
+            "on-surface": "#37352F",
+            "primary": "#0F766E"
+          },
+          fontFamily: {
+            sans: ["Pretendard", "Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  </style>
+</head>
+<body class="bg-[#ffffff] font-sans text-on-surface antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Header Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#e9e9e7]">
+    <div class="h-14 max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="flex items-center group cursor-pointer">
+          <img src="assets/logo/playon_logo_header.png" alt="PLAY온 공식 로고"
+            class="h-8 sm:h-9 w-auto object-contain hover:opacity-90 transition-opacity" />
+        </a>
+        <nav class="hidden md:flex items-center gap-5 text-sm">
+          <a href="index.html" class="text-[#787774] hover:text-black transition-colors">홈으로</a>
+          <a href="index.html#forms" class="text-[#787774] hover:text-black transition-colors">일지·서식</a>
+          <a href="ai-call.html" class="text-black font-bold flex items-center gap-1 border-b-2 border-[#0F766E] pb-0.5">
+            <span>AI CALL 서비스</span>
+            <span class="text-[9px] px-1.5 py-0.2 rounded bg-blue-100 text-blue-900 font-bold">Pickle 연동</span>
+          </a>
+          <a href="index.html#motion" class="text-[#787774] hover:text-black transition-colors">홍보콘텐츠</a>
+          <a href="motion_studio.html" class="text-[#787774] hover:text-black transition-colors flex items-center gap-1">
+            <span>모션 스튜디오</span>
+            <span class="text-[9px] px-1 py-0.2 rounded bg-violet-100 text-violet-800 font-bold">NEW</span>
+          </a>
+          <a href="index.html#sound" class="text-[#787774] hover:text-black transition-colors">효과음</a>
+          <a href="index.html#workbook" class="text-[#787774] hover:text-black transition-colors">인지 워크북</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-xs px-3.5 py-1.5 rounded-lg border border-[#e9e9e7] bg-[#f7f7f5] hover:bg-[#efefed] flex items-center gap-1.5 font-medium text-gray-800 transition-colors">
+          <span class="material-symbols-outlined text-[16px]">home</span>
+          <span>PLAY온 메인으로</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full pt-16 flex-1 max-w-5xl mx-auto px-4 md:px-6 py-6 flex flex-col gap-6">
+    
+    <!-- Breadcrumb & Header -->
+    <div class="flex flex-col gap-1">
+      <div class="flex items-center gap-1.5 text-xs text-[#787774]">
+        <a href="index.html" class="hover:underline">PLAY온 홈</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span class="text-black font-semibold">AI CALL 서비스</span>
+        <span class="ml-auto inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-blue-900">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+          Pickle AI 안심 안부전화 OS
+        </span>
+      </div>
+
+      <div class="flex items-start justify-between mt-2">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight text-[#37352F] flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[26px]">phone_in_talk</span>
+            </span>
+            <span>AI CALL 서비스 (안심 케어콜)</span>
+          </h1>
+          <p class="text-xs text-[#787774] mt-1 pl-0.5">
+            장기요양기관 전용 안부 확인, 복약 알림, 영양 섭취 점검 및 보호자 안심 리포트 자동 발신 시스템 (Pickle AI 연동)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Status Banner (Honest Stage Notice) -->
+    <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-900 flex items-start gap-3 text-xs shadow-xs">
+      <span class="material-symbols-outlined text-[20px] text-amber-700 mt-0.5 shrink-0">info</span>
+      <div class="space-y-0.5">
+        <p class="font-bold text-xs text-amber-950">현재 STEP 01 로컬 UI 검증 단계입니다.</p>
+        <p class="text-[11px] text-amber-800 leading-relaxed">
+          실제 수급자 번호로의 전화 발신 기능은 개인정보 보호 및 통신사 전용선 계약 체결 후 정식 연동됩니다. 현재 화면에서는 시나리오 프리셋 설정 및 관제 UI를 검증할 수 있습니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- Scenario Setup Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      
+      <!-- Scenario 1: 일일 안부 -->
+      <div class="p-4 rounded-xl border border-[#e9e9e7] bg-[#f7f7f5] flex flex-col justify-between gap-3 hover:border-blue-200 transition-colors">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-900">시나리오 A</span>
+            <span class="text-[11px] text-[#787774]">매일 오전 09:30</span>
+          </div>
+          <h3 class="text-sm font-bold text-[#37352F]">아침 기상 및 건강 안부</h3>
+          <p class="text-xs text-[#787774] mt-1.5 leading-relaxed">
+            "어르신 좋은 아침입니다. 밤새 불편하신 곳은 없으셨나요? 식사는 맛있게 드셨어요?"
+          </p>
+        </div>
+        <button data-ready="false" data-feature-name="아침 기상 안부콜 발신" class="w-full py-2 bg-white border border-[#e9e9e7] hover:bg-[#efefed] rounded-lg text-xs font-medium text-black transition-colors cursor-pointer">
+          시나리오 적용 (준비중)
+        </button>
+      </div>
+
+      <!-- Scenario 2: 복약 알림 -->
+      <div class="p-4 rounded-xl border border-[#e9e9e7] bg-[#f7f7f5] flex flex-col justify-between gap-3 hover:border-emerald-200 transition-colors">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">시나리오 B</span>
+            <span class="text-[11px] text-[#787774]">매일 오후 13:00</span>
+          </div>
+          <h3 class="text-sm font-bold text-[#37352F]">점심 식후 복약 체크</h3>
+          <p class="text-xs text-[#787774] mt-1.5 leading-relaxed">
+            "어르신, 점심 혈압약과 당뇨약 잊지 않고 챙겨 드셨나요? 물 충분히 드셨는지 확인 부탁드립니다."
+          </p>
+        </div>
+        <button data-ready="false" data-feature-name="복약 체크 안부콜 발신" class="w-full py-2 bg-white border border-[#e9e9e7] hover:bg-[#efefed] rounded-lg text-xs font-medium text-black transition-colors cursor-pointer">
+          시나리오 적용 (준비중)
+        </button>
+      </div>
+
+      <!-- Scenario 3: 주말 보호자 안심 -->
+      <div class="p-4 rounded-xl border border-[#e9e9e7] bg-[#f7f7f5] flex flex-col justify-between gap-3 hover:border-purple-200 transition-colors">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-900">시나리오 C</span>
+            <span class="text-[11px] text-[#787774]">매주 금요일 16:00</span>
+          </div>
+          <h3 class="text-sm font-bold text-[#37352F]">주말 활동 및 보호자 알림</h3>
+          <p class="text-xs text-[#787774] mt-1.5 leading-relaxed">
+            "이번 주 신체활동과 인지프로그램을 모두 훌륭히 마치셨습니다. 주말 동안 편안히 쉬시고 월요일에 뵙겠습니다."
+          </p>
+        </div>
+        <button data-ready="false" data-feature-name="주말 알림 안부콜 발신" class="w-full py-2 bg-white border border-[#e9e9e7] hover:bg-[#efefed] rounded-lg text-xs font-medium text-black transition-colors cursor-pointer">
+          시나리오 적용 (준비중)
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Call Log & Recipient Management Table -->
+    <section class="p-5 rounded-xl bg-white border border-[#e9e9e7] shadow-sm flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-[#e9e9e7] pb-3">
+        <div>
+          <h3 class="text-sm font-bold text-[#37352F]">수급자 안부전화 발신 명단 및 통화 분석 리포트</h3>
+          <span class="text-xs text-[#787774]">총 45명 등록 · 오늘 42건 완료 · 특이사항 1건</span>
+        </div>
+        <button data-ready="false" data-feature-name="수급자 신규 등록 및 발신 예약" class="px-3 py-1.5 rounded bg-[#37352F] hover:bg-[#201f1d] text-white text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[15px]">add</span>
+          <span>신규 수급자 등록 (준비중)</span>
+        </button>
+      </div>
+
+      <!-- Recipient Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-[#f7f7f5] text-[#787774] border-b border-[#e9e9e7]">
+              <th class="p-2.5">수급자명</th>
+              <th class="p-2.5">등급</th>
+              <th class="p-2.5">연락처</th>
+              <th class="p-2.5">최근 통화 일시</th>
+              <th class="p-2.5">통화 결과</th>
+              <th class="p-2.5">AI 분석 건강 이상유무</th>
+              <th class="p-2.5 text-right">상세</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#f0f0ee]">
+            <tr>
+              <td class="p-2.5 font-bold">김영수 어르신</td>
+              <td class="p-2.5"><span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px]">1등급</span></td>
+              <td class="p-2.5 text-[#787774]">010-3841-****</td>
+              <td class="p-2.5 text-[#787774]">오늘 09:32 (1분 24초)</td>
+              <td class="p-2.5"><span class="text-emerald-700 font-medium">통화 완료</span></td>
+              <td class="p-2.5"><span class="text-emerald-700 font-medium">이상 없음 (목소리 양호)</span></td>
+              <td class="p-2.5 text-right"><button data-ready="false" data-feature-name="녹취록 청취" class="text-xs text-secondary hover:text-black cursor-pointer">녹취확인</button></td>
+            </tr>
+            <tr class="bg-amber-50/40">
+              <td class="p-2.5 font-bold">박옥자 어르신</td>
+              <td class="p-2.5"><span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">2등급</span></td>
+              <td class="p-2.5 text-[#787774]">010-9122-****</td>
+              <td class="p-2.5 text-[#787774]">오늘 09:35 (2분 08초)</td>
+              <td class="p-2.5"><span class="text-emerald-700 font-medium">통화 완료</span></td>
+              <td class="p-2.5"><span class="text-amber-800 font-bold">기침·감기 증상 호소 (주의)</span></td>
+              <td class="p-2.5 text-right"><button data-ready="false" data-feature-name="특이사항 상세 확인" class="text-xs text-amber-800 font-bold underline cursor-pointer">요양사 전달</button></td>
+            </tr>
+            <tr>
+              <td class="p-2.5 font-bold">이옥분 어르신</td>
+              <td class="p-2.5"><span class="px-1.5 py-0.5 rounded bg-teal-100 text-teal-900 font-bold text-[10px]">3등급</span></td>
+              <td class="p-2.5 text-[#787774]">010-4491-****</td>
+              <td class="p-2.5 text-[#787774]">오늘 09:40 (1분 40초)</td>
+              <td class="p-2.5"><span class="text-emerald-700 font-medium">통화 완료</span></td>
+              <td class="p-2.5"><span class="text-emerald-700 font-medium">이상 없음 (기분 맑음)</span></td>
+              <td class="p-2.5 text-right"><button data-ready="false" data-feature-name="녹취록 청취" class="text-xs text-secondary hover:text-black cursor-pointer">녹취확인</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-white border-t border-[#e9e9e7] py-4 text-center text-xs text-[#787774]">
+    PLAY온 AI CALL 서비스 · Pickle AI 연동 준비중
+  </footer>
+
+  <!-- Notion-style Ready Notice Modal -->
+  <div id="ready-notice-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/40 backdrop-blur-sm transition-opacity">
+    <div class="bg-white rounded-2xl border border-[#e9e9e7] shadow-2xl max-w-sm w-full mx-4 p-6 flex flex-col gap-4 text-[#37352F]">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-[#f7f7f5] border border-[#e9e9e7] flex items-center justify-center text-[#787774]">
+            <span class="material-symbols-outlined text-[18px]">construction</span>
+          </div>
+          <span class="font-bold text-sm">기능 준비 안내</span>
+        </div>
+        <button id="close-ready-modal-x" class="text-[#787774] hover:text-black p-1 rounded-md hover:bg-gray-100 transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="space-y-1.5">
+        <p class="text-sm font-bold text-gray-900" id="ready-modal-title">[해당 기능]은 현재 준비 중입니다.</p>
+        <p class="text-xs text-[#787774] leading-relaxed">
+          현재 <strong>STEP 01 로컬 UI 검증 단계</strong>로, 실서버 연동 전 UI 목업 상태입니다. 향후 Pickle AI 계약 체결 및 통신사 전용선 연동 후 정식 서비스됩니다.
+        </p>
+      </div>
+      <div class="pt-2 flex justify-end">
+        <button id="close-ready-modal-btn" class="px-4 py-2 bg-[#0F766E] text-white text-xs font-bold rounded-lg hover:bg-[#0d655e] transition-colors cursor-pointer">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showReadyNotice(featureName) {
+      const modal = document.getElementById('ready-notice-modal');
+      const title = document.getElementById('ready-modal-title');
+      if (modal && title) {
+        title.textContent = `[${featureName || '해당 기능'}]은 현재 준비 중입니다.`;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeReadyNotice() {
+      const modal = document.getElementById('ready-notice-modal');
+      if (modal) {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-ready="false"]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const name = btn.getAttribute('data-feature-name') || btn.textContent.trim();
+          showReadyNotice(name);
+        });
+      });
+
+      const closeX = document.getElementById('close-ready-modal-x');
+      const closeBtn = document.getElementById('close-ready-modal-btn');
+      const modal = document.getElementById('ready-notice-modal');
+
+      if (closeX) closeX.addEventListener('click', closeReadyNotice);
+      if (closeBtn) closeBtn.addEventListener('click', closeReadyNotice);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeReadyNotice();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

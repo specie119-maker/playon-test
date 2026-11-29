@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="roseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .symbol-stroke { stroke: #111827; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .text-char { fill: #111827; font-family: 'Space Grotesk', 'Pretendard', sans-serif; font-weight: 900; }
+  </style>
+
+  <g transform="translate(40, 30)">
+    <path d="M 30,75 L 30,185" class="symbol-stroke" />
+    <path d="M 125,40 L 195,80 L 195,180 L 125,220 L 70,185" class="symbol-stroke" />
+    <path d="M 70,75 L 125,40" class="symbol-stroke" />
+    <path d="M 105,95 L 155,130 L 105,165 Z" fill="url(#roseGradient)" rx="4" />
+    
+    <g transform="translate(240, 0)">
+      <path d="M 25,50 L 25,210" stroke="#111827" stroke-width="44" stroke-linecap="round" />
+      <path d="M 25,50 L 80,50 C 120,50 145,72 145,102 C 145,132 120,154 80,154 L 25,154" fill="none" stroke="#111827" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g transform="translate(415, 0)">
+      <path d="M 25,50 L 25,190 C 25,202 34,210 46,210 L 125,210" fill="none" stroke="#111827" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <g transform="translate(565, 0)">
+      <path d="M 20,210 L 75,50 C 78,42 88,42 91,50 L 146,210" fill="none" stroke="#111827" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 45,150 L 121,150" stroke="#111827" stroke-width="38" stroke-linecap="round" />
+    </g>
+
+    <g transform="translate(735, 0)">
+      <path d="M 20,50 L 75,130 L 130,50" fill="none" stroke="#111827" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 75,130 L 75,210" stroke="#111827" stroke-width="42" stroke-linecap="round" />
+    </g>
+
+    <g transform="translate(895, 0)">
+      <circle cx="65" cy="85" r="38" fill="none" stroke="#111827" stroke-width="26" />
+      <circle cx="65" cy="85" r="14" fill="#E11D48" />
+      <path d="M 65,124 L 65,146" stroke="#111827" stroke-width="24" stroke-linecap="round" />
+      <path d="M 15,152 L 115,152" stroke="#111827" stroke-width="24" stroke-linecap="round" />
+      <path d="M 25,182 L 25,210 L 110,210" fill="none" stroke="#111827" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>
