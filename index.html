@@ -8377,17 +8377,18 @@
         </div>
 
         <!-- Middle: Business Info -->
-        <div class="text-[11px] sm:text-xs text-gray-500 leading-relaxed space-y-1">
+        <div class="text-[11px] sm:text-xs text-gray-500 leading-relaxed space-y-1.5">
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span><strong>상호명:</strong> PLAY온</span>
+            <span><strong>상호명:</strong> 실크로드OK마트 (서비스명: PLAY온)</span>
+            <span><strong>대표자:</strong> 노춘월</span>
             <span><strong>사업자등록번호:</strong> 604-23-63640</span>
+            <span><strong>통신판매업 신고번호:</strong> 제 2026-화도수동-0512 호</span>
             <span><strong>구매안전서비스 이용확인증:</strong> 제 2026-1606296 호</span>
-            <span><strong>통신판매업 신고:</strong> 제 2026-화도수동-0512 호</span>
           </div>
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span><strong>사업장 주소:</strong> 경기도 남양주시 화도읍 수레로 1157 청구아파트 상가 1층 104호</span>
             <span><strong>고객지원 이메일:</strong> <a href="mailto:specie119@gmail.com" class="underline hover:text-black">specie119@gmail.com</a></span>
             <span><strong>운영시간:</strong> 평일 10:00 ~ 17:00 (주말·공휴일 휴무)</span>
-            <span><strong>소재지:</strong> 경기 남양주시 화도읍 수레로 1157 청구아파트 상가 1층 104호</span>
           </div>
           <p class="text-[10px] text-gray-400 pt-1">
             ※ PLAY온은 통신판매중개자로서 일부 제휴 서비스(AI CALL 등)의 실제 통화 및 통신 과금은 해당 제휴사의 정책에 따릅니다.
@@ -8792,6 +8793,35 @@
         </div>
       </div>
 
+      <!-- 약관 및 환불 정책 링크 & 6대 필수 사업자 정보 -->
+      <div class="pt-4 pb-1 border-t border-gray-100 text-left space-y-2.5">
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-semibold text-gray-600">
+          <button type="button" onclick="openPolicyModal('terms')" class="hover:text-black transition-colors cursor-pointer">서비스 이용약관</button>
+          <span class="text-gray-300">•</span>
+          <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-black transition-colors cursor-pointer font-bold">개인정보처리방침</button>
+          <span class="text-gray-300">•</span>
+          <button type="button" onclick="openPolicyModal('refund')" class="hover:text-teal-800 transition-colors cursor-pointer font-bold text-teal-700">환불 및 취소 정책</button>
+        </div>
+        <div class="p-3 bg-gray-50 rounded-2xl border border-gray-200/80 text-[11px] text-gray-500 leading-relaxed space-y-1">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <span><strong>상호명:</strong> 실크로드OK마트 (서비스명: PLAY온)</span>
+            <span><strong>대표자:</strong> 노춘월</span>
+            <span><strong>사업자등록번호:</strong> 604-23-63640</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <span><strong>통신판매업 신고번호:</strong> 제 2026-화도수동-0512 호</span>
+            <span><strong>구매안전서비스:</strong> 제 2026-1606296 호</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <span><strong>사업장 주소:</strong> 경기도 남양주시 화도읍 수레로 1157 청구아파트 상가 1층 104호</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
+            <span><strong>고객지원 이메일:</strong> <a href="mailto:specie119@gmail.com" class="underline hover:text-black font-medium">specie119@gmail.com</a></span>
+            <span><strong>운영시간:</strong> 평일 10:00~17:00 (주말·공휴일 휴무)</span>
+          </div>
+        </div>
+      </div>
+
       <div class="text-center pt-1">
         <button onclick="closeMembershipModal()"
           class="text-xs font-semibold text-[#4B5563] hover:text-[#111827] transition-colors cursor-pointer">
@@ -8919,9 +8949,10 @@
           <input type="checkbox" id="agreePaymentTerms" class="w-4 h-4 text-teal-600 rounded border-gray-300 focus:ring-teal-500" checked />
           <span class="text-xs text-gray-700 font-semibold">구매 조건 확인 및 결제 진행 동의 <span class="text-teal-600">(필수)</span></span>
         </label>
-        <p class="text-[10px] text-gray-400 pl-6 leading-normal">
-          상호명: PLAY온 | 사업자번호: 604-23-63640 | 통신판매신고: 제 2026-화도수동-0512 호<br/>
-          고객지원: specie119@gmail.com | 경기 남양주시 화도읍 수레로 1157 청구아파트 상가 1층 104호
+        <p class="text-[10px] text-gray-500 pl-6 leading-relaxed">
+          상호: 실크로드OK마트 (PLAY온) | 대표자: 노춘월 | 사업자등록번호: 604-23-63640<br/>
+          통신판매신고: 제 2026-화도수동-0512 호 | 구매안전서비스: 제 2026-1606296 호<br/>
+          주소: 경기도 남양주시 화도읍 수레로 1157 청구아파트 상가 1층 104호 | 고객지원: specie119@gmail.com
         </p>
       </div>
 
