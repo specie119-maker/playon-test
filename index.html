@@ -17762,12 +17762,18 @@ window.PlayonAuth = (function () {
       m.classList.add('opacity-0', 'pointer-events-none');
     }
 
-    function openTrialPasswordModal() {
-      if (!isUserLoggedIn()) {
-        showToast('로그인 후 실무자 무료 체험을 인증해주세요.', 'lock');
-        openLoginModal();
-        return;
+    function getOrCreateAnonTrialToken() {
+      let token = localStorage.getItem('playon_anon_trial_token');
+      if (!token || token.length < 16) {
+        token = (window.crypto && typeof window.crypto.randomUUID === 'function')
+          ? window.crypto.randomUUID()
+          : ('anon_' + Date.now() + '_' + Math.random().toString(36).slice(2, 14));
+        localStorage.setItem('playon_anon_trial_token', token);
       }
+      return token;
+    }
+
+    function openTrialPasswordModal() {
       const modal = document.getElementById('trialPasswordModal');
       const input = document.getElementById('trialPasswordInput');
       const err = document.getElementById('trialModalErrorMsg');
@@ -17809,10 +17815,31 @@ window.PlayonAuth = (function () {
           throw new Error('인증 클라이언트가 초기화되지 않았습니다. 페이지를 새로고침해주세요.');
         }
 
-        // 서버 RPC 함수 호출: 비밀번호 검증은 Supabase 서버에서만 수행됨
-        const { data, error } = await client.rpc('verify_and_claim_field_trial', {
-          p_trial_password: password
-        });
+        // 서버 RPC 함수 호출: 로그인 회원은 기존 RPC, 비로그인 체험자는 익명 체험 세션 RPC 호출
+        let data, error;
+        if (isUserLoggedIn()) {
+          ({ data, error } = await client.rpc('verify_and_claim_field_trial', {
+            p_trial_password: password
+          }));
+        } else {
+          const anonToken = getOrCreateAnonTrialToken();
+          ({ data, error } = await client.rpc('verify_and_claim_anonymous_trial', {
+            p_trial_password: password,
+            p_session_token: anonToken
+          }));
+          if (!error && data && data.success) {
+            window.PlayonAuth = window.PlayonAuth || {};
+            window.PlayonAuth.anonTrial = {
+              is_paid: true,
+              plan: 'trial_72h',
+              plan_name: '현장 실무자 72시간 무료 체험',
+              status: 'active',
+              expires_at: data.expires_at,
+              hours_left: data.hours_left || 72,
+              is_field_trial: true
+            };
+          }
+        }
 
         if (error) {
           throw new Error(error.message || '체험권 인증 처리 중 오류가 발생했습니다.');
@@ -17951,6 +17978,16 @@ window.PlayonAuth = (function () {
           if (obj.email) return obj;
         }
       } catch (e) {}
+      if (window.PlayonAuth && window.PlayonAuth.anonTrial && window.PlayonAuth.anonTrial.is_paid) {
+        return {
+          id: null,
+          email: null,
+          name: '실무자 무료체험',
+          plan: 'trial_72h',
+          isFieldTrial: true,
+          hoursLeft: window.PlayonAuth.anonTrial.hours_left || 72
+        };
+      }
       return { id: null, email: null, name: '게스트' };
     }
 
@@ -17960,6 +17997,14 @@ window.PlayonAuth = (function () {
       if (window.PlayonAuth && window.PlayonAuth.currentUser) {
         const role = window.PlayonAuth.currentUser.role;
         if (role === 'super_admin' || role === 'admin' || role === 'operator' || role === 'pro') return true;
+      }
+
+      // 1-2) 서버 검증된 익명 72시간 무료체험 세션 허용 (이메일/회원가입 불필요)
+      if (window.PlayonAuth && window.PlayonAuth.anonTrial) {
+        const at = window.PlayonAuth.anonTrial;
+        if (at.is_paid === true && at.expires_at && new Date(at.expires_at).getTime() > Date.now()) {
+          return true;
+        }
       }
 
       // 2) 비로그인 상태는 로컬스토리지에 어떤 값이 있든 무조건 유료 차단 (보안 방어)
@@ -18232,11 +18277,29 @@ window.PlayonAuth = (function () {
     }
     window.closePaymentSuccessModal = closePaymentSuccessModal;
 
-    // 8. PC/모바일 멀티 디바이스 실시간 멤버십 동기화
+    // 8. PC/모바일 멀티 디바이스 실시간 멤버십 동기화 (익명 체험 세션 포함)
     async function syncMembershipFromDatabase() {
-      if (!isUserLoggedIn()) return;
       const client = window.PlayonAuth?.getClient ? window.PlayonAuth.getClient() : null;
       if (!client) return;
+
+      if (!isUserLoggedIn()) {
+        const anonToken = localStorage.getItem('playon_anon_trial_token');
+        if (!anonToken) return;
+        try {
+          const { data, error } = await client.rpc('get_anonymous_trial_status', {
+            p_session_token: anonToken
+          });
+          if (!error && data) {
+            window.PlayonAuth = window.PlayonAuth || {};
+            window.PlayonAuth.anonTrial = data;
+            userState.isMember = !!(data.is_paid && data.expires_at && new Date(data.expires_at).getTime() > Date.now());
+            syncQuotaUI();
+          }
+        } catch (e) {
+          console.log('[익명 체험 DB 동기화 대기]', e);
+        }
+        return;
+      }
 
       try {
         const { data, error } = await client.rpc('get_my_membership_status');
