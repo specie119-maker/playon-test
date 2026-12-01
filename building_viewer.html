@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PLAY온 (PLAYon) — 4층 사옥 3D 인터랙티브 쇼룸</title>
+
+  <!-- Google Fonts: Pretendard & Plus Jakarta Sans & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script>
+    window.tailwind = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              teal: "#0F766E",
+              darkTeal: "#115E59",
+              lightTeal: "#F0FDFA",
+              blue: "#2563EB"
+            }
+          },
+          fontFamily: {
+            sans: ["Pretendard", "Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js + OrbitControls + GLTFLoader + DRACOLoader + RoomEnvironment (완전 검증된 WebGL 3D 엔진) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0b0f17;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    .glass-hud {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .action-btn {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    #webglCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+      cursor: grab;
+    }
+
+    #webglCanvas:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+  <!-- 1. Header Navigation Bar -->
+  <header class="glass-hud sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between shadow-lg">
+    <div class="flex items-center gap-3 sm:gap-4">
+      <a href="index.html" class="flex items-center gap-2 group text-gray-300 hover:text-white transition-colors" title="기존 홈으로 이동">
+        <span class="material-symbols-outlined text-[20px] text-teal-400 group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+        <span class="text-xs sm:text-sm font-semibold">PLAY온 홈으로</span>
+      </a>
+      <div class="h-4 w-px bg-white/15"></div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-teal-500/20 text-teal-300">
+          <span class="material-symbols-outlined text-[16px]">domain</span>
+        </span>
+        <h1 class="text-sm sm:text-base font-bold tracking-tight text-white flex items-center gap-2">
+          <span>PLAY온 4층 사옥</span>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/20">3D 쇼룸</span>
+        </h1>
+      </div>
+    </div>
+
+    <!-- Right Header Badges & Video CTA -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700/50">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="fpsCounter">60 FPS 3D 실시간</span>
+      </span>
+
+      <!-- 제작 영상 보기 버튼 (지침 9: 실제 유튜브 영상 주소 확정 전까지 준비 안내 모달 연결) -->
+      <button onclick="openVideoModal()" class="action-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-teal-900/30">
+        <span class="material-symbols-outlined text-[17px]">smart_display</span>
+        <span>제작 영상 안내</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Main 3D Interactive Viewport Container -->
+  <main class="flex-1 relative w-full h-[62vh] sm:h-[72vh] bg-gradient-to-b from-[#111827] via-[#0d131f] to-[#070a10] flex items-center justify-center overflow-hidden">
+
+    <!-- Loading Spinner & Progress -->
+    <div id="loadingOverlay" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-slate-950/90 backdrop-blur-md transition-opacity duration-500">
+      <div class="w-14 h-14 rounded-full border-4 border-teal-500/20 border-t-teal-400 animate-spin mb-4"></div>
+      <p class="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+        <span class="material-symbols-outlined text-teal-400 text-[18px]">apartment</span>
+        <span>PLAY온 3D 사옥 로딩 중...</span>
+      </p>
+      <p id="loadingStatus" class="text-xs text-slate-400 mt-1.5 font-mono">0%</p>
+    </div>
+
+    <!-- Error Banner (Fail-Safe) -->
+    <div id="errorBanner" class="absolute top-4 z-40 hidden px-4 py-2 rounded-xl bg-red-900/80 border border-red-500/50 text-red-200 text-xs">
+      <span id="errorMsg"></span>
+    </div>
+
+    <!-- Three.js Canvas Container -->
+    <div id="canvasContainer" class="w-full h-full relative">
+      <canvas id="webglCanvas"></canvas>
+    </div>
+
+    <!-- Compact Video Control Bar (재생, 일시정지, 180도 회전, 처음으로) -->
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/70 shadow-xl backdrop-blur-md">
+      <!-- 1. 재생 버튼 (청록색, 크기 45% 축소, ▶ 재생) -->
+      <button id="btnVideoPlay" onclick="play3DVideo()"
+        class="action-btn px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 active:scale-95 text-white font-semibold text-xs flex items-center gap-1 shadow-sm transition-all cursor-pointer"
+        title="현재 위치에서 이어서 재생">
+        <span class="text-[11px] leading-none">▶</span>
+        <span>재생</span>
+      </button>
+
+      <!-- 2. 일시정지 버튼 (진한 남색, 크기 45% 축소, Ⅱ 일시정지) -->
+      <button id="btnVideoPause" onclick="pause3DVideo()"
+        class="action-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 font-semibold text-xs flex items-center gap-1 border border-slate-700 shadow-sm transition-all cursor-pointer"
+        title="현재 위치에서 멈춤">
+        <span class="text-[11px] leading-none font-bold tracking-tighter">❚❚</span>
+        <span>일시정지</span>
+      </button>
+
+      <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+
+      <!-- 3. 좌우 180도 회전 시연 -->
+      <button onclick="startHorizontal180Demo()"
+        class="action-btn px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-teal-300 font-medium text-xs flex items-center gap-1 border border-slate-700/60 cursor-pointer"
+        title="좌우 180도 파노라마 회전 시연">
+        <span class="material-symbols-outlined text-[14px]">sync_alt</span>
+        <span>좌우 180°</span>
+      </button>
+
+      <!-- 4. 상하 180도 옥상 탑다운 시연 -->
+      <button onclick="startVertical180Demo()"
+        class="action-btn px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-cyan-300 font-medium text-xs flex items-center gap-1 border border-slate-700/60 cursor-pointer"
+        title="상하 180도 옥상-지상 궤적 시연">
+        <span class="material-symbols-outlined text-[14px]">height</span>
+        <span>상하 180°</span>
+      </button>
+
+      <!-- 5. 처음으로 (초기 45도 시점 복귀) -->
+      <button onclick="resetCameraView()"
+        class="action-btn px-2.5 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white font-medium text-xs flex items-center gap-1 border border-slate-700/60 cursor-pointer"
+        title="초기 45도 황금비 시점으로 복귀">
+        <span class="material-symbols-outlined text-[14px]">restart_alt</span>
+        <span>처음으로</span>
+      </button>
+
+      <button onclick="setLightingMode('day')"
+        class="action-btn px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-white text-slate-800 font-semibold text-xs flex items-center gap-1 border border-amber-200 cursor-pointer"
+        title="최종 낮 렌더 색상 적용">
+        <span class="material-symbols-outlined text-[14px]">light_mode</span>
+        <span>낮</span>
+      </button>
+      <button onclick="setLightingMode('night')"
+        class="action-btn px-2.5 py-1.5 rounded-lg bg-[#263b6d] hover:bg-[#344b83] text-white font-semibold text-xs flex items-center gap-1 border border-blue-300/30 cursor-pointer"
+        title="최종 저녁 렌더 색상 적용">
+        <span class="material-symbols-outlined text-[14px]">dark_mode</span>
+        <span>저녁</span>
+      </button>
+    </div>
+
+    <!-- Quick Preset Angles & 180 Rotation Modes (Top-Left overlay) -->
+    <div class="absolute top-4 left-4 z-20 hidden md:flex items-center gap-1.5 p-1.5 glass-hud rounded-xl text-xs shadow-lg">
+      <button onclick="setCameraPreset('45deg')" class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">45도 정면</button>
+      <button onclick="startHorizontal180Demo()" class="px-2.5 py-1 rounded-lg text-teal-300 hover:text-teal-200 hover:bg-teal-500/20 font-bold transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">sync_alt</span>
+        <span>좌우 180°</span>
+      </button>
+      <button onclick="startVertical180Demo()" class="px-2.5 py-1 rounded-lg text-cyan-300 hover:text-cyan-200 hover:bg-cyan-500/20 font-bold transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">height</span>
+        <span>상하 180°</span>
+      </button>
+      <button onclick="startDiagonal3DDemo()" class="px-2.5 py-1 rounded-lg text-purple-300 hover:text-purple-200 hover:bg-purple-500/20 font-bold transition-colors flex items-center gap-1">
+        <span class="material-symbols-outlined text-[14px]">open_in_full</span>
+        <span>대각선 3D</span>
+      </button>
+      <div class="h-3.5 w-px bg-white/20 mx-0.5"></div>
+      <button onclick="setCameraPreset('roof')" class="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">옥상 조경</button>
+      <button onclick="setCameraPreset('sign')" class="px-2.5 py-1 rounded-lg text-amber-300 hover:text-amber-200 hover:bg-amber-400/10 font-bold transition-colors">간판 확대</button>
+    </div>
+
+    <!-- Floating HUD Controls (Right/Bottom) -->
+    <div class="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
+      <!-- 원래 시점 복귀 버튼 -->
+      <button onclick="resetCameraView()" class="action-btn glass-hud px-3.5 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-slate-800 shadow-xl" title="정면 45도 초기 시점으로 복귀">
+        <span class="material-symbols-outlined text-[18px] text-teal-400">restart_alt</span>
+        <span>원래 시점</span>
+      </button>
+
+      <!-- 360도 자동 회전 (영상 모드) 토글 -->
+      <button id="btnAutoRotate" onclick="toggleAutoRotate()" class="action-btn glass-hud px-3.5 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-slate-800 shadow-xl" title="360도 회전 영상 모드 켜기/끄기">
+        <span class="material-symbols-outlined text-[18px] text-teal-400">videocam</span>
+        <span id="txtAutoRotate">영상 회전 정지</span>
+      </button>
+
+      <!-- 1층 PLAY온 간판 확대 포커스 -->
+      <button onclick="focusLogoSign()" class="action-btn glass-hud px-3.5 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-slate-800 shadow-xl" title="1층 로비 PLAY온 입체 간판 확대">
+        <span class="material-symbols-outlined text-[18px] text-amber-400">search</span>
+        <span>간판 확대</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- 3. Day & Night Photoreal Render Gallery (Cycles 렌더 이미지 표시) -->
+  <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 border-t border-slate-800/80">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="material-symbols-outlined text-teal-400 text-[20px]">photo_camera</span>
+          <h2 class="text-base sm:text-lg font-bold text-white">낮·밤 정밀 렌더링 갤러리</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400">Blender Cycles 광선 추적(Ray-tracing) 엔진으로 검증된 실제 건축 렌더링 결과물입니다.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-slate-400">사진 클릭 시 고화질 확대</span>
+      </div>
+    </div>
+
+    <!-- Gallery 3 Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      
+      <!-- Card 1: 주간 45도 전체 건물 -->
+      <div onclick="openLightbox('assets/3d/renders/day_45deg.png', '주간 45도 전체 건물 — 1920×1080 Cycles Render')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:border-teal-500/50 transition-all shadow-lg">
+        <div class="relative aspect-video bg-slate-900 overflow-hidden">
+          <img src="assets/3d/renders/day_45deg.png" alt="주간 45도 전체 건물" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-amber-500/90 text-slate-950 font-bold text-[11px] shadow-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-[13px]">light_mode</span> 낮 45°
+          </span>
+        </div>
+        <div class="p-3.5">
+          <h3 class="text-sm font-bold text-white group-hover:text-teal-300 transition-colors">주간 45도 전체 조망</h3>
+          <p class="text-xs text-slate-400 mt-1">자연 채광 아래 차콜 콘크리트 외벽, 우드 루버 및 옥상 수목 조경</p>
+        </div>
+      </div>
+
+      <!-- Card 2: 웹 공개용 모델(GLB) 최적화 전후 품질 비교 검증 -->
+      <div onclick="openLightbox('assets/3d/renders/comparison_sheet.png', 'PLAY온 4층 사옥 — 웹 공개용 모델(GLB) 최적화 전후 품질 비교 검증')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:border-teal-500/50 transition-all shadow-lg">
+        <div class="relative aspect-video bg-slate-900 overflow-hidden">
+          <img src="assets/3d/renders/comparison_sheet.png" alt="최적화 전후 품질 비교 검증" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-blue-600/90 text-white font-bold text-[11px] shadow-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-[13px]">tune</span> 품질 비교
+          </span>
+        </div>
+        <div class="p-3.5">
+          <h3 class="text-sm font-bold text-white group-hover:text-teal-300 transition-colors">최적화 전후 품질 비교</h3>
+          <p class="text-xs text-slate-400 mt-1">2.89MB 초경량화 GLB 및 100% 무손실 순백색 솔리드 채널 레터 검증</p>
+        </div>
+      </div>
+
+      <!-- Card 3: 1층 로비 PLAY온 솔리드 채널 레터 확대 -->
+      <div onclick="openLightbox('assets/3d/renders/logo_closeup.png', '1층 로비 PLAY온 솔리드 채널 레터 확대 — 1920×1080 Cycles Render')" class="glass-card rounded-2xl overflow-hidden cursor-pointer group hover:border-teal-500/50 transition-all shadow-lg">
+        <div class="relative aspect-video bg-slate-900 overflow-hidden">
+          <img src="assets/3d/renders/logo_closeup.png" alt="PLAY온 솔리드 간판 확대" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-teal-500/90 text-slate-950 font-bold text-[11px] shadow-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-[13px]">verified</span> 솔리드 간판
+          </span>
+        </div>
+        <div class="p-3.5">
+          <h3 class="text-sm font-bold text-white group-hover:text-teal-300 transition-colors">PLAY온 솔리드 채널 레터</h3>
+          <p class="text-xs text-slate-400 mt-1">속이 꽉 찬 순백색 3D 입체 문자 및 한글 `온`의 또렷한 원형 홀</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. Footer -->
+  <footer class="mt-auto border-t border-slate-800/80 px-4 sm:px-6 py-4 text-center text-xs text-slate-500">
+    <p>© 2026 PLAY온 (PLAYon). All Rights Reserved. 4-Story Architectural Studio 3D Showcase.</p>
+  </footer>
+
+  <!-- Lightbox Modal for High-Res Renders -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="relative max-w-5xl w-full flex flex-col items-center">
+      <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-teal-400 flex items-center gap-1 text-sm font-bold">
+        <span>닫기</span>
+        <span class="material-symbols-outlined text-[22px]">close</span>
+      </button>
+      <img id="lightboxImg" src="" alt="확대 렌더" class="max-h-[82vh] w-auto max-w-full rounded-xl shadow-2xl object-contain border border-slate-700/60" />
+      <p id="lightboxTitle" class="mt-3 text-sm font-medium text-slate-300 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Video Notice Modal (지침 9: 실제 유튜브 영상 주소 확정 전까지 임의 링크 미적용 안내) -->
+  <div id="videoModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="glass-hud max-w-md w-full p-6 rounded-2xl border border-teal-500/30 shadow-2xl animate-in fade-in duration-200">
+      <div class="flex items-center gap-3 text-teal-400 mb-3">
+        <span class="material-symbols-outlined text-[28px]">movie</span>
+        <h3 class="text-base font-bold text-white">PLAY온 사옥 제작 영상 안내</h3>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        현재 PLAY온 4층 사옥의 <strong>외관 구조, 조경 및 솔리드 간판</strong> 모델링이 완벽하게 완료되었습니다.
+      </p>
+      <div class="my-4 p-3.5 rounded-xl bg-slate-800/70 border border-slate-700 text-xs text-slate-300 space-y-1.5">
+        <div class="flex items-center gap-2 text-teal-300 font-semibold">
+          <span class="material-symbols-outlined text-[16px]">info</span>
+          <span>진행 상태 안내</span>
+        </div>
+        <p>• 15초 최종 시네마틱 영상 렌더링은 사용자 최종 승인 후 공식 진행됩니다.</p>
+        <p>• 본 버튼은 유튜브 영상 주소 등록 시 즉시 원클릭으로 연결됩니다.</p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeVideoModal()" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs sm:text-sm font-bold shadow-md transition-colors">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js Real-time 3D Interactive Engine -->
+  <script>
+    let scene, camera, renderer, controls;
+    let modelRoot = null;
+    let isAutoRotating = true;
+    let targetCameraPos = null;
+    let targetLookAt = null;
+    let logoFocus = null;
+    let lightingMode = 'day';
+    const lights = {};
+
+    const container = document.getElementById('canvasContainer');
+    const canvas = document.getElementById('webglCanvas');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingStatus = document.getElementById('loadingStatus');
+    const btnAutoRotate = document.getElementById('btnAutoRotate');
+    const txtAutoRotate = document.getElementById('txtAutoRotate');
+    const gestureHint = document.getElementById('gestureHint');
+
+    function init3D() {
+      // 1. Scene
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf8fafc);
+
+      // 2. Camera
+      const aspect = container.clientWidth / container.clientHeight;
+      camera = new THREE.PerspectiveCamera(35, aspect, 0.5, 500);
+      camera.position.set(24, 15, 24); // 45도 황금비 시점
+
+      // 3. Renderer (ACES Filmic ToneMapping & 건축 야외 스카이라이트 IBL 환경광 구성)
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      // 건축 야외 스카이라이트 IBL 환경광 생성 (실버 메탈 광택 & 청회색 반사 글래스 극대화)
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      pmremGenerator.compileEquirectangularShader();
+      
+      const skyCanvas = document.createElement('canvas');
+      skyCanvas.width = 1024;
+      skyCanvas.height = 512;
+      const ctx = skyCanvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0, '#5a8ed2');    // 천정 딥 스카이블루
+      grad.addColorStop(0.45, '#c5def5'); // 수평선 부드러운 대기광
+      grad.addColorStop(0.5, '#e8f2fc');  // 수평선 하이라이트
+      grad.addColorStop(0.55, '#2b313a'); // 지면 반사 딥 차콜
+      grad.addColorStop(1.0, '#15181d');  // 지면 베이스
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1024, 512);
+      // 태양 디스크
+      ctx.beginPath();
+      ctx.arc(680, 150, 45, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = '#fff6e5';
+      ctx.shadowBlur = 60;
+      ctx.fill();
+
+      const skyTexture = new THREE.CanvasTexture(skyCanvas);
+      skyTexture.mapping = THREE.EquirectangularReflectionMapping;
+      scene.environment = pmremGenerator.fromEquirectangular(skyTexture).texture;
+
+      // 4. Controls
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.8; // 초당 부드러운 회전 (영상 효과)
+      controls.minDistance = 6;
+      controls.maxDistance = 80;
+      controls.maxPolarAngle = Math.PI / 2 - 0.02; // 바닥 아래로 카메라 관통 차단
+      controls.target.set(0, 7.5, 0);
+
+      // 5. Lighting Setup (Blender Cycles 기준 정밀 캘리브레이션 웜톤 건축 라이팅 & 음영)
+      lights.ambient = new THREE.AmbientLight(0xffffff, 0.25);
+      scene.add(lights.ambient);
+
+      lights.hemi = new THREE.HemisphereLight(0xdceaff, 0x1a1e24, 0.35);
+      lights.hemi.position.set(0, 50, 0);
+      scene.add(lights.hemi);
+
+      lights.sun = new THREE.DirectionalLight(0xfff5ea, 1.25);
+      lights.sun.position.set(28, 38, 22);
+      lights.sun.castShadow = true;
+      lights.sun.shadow.mapSize.width = 2048;
+      lights.sun.shadow.mapSize.height = 2048;
+      lights.sun.shadow.camera.near = 0.5;
+      lights.sun.shadow.camera.far = 120;
+      lights.sun.shadow.camera.left = -25;
+      lights.sun.shadow.camera.right = 25;
+      lights.sun.shadow.camera.top = 25;
+      lights.sun.shadow.camera.bottom = -25;
+      lights.sun.shadow.bias = -0.0005;
+      scene.add(lights.sun);
+
+      lights.fill = new THREE.DirectionalLight(0x9ec5f5, 0.25);
+      lights.fill.position.set(-25, 20, -25);
+      scene.add(lights.fill);
+
+      // 5.1 실내 3200K 웜화이트 조명 4개 층 (유리창 투과 감성 극대화)
+      lights.interior = [];
+      const intColors = [0xffc585, 0xffbe76, 0xffbe76, 0xffbe76];
+      const intHeights = [2.2, 5.8, 9.4, 13.0];
+      for (let i = 0; i < 4; i++) {
+        const pl = new THREE.PointLight(intColors[i], 1.2, 16);
+        pl.position.set(1.5, intHeights[i], 0);
+        scene.add(pl);
+        lights.interior.push(pl);
+      }
+
+      // 건축 바닥 그림자 수신용 투명 플레인
+      const shadowPlaneGeo = new THREE.PlaneGeometry(80, 80);
+      const shadowPlaneMat = new THREE.ShadowMaterial({ opacity: 0.22 });
+      const shadowPlane = new THREE.Mesh(shadowPlaneGeo, shadowPlaneMat);
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.y = -0.01;
+      shadowPlane.receiveShadow = true;
+      scene.add(shadowPlane);
+
+      // 6. Load GLB Model
+      loadModel();
+
+      // 7. Event Listeners
+      window.addEventListener('resize', onWindowResize);
+
+      controls.addEventListener('start', () => {
+        if (gestureHint) {
+          gestureHint.style.opacity = '0';
+        }
+      });
+
+      // 8. Animation Loop
+      animate();
+    }
+
+    function loadModel() {
+      const loader = new THREE.GLTFLoader();
+      if (typeof THREE.DRACOLoader !== 'undefined') {
+        const dracoLoader = new THREE.DRACOLoader();
+        dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+        loader.setDRACOLoader(dracoLoader);
+      }
+      const glbUrl = 'assets/3d/PLAYON_BUILDING.glb';
+
+      loader.load(
+        glbUrl,
+        function (gltf) {
+          try {
+            modelRoot = gltf.scene;
+
+            // 모델 바운딩 박스 계산 및 중심점 자동 정렬
+            const box = new THREE.Box3().setFromObject(modelRoot);
+            const center = box.getCenter(new THREE.Vector3());
+
+            // 중심을 (0, 0, 0) 기준으로 이동
+            modelRoot.position.x -= center.x;
+            modelRoot.position.z -= center.z;
+
+            // Y는 바닥이 0이 되도록 정렬
+            modelRoot.position.y -= box.min.y;
+
+            // 원본 GLB의 PBR 재질(다크 차콜, 실버 메탈, 티크 우드, 웜그레이 슬래브) 100% 보존
+            // 오직 유리 투명도와 발광만 웹 렌더링 규격에 맞춰 활성화
+            modelRoot.traverse((child) => {
+              if (child.isMesh && child.material) {
+                const mats = Array.isArray(child.material) ? child.material : [child.material];
+                mats.forEach((mat) => {
+                  const name = (mat.name || '').toLowerCase();
+                  if (name.includes('glass')) {
+                    mat.transparent = true;
+                    mat.opacity = 0.35;
+                    mat.roughness = 0.04;
+                    mat.depthWrite = false;
+                  } else if (name.includes('channelletter') || name.includes('purewhite') || name.includes('sign') || name.includes('playon')) {
+                    // 순백색 솔리드 간판: 발광 보조
+                    mat.emissive = new THREE.Color(0xffffff);
+                    mat.emissiveIntensity = 0.8;
+                  }
+                });
+              }
+            });
+
+            // 모델 전체 그림자 드리우기/받기 활성화
+            modelRoot.traverse((child) => {
+              if (child.isMesh) {
+                child.castShadow = true;
+                child.receiveShadow = true;
+              }
+            });
+
+            scene.add(modelRoot);
+            setLightingMode(lightingMode);
+
+            // 1층 PLAY온 간판 오브젝트 포커스 바운딩박스 계산
+            const logo = modelRoot.getObjectByName('Brand_PLAYON_True3D_ChannelLetter');
+            if (logo) {
+              const logoBox = new THREE.Box3().setFromObject(logo);
+              logoFocus = {
+                center: logoBox.getCenter(new THREE.Vector3()),
+                size: logoBox.getSize(new THREE.Vector3())
+              };
+            }
+
+            // 컨트롤 타겟을 건물 높이의 50% (7.5m) 위치로 설정
+            controls.target.set(0, 7.5, 0);
+            camera.position.set(24, 15, 24);
+            controls.update();
+          } catch (initErr) {
+            console.error('모델 셋업 중 오류:', initErr);
+          } finally {
+            // 로딩창 서서히 닫기
+            loadingOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+              loadingOverlay.classList.add('hidden');
+            }, 400);
+          }
+        },
+        function (xhr) {
+          if (xhr.lengthComputable) {
+            const percent = Math.round((xhr.loaded / xhr.total) * 100);
+            loadingStatus.textContent = percent + '%';
+          }
+        },
+        function (error) {
+          console.error('GLB 로드 실패:', error);
+          loadingStatus.textContent = '로드 오류: ' + (error.message || '네트워크 확인 필요');
+          document.getElementById('errorBanner').classList.remove('hidden');
+          document.getElementById('errorMsg').textContent = '3D 모델을 불러오는 중 오류가 발생했습니다: ' + (error.message || error);
+          loadingOverlay.classList.add('hidden');
+        }
+      );
+    }
+
+    // 주간/저녁 조명 모드 전환 (GLB 원본 재질을 덮어쓰지 않고, 순수 라이팅과 환경 톤만 조정)
+    function setLightingMode(mode) {
+      lightingMode = mode;
+      if (!scene || !renderer) return;
+      const isDay = mode === 'day';
+      scene.background = new THREE.Color(isDay ? 0xf8fafc : 0x0f172a);
+      renderer.toneMappingExposure = isDay ? 1.0 : 0.82;
+
+      if (lights.ambient) {
+        lights.ambient.color.setHex(isDay ? 0xffffff : 0x6e8ec4);
+        lights.ambient.intensity = isDay ? 0.22 : 0.12;
+      }
+      if (lights.hemi) {
+        lights.hemi.color.setHex(isDay ? 0xdceaff : 0x22385e);
+        lights.hemi.groundColor.setHex(isDay ? 0x181c22 : 0x0b0e14);
+        lights.hemi.intensity = isDay ? 0.30 : 0.18;
+      }
+      if (lights.sun) {
+        lights.sun.color.setHex(isDay ? 0xfff6ea : 0xffd396);
+        lights.sun.intensity = isDay ? 1.20 : 0.60;
+      }
+      if (lights.fill) {
+        lights.fill.color.setHex(isDay ? 0x9ec5f5 : 0x4a689e);
+        lights.fill.intensity = isDay ? 0.20 : 0.10;
+      }
+      if (lights.interior) {
+        lights.interior.forEach(pl => {
+          pl.intensity = isDay ? 1.3 : 2.5; // 저녁 모드에서 실내 발광 증폭
+        });
+      }
+    }
+
+    function onWindowResize() {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // 부드러운 카메라 이동 트윈
+      if (targetCameraPos && targetLookAt) {
+        camera.position.lerp(targetCameraPos, 0.06);
+        controls.target.lerp(targetLookAt, 0.06);
+        if (camera.position.distanceTo(targetCameraPos) < 0.2) {
+          targetCameraPos = null;
+          targetLookAt = null;
+        }
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // ==========================================
+    // 3D 사옥 영상 재생 및 일시정지 제어기 (요청 지침 7: 멈춘 위치에서 이어 재생)
+    // ==========================================
+    let demoProgress = 0;
+    let demoActiveMode = null; // 'h180', 'v180', or null
+
+    function play3DVideo() {
+      if (demoActiveMode === 'h180') {
+        resumeHorizontal180();
+      } else if (demoActiveMode === 'v180') {
+        resumeVertical180();
+      } else {
+        isAutoRotating = true;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 2.0;
+      }
+      updatePlayPauseUI(true);
+    }
+
+    function pause3DVideo() {
+      if (demoAnimId) {
+        cancelAnimationFrame(demoAnimId);
+        demoAnimId = null;
+      }
+      isAutoRotating = false;
+      controls.autoRotate = false;
+      updatePlayPauseUI(false);
+    }
+
+    function updatePlayPauseUI(isPlaying) {
+      const btnPlay = document.getElementById('btnVideoPlay');
+      const btnPause = document.getElementById('btnVideoPause');
+      if (btnPlay && btnPause) {
+        if (isPlaying) {
+          btnPlay.classList.add('ring-2', 'ring-teal-400');
+          btnPause.classList.remove('ring-2', 'ring-slate-400');
+        } else {
+          btnPlay.classList.remove('ring-2', 'ring-teal-400');
+          btnPause.classList.add('ring-2', 'ring-slate-400');
+        }
+      }
+      if (txtAutoRotate) {
+        txtAutoRotate.textContent = isPlaying ? '영상 회전 정지' : '3D 회전 무빙';
+      }
+    }
+
+    // 1. 원래 시점 복귀 (Reset View)
+    function resetCameraView() {
+      if (demoAnimId) cancelAnimationFrame(demoAnimId);
+      demoAnimId = null;
+      demoActiveMode = null;
+      demoProgress = 0;
+      targetCameraPos = new THREE.Vector3(24, 15, 24);
+      targetLookAt = new THREE.Vector3(0, 7.5, 0);
+      updatePlayPauseUI(false);
+    }
+
+    // 2. 360도 회전 영상 모드 토글
+    function toggleAutoRotate() {
+      if (isAutoRotating) {
+        pause3DVideo();
+      } else {
+        play3DVideo();
+      }
+    }
+
+    // 3. 1층 PLAY온 간판 확대
+    function focusLogoSign() {
+      pause3DVideo();
+      if (logoFocus) {
+        // 모바일에서도 PLAY온 전체 글자가 컨트롤 바에 가려지지 않도록 여백을 둔다.
+        const distance = Math.max(logoFocus.size.x * 1.7, 14);
+        targetCameraPos = logoFocus.center.clone().add(new THREE.Vector3(0, 0.2, distance));
+        targetLookAt = logoFocus.center.clone();
+        return;
+      }
+      // 모델이 로드되기 전에도 동작하는 안전한 기본 시점
+      targetCameraPos = new THREE.Vector3(0.2, 4.0, 9.0);
+      targetLookAt = new THREE.Vector3(0.2, 3.75, 1.45);
+    }
+
+    // 4. 프리셋 앵글 전환
+    function setCameraPreset(angle) {
+      pause3DVideo();
+      if (angle === '45deg') {
+        targetCameraPos = new THREE.Vector3(24, 15, 24);
+        targetLookAt = new THREE.Vector3(0, 7.5, 0);
+      } else if (angle === 'front') {
+        targetCameraPos = new THREE.Vector3(0.2, 9, 30);
+        targetLookAt = new THREE.Vector3(0.2, 7.5, 0);
+      } else if (angle === 'side') {
+        targetCameraPos = new THREE.Vector3(30, 9, -4);
+        targetLookAt = new THREE.Vector3(0, 7.5, -4);
+      } else if (angle === 'roof') {
+        targetCameraPos = new THREE.Vector3(16, 26, 16);
+        targetLookAt = new THREE.Vector3(0, 11, -3);
+      } else if (angle === 'sign') {
+        focusLogoSign();
+      }
+    }
+
+    // 4.1 좌우 180도 부드러운 회전 시연
+    let demoAnimId = null;
+    function startHorizontal180Demo() {
+      if (demoAnimId) cancelAnimationFrame(demoAnimId);
+      demoActiveMode = 'h180';
+      demoProgress = 0;
+      isAutoRotating = false;
+      controls.autoRotate = false;
+      updatePlayPauseUI(true);
+      runHorizontalStep();
+    }
+
+    function resumeHorizontal180() {
+      if (demoAnimId) cancelAnimationFrame(demoAnimId);
+      updatePlayPauseUI(true);
+      runHorizontalStep();
+    }
+
+    function runHorizontalStep() {
+      const startAngle = -Math.PI / 4; // -45도
+      const radius = 32;
+      const height = 14;
+      const duration = 5000; // 5초간 180도 회전
+      let lastTime = performance.now();
+
+      function step(now) {
+        const delta = now - lastTime;
+        lastTime = now;
+        demoProgress = Math.min(demoProgress + delta / duration, 1.0);
+
+        const ease = demoProgress < 0.5 ? 2 * demoProgress * demoProgress : -1 + (4 - 2 * demoProgress) * demoProgress;
+        const currentAngle = startAngle + ease * Math.PI;
+        camera.position.x = radius * Math.sin(currentAngle);
+        camera.position.z = radius * Math.cos(currentAngle);
+        camera.position.y = height;
+        controls.target.set(0, 7.5, 0);
+        controls.update();
+
+        if (demoProgress < 1.0) {
+          demoAnimId = requestAnimationFrame(step);
+        } else {
+          demoAnimId = null;
+          demoActiveMode = null;
+          demoProgress = 0;
+          updatePlayPauseUI(false);
+        }
+      }
+      demoAnimId = requestAnimationFrame(step);
+    }
+
+    // 4.2 상하 180도 옥상 탑다운 궤적 시연
+    function startVertical180Demo() {
+      if (demoAnimId) cancelAnimationFrame(demoAnimId);
+      demoActiveMode = 'v180';
+      demoProgress = 0;
+      isAutoRotating = false;
+      controls.autoRotate = false;
+      updatePlayPauseUI(true);
+      runVerticalStep();
+    }
+
+    function resumeVertical180() {
+      if (demoAnimId) cancelAnimationFrame(demoAnimId);
+      updatePlayPauseUI(true);
+      runVerticalStep();
+    }
+
+    function runVerticalStep() {
+      const radius = 30;
+      const duration = 6000; // 6초간 정면 지상 -> 옥상 탑다운 -> 배면 지상
+      let lastTime = performance.now();
+
+      function step(now) {
+        const delta = now - lastTime;
+        lastTime = now;
+        demoProgress = Math.min(demoProgress + delta / duration, 1.0);
+
+        const ease = demoProgress < 0.5 ? 2 * demoProgress * demoProgress : -1 + (4 - 2 * demoProgress) * demoProgress;
+        const phi = 0.20 + ease * (Math.PI - 0.40);
+        camera.position.x = 2.0 * Math.sin(ease * Math.PI);
+        camera.position.z = radius * Math.cos(phi);
+        camera.position.y = 7.5 + radius * Math.sin(phi);
+        controls.target.set(0, 7.5, 0);
+        controls.update();
+
+        if (demoProgress < 1.0) {
+          demoAnimId = requestAnimationFrame(step);
+        } else {
+          demoAnimId = null;
+          demoActiveMode = null;
+          demoProgress = 0;
+          updatePlayPauseUI(false);
+        }
+      }
+      demoAnimId = requestAnimationFrame(step);
+    }
+
+    // 4.3 대각선 3D 자유 회전 시연
+    function startDiagonal3DDemo() {
+      if (demoAnimId) cancelAnimationFrame(demoAnimId);
+      isAutoRotating = false;
+      controls.autoRotate = false;
+      txtAutoRotate.textContent = '3D 회전 무빙';
+
+      const duration = 6000;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1.0);
+        const ease = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
+        const theta = ease * Math.PI * 1.5;
+        const radius = 30 + 6 * Math.sin(ease * Math.PI);
+        camera.position.x = radius * Math.cos(theta);
+        camera.position.z = radius * Math.sin(theta);
+        camera.position.y = 10 + 16 * Math.sin(ease * Math.PI);
+        controls.target.set(0, 8, 0);
+        controls.update();
+
+        if (progress < 1.0) {
+          demoAnimId = requestAnimationFrame(step);
+        } else {
+          demoAnimId = null;
+        }
+      }
+      demoAnimId = requestAnimationFrame(step);
+    }
+
+    // 5. Lightbox Modal functions
+    function openLightbox(src, title) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    // 6. Video Modal functions
+    function openVideoModal() {
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('videoModal').classList.add('hidden');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeVideoModal();
+      }
+    });
+
+    // Start 3D Engine on load
+    window.addEventListener('DOMContentLoaded', init3D);
+  </script>
+</body>
+
+</html>

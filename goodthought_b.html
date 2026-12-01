@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLAY온 — 좋은생각 B 가로형 감성 모션 스튜디오</title>
+
+  <!-- Google Web Fonts & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Hi+Melody&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Nanum Gothic", sans-serif;
+    }
+    @font-face {
+      font-family: 'GangwonEduModu';
+      src: url('fonts/GangwonEdu_OTFBoldA.woff') format('woff'),
+           url('fonts/GangwonEdu_OTFBoldA.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEdu_OTFBoldA.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'CucumberSalad';
+      src: url('fonts/EF_cucumbersalad.woff2') format('woff2'),
+           url('fonts/EF_cucumbersalad.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-EF@1.0/EF_cucumbersalad.woff2') format('woff2');
+      font-weight: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'BusanDandiHandwriting';
+      src: url('fonts/BusanDandiHandwriting.woff2') format('woff2'),
+           url('fonts/BusanDandiHandwriting.ttf') format('truetype');
+      font-weight: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JoseonGulim';
+      src: url('fonts/ChosunGu.woff') format('woff'),
+           url('fonts/ChosunGu.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff') format('woff');
+      font-weight: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'GmarketSans';
+      src: url('fonts/GmarketSansBold.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'BusanDandiMyeongjo';
+      src: url('fonts/BusanDandiMyeongjoB.woff2') format('woff2'),
+           url('fonts/BusanDandiMyeongjoB.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'ChosunIlboMyungjo';
+      src: url('fonts/Chosunilbo_myungjo.woff') format('woff'),
+           url('fonts/Chosunilbo_myungjo.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Chosunilbo_myungjo.woff') format('woff');
+      font-weight: normal;
+      font-display: swap;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f0fdf4; }
+
+    /* Interactive layer selection styling */
+    .align-btn.active {
+      background-color: #10b981 !important;
+      color: white !important;
+      border-color: #059669 !important;
+    }
+    .bold-btn.active {
+      background-color: #0f766e !important;
+      color: white !important;
+      border-color: #115e59 !important;
+    }
+    .speed-btn.active {
+      background-color: #10b981 !important;
+      color: white !important;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF7F2] text-gray-900 min-h-screen flex flex-col antialiased selection:bg-emerald-300 selection:text-emerald-950">
+
+  <!-- ============================================================== -->
+  <!-- 1. 상단 글로벌 네비게이션 헤더 -->
+  <!-- ============================================================== -->
+  <header class="h-16 border-b border-emerald-200/80 bg-white/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 shrink-0 shadow-xs">
+    <div class="flex items-center gap-3">
+      <a href="index.html#motion" onclick="window.location.href = window.location.pathname.includes('/모션그래픽') ? '../index.html#motion' : 'index.html#motion'; return false;"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold border border-emerald-300 shadow-2xs transition-all active:scale-95 cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>모션 목록</span>
+      </a>
+
+      <a href="motion_templates.html"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold shadow-2xs transition-all active:scale-95 cursor-pointer">
+        <span>🎬</span>
+        <span>모션 템플릿</span>
+      </a>
+
+      <div class="h-5 w-px bg-emerald-200 hidden sm:block"></div>
+
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-500 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+          🫧
+        </span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-bold text-sm sm:text-base text-gray-900 tracking-tight">좋은생각 B · 가로형 직접 편집 스튜디오</h1>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-[10px] font-bold">16:9 가로형 (6초)</span>
+          </div>
+          <p class="text-[11px] text-gray-500 hidden sm:block">마우스 드래그 위치 이동 · 크기/자간/행간/정렬 즉시 편집 · 자동 로컬 저장</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우측 도구 모음: 실행취소/다시실행/저장/캡처/MP4/카톡공유 -->
+    <div class="flex items-center gap-2">
+      <button id="btnUndo" title="실행 취소 (Ctrl+Z)" class="p-2 rounded-xl bg-white hover:bg-gray-100 text-gray-700 text-xs font-bold border border-gray-300 transition-all flex items-center gap-1">
+        <span class="material-symbols-outlined text-[16px]">undo</span>
+        <span class="hidden sm:inline">실행 취소</span>
+      </button>
+      <button id="btnRedo" title="다시 실행 (Ctrl+Y)" class="p-2 rounded-xl bg-white hover:bg-gray-100 text-gray-700 text-xs font-bold border border-gray-300 transition-all flex items-center gap-1">
+        <span class="material-symbols-outlined text-[16px]">redo</span>
+        <span class="hidden sm:inline">다시 실행</span>
+      </button>
+
+      <div class="h-5 w-px bg-gray-200"></div>
+
+      <button id="btnExportJson" class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold border border-blue-300 transition-all flex items-center gap-1 shadow-2xs">
+        <span class="material-symbols-outlined text-[16px]">download</span>
+        <span>JSON</span>
+      </button>
+      <label class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-gray-100 text-gray-700 text-xs font-bold border border-gray-300 transition-all flex items-center gap-1 cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">upload_file</span>
+        <span>불러오기</span>
+        <input type="file" id="inputImportJson" accept=".json" class="hidden">
+      </label>
+
+      <button id="btnCaptureFrame" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300 shadow-2xs transition-all flex items-center gap-1 active:scale-95">
+        <span class="material-symbols-outlined text-[16px]">image</span>
+        <span>PNG</span>
+      </button>
+
+      <!-- MP4 다운로드 버튼 -->
+      <button id="btnHeaderDownloadMp4" onclick="downloadMp4Video()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-black shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5 active:scale-95">
+        <span class="material-symbols-outlined text-[17px]">movie_filter</span>
+        <span>MP4 다운로드</span>
+      </button>
+
+      <!-- 카카오톡 공유 버튼 -->
+      <button id="btnHeaderShareKakao" onclick="shareKakaoNotice()" class="px-3.5 py-1.5 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] text-xs font-bold shadow-xs transition-all flex items-center gap-1.5 active:scale-95">
+        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.855 1.867 5.372 4.678 6.713-.207.77-.751 2.784-.86 3.221-.137.545.2.538.421.392.292-.194 4.01-2.721 4.646-3.159.367.051.74.078 1.115.078 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
+        <span>카톡 공유</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- 2. 본문 메인 레이아웃: 왼쪽 60% 영상 미리보기 / 오른쪽 40% 편집 패널 -->
+  <!-- ============================================================== -->
+  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+    
+    <!-- ============================================================ -->
+    <!-- [왼쪽 60%] 16:9 영상 미리보기 & 타임라인 컨트롤러 -->
+    <!-- ============================================================ -->
+    <section class="w-full lg:w-[60%] bg-[#222326] p-4 sm:p-6 flex flex-col items-center justify-between overflow-y-auto min-h-[460px]">
+      
+      <!-- 상단 도구 바: 선택된 레이어 정보 및 마우스 드래그 안내 -->
+      <div class="w-full max-w-[1080px] flex items-center justify-between text-xs text-gray-300 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold">
+            <span class="material-symbols-outlined text-[14px]">touch_app</span>
+            <span>화면 클릭 후 드래그로 글씨 위치 이동 가능</span>
+          </span>
+          <span id="txtSelectedLayerBadge" class="px-2 py-0.5 rounded text-[11px] font-mono bg-white/10 text-gray-300">
+            선택 레이어: 없음
+          </span>
+        </div>
+        <div class="text-[11px] text-gray-400 hidden sm:block">
+          키보드 방향키(1px) / Shift+방향키(10px) 이동
+        </div>
+      </div>
+
+      <!-- 캔버스 컨테이너 (16:9 비율 유지) -->
+      <div class="w-full max-w-[1080px] relative flex flex-col items-center my-auto">
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#FAF7F2]">
+          <canvas id="mainCanvas" width="1920" height="1080" class="w-full h-full block cursor-crosshair"></canvas>
+          
+          <!-- 실시간 타임스탬프 오버레이 -->
+          <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-xs text-white text-[11px] font-mono tracking-wider flex items-center gap-1.5 shadow-md">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="txtTimestamp">0.00s / Frame 0</span>
+          </div>
+
+          <!-- 드래그 중 좌표 안내 툴팁 -->
+          <div id="dragTooltip" class="absolute hidden px-2 py-1 rounded bg-black/80 text-emerald-300 text-[10px] font-mono pointer-events-none z-30 shadow">
+            X: 0, Y: 0
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 타임라인 컨트롤 바 -->
+      <div class="w-full max-w-[1080px] bg-[#191A1D] rounded-2xl p-4 border border-white/10 flex flex-col gap-3 text-white mt-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          
+          <!-- 재생 / 정지 / 처음으로 -->
+          <div class="flex items-center gap-2">
+            <button id="btnPlayPause" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs active:scale-95">
+              <span class="material-symbols-outlined text-[16px]" id="playIcon">play_arrow</span>
+              <span id="playText">재생 (Space)</span>
+            </button>
+            <button id="btnReset" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition-all">
+              처음으로
+            </button>
+
+            <!-- 재생 속도 컨트롤러 (0.5x, 0.75x, 1.0x, 1.5x) -->
+            <div class="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10 text-xs">
+              <span class="text-gray-400 text-[11px] font-bold px-1">속도:</span>
+              <button type="button" onclick="setPlaybackSpeed(0.5)" class="speed-btn px-2 py-0.5 rounded-lg text-gray-300 hover:text-white transition">0.5x</button>
+              <button type="button" onclick="setPlaybackSpeed(0.75)" class="speed-btn px-2 py-0.5 rounded-lg text-gray-300 hover:text-white transition">0.75x</button>
+              <button type="button" onclick="setPlaybackSpeed(1.0)" class="speed-btn active px-2 py-0.5 rounded-lg text-gray-300 hover:text-white transition">1.0x</button>
+              <button type="button" onclick="setPlaybackSpeed(1.5)" class="speed-btn px-2 py-0.5 rounded-lg text-gray-300 hover:text-white transition">1.5x</button>
+            </div>
+
+            <!-- 타임라인 빠른 다운로드 버튼 -->
+            <button id="btnCaptureFrameTimeline" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition active:scale-95">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              <span>PNG 다운로드</span>
+            </button>
+          </div>
+
+          <!-- 주요 구간 바로가기 -->
+          <div class="flex items-center gap-1 text-[11px]">
+            <button id="btnJump18" class="px-2.5 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 hover:bg-blue-500/30 font-medium">
+              1.8s (방울1 팝)
+            </button>
+            <button id="btnJump32" class="px-2.5 py-1.5 rounded-lg bg-pink-500/20 text-pink-300 hover:bg-pink-500/30 font-medium">
+              3.2s (방울2 팝)
+            </button>
+            <button id="btnJump45" class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 text-purple-300 hover:bg-purple-500/30 font-medium">
+              4.5s (방울3 소멸)
+            </button>
+          </div>
+          
+          <div class="text-xs font-mono text-gray-400">
+            총 6.0초 (180 프레임 @ 30fps)
+          </div>
+        </div>
+
+        <!-- 시크바 -->
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-mono text-gray-400 w-10 text-right" id="lblCurrentTime">0.0s</span>
+          <input type="range" id="timeSlider" min="0" max="180" value="0" step="1"
+            class="flex-1 accent-emerald-500 cursor-pointer h-2 bg-white/20 rounded-lg">
+          <span class="text-xs font-mono text-gray-400 w-10">6.0s</span>
+        </div>
+
+        <!-- 타임라인 주요 구간 가이드 밴드 -->
+        <div class="grid grid-cols-6 gap-1 text-[10px] text-center text-gray-400 pt-1 border-t border-white/5">
+          <div class="bg-white/5 py-0.5 rounded">0~1s 제목탄성팝</div>
+          <div class="bg-blue-500/20 text-blue-300 py-0.5 rounded">1~2s 편지글·방울1</div>
+          <div class="bg-white/5 py-0.5 rounded">2~3s 편지완성</div>
+          <div class="bg-pink-500/20 text-pink-300 py-0.5 rounded">3~4s 우측글·방울2</div>
+          <div class="bg-purple-500/20 text-purple-300 py-0.5 rounded">4~5s 강조·방울3</div>
+          <div class="bg-emerald-500/20 text-emerald-300 py-0.5 rounded">5~6s 클린정적독서</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- [오른쪽 40%] 편집 입력 패널 (독립 스크롤, 크기·위치·자간·정렬 조절) -->
+    <!-- ============================================================ -->
+    <aside class="w-full lg:w-[40%] bg-white border-l border-gray-200 flex flex-col shrink-0 overflow-y-auto lg:h-[calc(100vh-4rem)] custom-scrollbar p-5 space-y-5">
+      
+      <!-- 상단 상태 및 공통 컨트롤 -->
+      <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+        <div>
+          <h2 class="text-sm font-bold text-gray-900">템플릿 세부 디자인 편집</h2>
+          <p class="text-[11px] text-gray-500">수정 사항이 왼쪽 영상에 실시간으로 반영됩니다</p>
+        </div>
+        <button id="btnResetAll" class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium transition">
+          전체 초기화
+        </button>
+      </div>
+
+      <!-- 다운로드 & 설정 저장 퀵 액션 카드 -->
+      <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-blue-500/10 border border-emerald-500/25 rounded-2xl p-3.5 space-y-2.5 shadow-2xs">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-emerald-600 text-[18px]">download</span>
+            <span>다운로드 & 내보내기</span>
+          </span>
+          <span class="text-[10px] text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full font-bold">1920×1080 FHD</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnSideCaptureFrame" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span class="material-symbols-outlined text-[16px]">image</span>
+            <span>PNG 이미지</span>
+          </button>
+          <button type="button" id="btnSideExportJson" class="py-2 px-3 rounded-xl bg-white hover:bg-gray-50 text-gray-800 font-bold text-xs border border-gray-300 shadow-2xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span class="material-symbols-outlined text-[16px]">data_object</span>
+            <span>JSON 설정</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <button type="button" id="btnSideDownloadMp4" onclick="downloadMp4Video()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-xs shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span class="material-symbols-outlined text-[17px]">movie_filter</span>
+            <span>6초 MP4 다운로드</span>
+          </button>
+          <button type="button" id="btnSideShareKakao" onclick="shareKakaoNotice()" class="py-2.5 px-3 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-bold text-xs shadow-2xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.855 1.867 5.372 4.678 6.713-.207.77-.751 2.784-.86 3.221-.137.545.2.538.421.392.292-.194 4.01-2.721 4.646-3.159.367.051.74.078 1.115.078 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
+            <span>카톡으로 공유하기</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 편지지 배경 선택 -->
+      <div class="bg-gray-50 rounded-2xl p-3.5 border border-gray-200 space-y-2">
+        <label class="text-xs font-bold text-gray-800 flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-emerald-600">palette</span>
+            <span>편지지 배경 색상 선택</span>
+          </span>
+          <span class="text-[10px] text-gray-500">배경 스타일</span>
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnPaperVintage" class="py-2 px-3 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-2xs border border-emerald-700 flex items-center justify-center gap-1.5">
+            <span>●</span>
+            <span>기존 종이색 (기본)</span>
+          </button>
+          <button type="button" id="btnPaperWhite" disabled class="py-2 px-3 rounded-xl bg-gray-200 text-gray-400 font-bold text-xs border border-gray-300 flex items-center justify-center gap-1.5 cursor-not-allowed relative group" title="흰색 배경 자산 준비 중">
+            <span class="material-symbols-outlined text-[14px]">lock</span>
+            <span>흰색 (준비 중)</span>
+          </button>
+        </div>
+        <p class="text-[10px] text-gray-400 leading-tight">
+          * 흰색 편지지 이미지가 준비되면 원클릭 전환이 활성화됩니다 (보고서에 요청 자산 명시).
+        </p>
+      </div>
+
+      <!-- 폰트 일괄 선택 -->
+      <div class="space-y-1.5">
+        <label class="text-xs font-bold text-gray-700 flex items-center justify-between">
+          <span>기본 글꼴 (폰트 패밀리)</span>
+          <span class="text-[10px] text-gray-400">눈누 상업용 무료</span>
+        </label>
+        <select id="fontFamilySelect" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium">
+          <option value="GangwonEduModu" selected>강원교육모두체 (기본 권장)</option>
+          <option value="BusanDandiHandwriting">부산단디손글씨</option>
+          <option value="CucumberSalad">오이냉체</option>
+          <option value="JoseonGulim">조선굴림체</option>
+          <option value="GmarketSans">G마켓 산스</option>
+          <option value="BusanDandiMyeongjo">부산단디명조</option>
+          <option value="ChosunIlboMyungjo">조선일보명조체</option>
+          <option value="Pretendard">프리텐다드 (Pretendard)</option>
+        </select>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- 섹션 1. 상단 큰 제목 -->
+      <!-- ============================================================ -->
+      <div class="p-3.5 rounded-2xl bg-white border border-gray-200 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+          <label class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>상단 큰 제목</span>
+          </label>
+          <button type="button" onclick="selectLayer('title')" class="text-[11px] text-emerald-600 hover:underline font-semibold">
+            캔버스에서 선택
+          </button>
+        </div>
+
+        <input type="text" id="inputTitle" value="" maxlength="10"
+          class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+
+        <!-- 스타일 툴바: 크기, 정렬, 굵기, 자간 -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <!-- 글씨 크기 (슬라이더 + 숫자) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[11px] text-gray-600 font-semibold">
+              <span>글씨 크기</span>
+              <span id="lblTitleSize" class="font-bold text-emerald-700 font-mono">90px</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="range" id="rngTitleSize" min="40" max="120" value="90" class="flex-1 accent-emerald-600 h-1.5 cursor-pointer">
+              <input type="number" id="inputTitleSize" value="90" min="40" max="120" class="w-12 px-1 py-0.5 text-center text-xs font-bold rounded border border-gray-300">
+            </div>
+          </div>
+
+          <!-- 자간 (-3 ~ +10px) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[11px] text-gray-600 font-semibold">
+              <span>자간 (간격)</span>
+              <span id="lblTitleLetterSpacing" class="font-bold text-emerald-700 font-mono">0px</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="range" id="rngTitleLetterSpacing" min="-3" max="10" value="0" class="flex-1 accent-emerald-600 h-1.5 cursor-pointer">
+              <input type="number" id="inputTitleLetterSpacing" value="0" min="-3" max="10" class="w-10 px-1 py-0.5 text-center text-xs font-bold rounded border border-gray-300">
+            </div>
+          </div>
+        </div>
+
+        <!-- 정렬 & 굵기 & 위치 조절 -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <!-- 정렬 3버튼 -->
+          <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-50 text-xs">
+            <button type="button" onclick="setLayerAlign('title', 'left')" id="btnTitleAlignLeft" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">왼쪽</button>
+            <button type="button" onclick="setLayerAlign('title', 'center')" id="btnTitleAlignCenter" class="align-btn active px-2 py-1 rounded text-gray-600 hover:text-gray-900">가운데</button>
+            <button type="button" onclick="setLayerAlign('title', 'right')" id="btnTitleAlignRight" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">오른쪽</button>
+          </div>
+
+          <!-- 굵기 토글 -->
+          <button type="button" onclick="toggleLayerBold('title')" id="btnTitleBold" class="bold-btn active px-2.5 py-1 rounded-lg border border-gray-300 text-xs font-bold text-gray-700 transition">
+            굵게 (ON)
+          </button>
+
+          <!-- 위치 좌표 & 1px/10px 이동 패드 -->
+          <div class="flex items-center gap-1 text-[11px] font-mono">
+            <span>X:</span><input type="number" id="inputTitleX" value="754" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+            <span>Y:</span><input type="number" id="inputTitleY" value="190" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+            <button type="button" onclick="resetLayerPos('title')" title="기본 위치 복원" class="px-1.5 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-600 text-[10px]">복원</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- 섹션 2. 왼쪽 편지글 (3문단, 총 6줄) -->
+      <!-- ============================================================ -->
+      <div class="p-3.5 rounded-2xl bg-white border border-gray-200 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+          <label class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span>왼쪽 편지지 글귀 (3문단 × 2줄 = 6줄)</span>
+          </label>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="resetScrollPosition()" class="text-[11px] text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-md font-semibold transition shadow-2xs">
+              편지글 위치 초기화
+            </button>
+            <button type="button" onclick="selectLayer('scroll')" class="text-[11px] text-amber-600 hover:underline font-semibold">
+              캔버스에서 선택
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. 제목 아래 여백 조절 (첫 번째 글 시작 위치: 0~150px, 5px 단위) -->
+        <div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-200/80 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-gray-800 flex items-center gap-1">
+              <span>📌 첫 번째 글 시작 위치 (제목 아래 여백)</span>
+            </span>
+            <div class="flex items-center gap-1.5">
+              <input type="number" id="inputFirstLineOffset" min="0" max="150" step="5" value="40" class="w-14 px-1.5 py-0.5 rounded border border-amber-300 text-center font-bold text-amber-900 font-mono text-xs bg-white">
+              <span class="text-xs text-gray-500 font-medium">px</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="range" id="rngFirstLineOffset" min="0" max="150" step="5" value="40" class="w-full accent-amber-600 h-1.5 cursor-pointer">
+            <span id="lblFirstLineOffset" class="font-bold text-amber-800 font-mono text-xs w-10 text-right">40px</span>
+          </div>
+          <div class="text-[10px] text-gray-500 flex justify-between font-mono">
+            <span>0px (밀착)</span>
+            <span class="font-bold text-amber-700">+40px (추천 여유)</span>
+            <span>+80px (중간)</span>
+            <span>150px (최대)</span>
+          </div>
+        </div>
+
+        <!-- 2. 항목 사이 간격 조절 (0~80px, 2px 단위) -->
+        <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-200 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-gray-800 flex items-center gap-1">
+              <span>📏 문단(항목) 사이 간격</span>
+            </span>
+            <div class="flex items-center gap-1.5">
+              <input type="number" id="inputItemGap" min="0" max="80" step="2" value="40" class="w-14 px-1.5 py-0.5 rounded border border-gray-300 text-center font-bold text-gray-800 font-mono text-xs bg-white">
+              <span class="text-xs text-gray-500 font-medium">px</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="range" id="rngItemGap" min="0" max="80" step="2" value="40" class="w-full accent-amber-600 h-1.5 cursor-pointer">
+            <span id="lblItemGap" class="font-bold text-amber-800 font-mono text-xs w-10 text-right">40px</span>
+          </div>
+          <div class="text-[10px] text-gray-500 flex justify-between font-mono">
+            <span>0px (좁게)</span>
+            <span>40px (기본)</span>
+            <span>80px (넓게)</span>
+          </div>
+        </div>
+
+        <!-- 6개 입력칸 (항목별 2줄) -->
+        <div class="space-y-2">
+          <div class="p-2 rounded-xl bg-amber-50/40 border border-amber-200/60 space-y-1">
+            <div class="text-[10px] font-bold text-amber-900 flex justify-between">
+              <span>문단 1 (0.8s 순차 상승)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="text" id="inputCheck1_L1" value="" class="px-2 py-1 rounded-lg border border-gray-300 text-xs">
+              <input type="text" id="inputCheck1_L2" value="" class="px-2 py-1 rounded-lg border border-gray-300 text-xs">
+            </div>
+          </div>
+
+          <div class="p-2 rounded-xl bg-amber-50/40 border border-amber-200/60 space-y-1">
+            <div class="text-[10px] font-bold text-amber-900 flex justify-between">
+              <span>문단 2 (1.4s 순차 상승)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="text" id="inputCheck2_L1" value="" class="px-2 py-1 rounded-lg border border-gray-300 text-xs">
+              <input type="text" id="inputCheck2_L2" value="" class="px-2 py-1 rounded-lg border border-gray-300 text-xs">
+            </div>
+          </div>
+
+          <div class="p-2 rounded-xl bg-amber-50/40 border border-amber-200/60 space-y-1">
+            <div class="text-[10px] font-bold text-amber-900 flex justify-between">
+              <span>문단 3 (2.0s 순차 상승)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="text" id="inputCheck3_L1" value="" class="px-2 py-1 rounded-lg border border-gray-300 text-xs">
+              <input type="text" id="inputCheck3_L2" value="" class="px-2 py-1 rounded-lg border border-gray-300 text-xs">
+            </div>
+          </div>
+        </div>
+
+        <!-- 스타일 툴바: 크기, 자간 -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <!-- 글씨 크기 (최대 90px 지원) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>글씨 크기</span>
+              <span id="lblScrollSize" class="font-bold text-amber-700 font-mono">42px</span>
+            </div>
+            <input type="range" id="rngScrollSize" min="28" max="90" value="42" class="accent-amber-600 h-1.5 cursor-pointer">
+          </div>
+
+          <!-- 자간 (-3 ~ +10px) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>자간</span>
+              <span id="lblScrollLetterSpacing" class="font-bold text-amber-700 font-mono">0px</span>
+            </div>
+            <input type="range" id="rngScrollLetterSpacing" min="-3" max="10" value="0" class="accent-amber-600 h-1.5 cursor-pointer">
+          </div>
+        </div>
+
+        <!-- 정렬 & 굵기 & 편지글 전체 위치 스텝 이동 -->
+        <div class="space-y-2 pt-1 border-t border-gray-100">
+          <div class="flex items-center justify-between gap-2">
+            <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-50 text-xs">
+              <button type="button" onclick="setLayerAlign('scroll', 'left')" id="btnScrollAlignLeft" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">왼쪽</button>
+              <button type="button" onclick="setLayerAlign('scroll', 'center')" id="btnScrollAlignCenter" class="align-btn active px-2 py-1 rounded text-gray-600 hover:text-gray-900">가운데</button>
+              <button type="button" onclick="setLayerAlign('scroll', 'right')" id="btnScrollAlignRight" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">오른쪽</button>
+            </div>
+
+            <button type="button" onclick="toggleLayerBold('scroll')" id="btnScrollBold" class="bold-btn active px-2.5 py-1 rounded-lg border border-gray-300 text-xs font-bold text-gray-700 transition">
+              굵게 (ON)
+            </button>
+          </div>
+
+          <!-- 편지글 전체 위치 및 상/하 이동 버튼 -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold text-gray-700 text-[11px]">전체 위치:</span>
+              <button type="button" onclick="nudgeScrollY(-5)" title="5px 위로 이동" class="px-2 py-0.5 rounded bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-bold text-[11px] shadow-2xs">
+                ▲ 위로 (5px)
+              </button>
+              <button type="button" onclick="nudgeScrollY(5)" title="5px 아래로 이동" class="px-2 py-0.5 rounded bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-bold text-[11px] shadow-2xs">
+                ▼ 아래로 (5px)
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1 text-[11px] font-mono">
+              <span>X:</span><input type="number" id="inputScrollX" value="790" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+              <span>Y:</span><input type="number" id="inputScrollY" value="440" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+              <button type="button" onclick="resetLayerPos('scroll')" title="기본 위치 복원" class="px-1.5 py-0.5 rounded bg-gray-200 hover:bg-gray-300 text-gray-700 text-[10px] font-bold">복원</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- 섹션 3. 오른쪽 좋은 글귀 (본문 3줄) -->
+      <!-- ============================================================ -->
+      <div class="p-3.5 rounded-2xl bg-white border border-gray-200 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+          <label class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+            <span>오른쪽 좋은 글귀 (본문 3줄)</span>
+          </label>
+          <button type="button" onclick="selectLayer('right')" class="text-[11px] text-blue-600 hover:underline font-semibold">
+            캔버스에서 선택
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <input type="text" id="inputRightL1" value="Play온" class="w-full px-3 py-1.5 rounded-xl border border-gray-300 text-xs font-medium">
+          <input type="text" id="inputRightL2" value="모션" class="w-full px-3 py-1.5 rounded-xl border border-gray-300 text-xs font-medium">
+          <input type="text" id="inputRightL3" value="그래픽" class="w-full px-3 py-1.5 rounded-xl border border-gray-300 text-xs font-medium">
+        </div>
+
+        <!-- 스타일 툴바: 크기, 행간, 자간 -->
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <!-- 글씨 크기 (기본 60px) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>크기</span>
+              <span id="lblRightSize" class="font-bold text-blue-700 font-mono">60px</span>
+            </div>
+            <input type="range" id="rngRightSize" min="36" max="90" value="60" class="accent-blue-600 h-1.5 cursor-pointer">
+          </div>
+
+          <!-- 행간 (줄 간격) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>행간</span>
+              <span id="lblRightGap" class="font-bold text-blue-700 font-mono">100px</span>
+            </div>
+            <input type="range" id="rngRightGap" min="60" max="150" value="100" class="accent-blue-600 h-1.5 cursor-pointer">
+          </div>
+
+          <!-- 자간 (-3 ~ +10px) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>자간</span>
+              <span id="lblRightLetterSpacing" class="font-bold text-blue-700 font-mono">0px</span>
+            </div>
+            <input type="range" id="rngRightLetterSpacing" min="-3" max="10" value="0" class="accent-blue-600 h-1.5 cursor-pointer">
+          </div>
+        </div>
+
+        <!-- 정렬 & 굵기 & 위치 조절 -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-50 text-xs">
+            <button type="button" onclick="setLayerAlign('right', 'left')" id="btnRightAlignLeft" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">왼쪽</button>
+            <button type="button" onclick="setLayerAlign('right', 'center')" id="btnRightAlignCenter" class="align-btn active px-2 py-1 rounded text-gray-600 hover:text-gray-900">가운데</button>
+            <button type="button" onclick="setLayerAlign('right', 'right')" id="btnRightAlignRight" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">오른쪽</button>
+          </div>
+
+          <button type="button" onclick="toggleLayerBold('right')" id="btnRightBold" class="bold-btn px-2.5 py-1 rounded-lg border border-gray-300 text-xs font-bold text-gray-700 transition">
+            굵게 (OFF)
+          </button>
+
+          <div class="flex items-center gap-1 text-[11px] font-mono">
+            <span>X:</span><input type="number" id="inputRightX" value="1460" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+            <span>Y:</span><input type="number" id="inputRightY" value="360" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+            <button type="button" onclick="resetLayerPos('right')" title="기본 위치 복원" class="px-1.5 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-600 text-[10px]">복원</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- 섹션 4. 하단 마지막 강조 줄 (노란 붓터치) -->
+      <!-- ============================================================ -->
+      <div class="p-3.5 rounded-2xl bg-white border border-gray-200 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+          <label class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+            <span>하단 마지막 강조 문구 (노란 붓터치)</span>
+          </label>
+          <button type="button" onclick="selectLayer('punchline')" class="text-[11px] text-yellow-600 hover:underline font-semibold">
+            캔버스에서 선택
+          </button>
+        </div>
+
+        <input type="text" id="inputPunchline" value=""
+          class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500">
+
+        <!-- 스타일 툴바: 크기, 자간 -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <!-- 글씨 크기 (기본 66px) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>글씨 크기</span>
+              <span id="lblPunchSize" class="font-bold text-yellow-700 font-mono">66px</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="range" id="rngPunchSize" min="40" max="100" value="66" class="flex-1 accent-yellow-600 h-1.5 cursor-pointer">
+              <input type="number" id="inputPunchSize" value="66" min="40" max="100" class="w-12 px-1 py-0.5 text-center text-xs font-bold rounded border border-gray-300">
+            </div>
+          </div>
+
+          <!-- 자간 (-3 ~ +10px) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>자간</span>
+              <span id="lblPunchLetterSpacing" class="font-bold text-yellow-700 font-mono">0px</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="range" id="rngPunchLetterSpacing" min="-3" max="10" value="0" class="flex-1 accent-yellow-600 h-1.5 cursor-pointer">
+              <input type="number" id="inputPunchLetterSpacing" value="0" min="-3" max="10" class="w-10 px-1 py-0.5 text-center text-xs font-bold rounded border border-gray-300">
+            </div>
+          </div>
+        </div>
+
+        <!-- 정렬 & 굵기 & 위치 조절 -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-50 text-xs">
+            <button type="button" onclick="setLayerAlign('punchline', 'left')" id="btnPunchAlignLeft" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">왼쪽</button>
+            <button type="button" onclick="setLayerAlign('punchline', 'center')" id="btnPunchAlignCenter" class="align-btn active px-2 py-1 rounded text-gray-600 hover:text-gray-900">가운데</button>
+            <button type="button" onclick="setLayerAlign('punchline', 'right')" id="btnPunchAlignRight" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">오른쪽</button>
+          </div>
+
+          <button type="button" onclick="toggleLayerBold('punchline')" id="btnPunchBold" class="bold-btn active px-2.5 py-1 rounded-lg border border-gray-300 text-xs font-bold text-gray-700 transition">
+            굵게 (ON)
+          </button>
+
+          <div class="flex items-center gap-1 text-[11px] font-mono">
+            <span>X:</span><input type="number" id="inputPunchX" value="1460" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+            <span>Y:</span><input type="number" id="inputPunchY" value="735" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+            <button type="button" onclick="resetLayerPos('punchline')" title="기본 위치 복원" class="px-1.5 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-600 text-[10px]">복원</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- 섹션 5. 기관명 / 발행처 (하단 든든한 힘이 됩니다 밑) -->
+      <!-- ============================================================ -->
+      <div class="p-3.5 rounded-2xl bg-white border border-gray-200 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+          <label class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>기관명 / 발행처 (하단 강조 문구 아래)</span>
+          </label>
+          <button type="button" onclick="selectLayer('org')" class="text-[11px] text-emerald-600 hover:underline font-semibold">
+            캔버스에서 선택
+          </button>
+        </div>
+
+        <input type="text" id="inputOrg" value="" placeholder="기관명 또는 단체명을 입력하세요"
+          class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+
+        <!-- 스타일 툴바: 크기, 자간 -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <!-- 글씨 크기 (기본 52px) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>글씨 크기</span>
+              <span id="lblOrgSize" class="font-bold text-emerald-700 font-mono">52px</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="range" id="rngOrgSize" min="20" max="70" value="52" class="flex-1 accent-emerald-600 h-1.5 cursor-pointer">
+              <input type="number" id="inputOrgSize" value="52" min="20" max="70" class="w-12 px-1 py-0.5 text-center text-xs font-bold rounded border border-gray-300">
+            </div>
+          </div>
+
+          <!-- 자간 (-3 ~ +10px) -->
+          <div class="p-2 rounded-xl bg-gray-50 border border-gray-200 flex flex-col gap-1">
+            <div class="flex justify-between items-center text-[10px] text-gray-600 font-semibold">
+              <span>자간</span>
+              <span id="lblOrgLetterSpacing" class="font-bold text-emerald-700 font-mono">1px</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="range" id="rngOrgLetterSpacing" min="-3" max="10" value="1" class="flex-1 accent-emerald-600 h-1.5 cursor-pointer">
+              <input type="number" id="inputOrgLetterSpacing" value="1" min="-3" max="10" class="w-12 px-1 py-0.5 text-center text-xs font-bold rounded border border-gray-300">
+            </div>
+          </div>
+        </div>
+
+        <!-- 정렬 & 굵기 & 좌표 -->
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-gray-100">
+          <div class="inline-flex rounded-lg border border-gray-200 p-0.5 bg-gray-50 text-xs">
+            <button type="button" onclick="setLayerAlign('org', 'left')" id="btnOrgAlignLeft" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">왼쪽</button>
+            <button type="button" onclick="setLayerAlign('org', 'center')" id="btnOrgAlignCenter" class="align-btn px-2 py-1 rounded text-gray-600 hover:text-gray-900">가운데</button>
+            <button type="button" onclick="setLayerAlign('org', 'right')" id="btnOrgAlignRight" class="align-btn active px-2 py-1 rounded text-gray-600 hover:text-gray-900">오른쪽</button>
+          </div>
+
+          <button type="button" onclick="toggleLayerBold('org')" id="btnOrgBold" class="bold-btn px-2.5 py-1 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 transition">
+            굵게 (OFF)
+          </button>
+
+          <div class="flex items-center gap-1 text-[11px] font-mono">
+            <span>X:</span><input type="number" id="inputOrgX" value="1745" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+            <span>Y:</span><input type="number" id="inputOrgY" value="860" class="w-12 px-1 py-0.5 rounded border border-gray-300 text-center font-bold">
+            <button type="button" onclick="resetLayerPos('org')" title="기본 위치 복원" class="px-1.5 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-gray-600 text-[10px]">복원</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- 섹션 6. 모션 설정 (이모티콘 · 비누방울 제자리 톡톡) -->
+      <!-- ============================================================ -->
+      <div class="p-3.5 rounded-2xl bg-white border border-gray-200 shadow-2xs space-y-3.5">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+          <label class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+            <span>모션 설정 (이모티콘 · 비누방울)</span>
+          </label>
+          <span class="text-[10px] text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full border border-purple-200 font-semibold">
+            6초 타임라인 연동
+          </span>
+        </div>
+
+        <!-- 1. 이모티콘 모션 (하트 & 노란 3개 강조선) -->
+        <div class="p-2.5 rounded-xl bg-pink-50/40 border border-pink-200/70 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-pink-600">favorite</span>
+              <span class="text-xs font-bold text-gray-800">이모티콘 모션 설정</span>
+            </div>
+            <button type="button" onclick="toggleEmoticonMotion()" id="btnEmoticonMotion" class="px-2.5 py-1 rounded-lg border border-pink-300 bg-pink-500 text-white text-xs font-bold shadow-2xs transition">
+              모션: ON
+            </button>
+          </div>
+
+          <!-- 분홍색 하트 -->
+          <div class="space-y-1 pt-1 border-t border-pink-100">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-gray-700">
+              <span class="flex items-center gap-1">💖 분홍색 하트</span>
+              <select id="selHeartMotion" class="px-2 py-0.5 rounded border border-gray-300 text-xs">
+                <option value="bounce" selected>통통 튀기 (1.10배)</option>
+                <option value="wiggle">살짝 흔들기</option>
+                <option value="fade">부드럽게 나타나기</option>
+                <option value="none">없음</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-gray-500">
+              <span>시작: 0.8초 / 반복: 2회</span>
+              <span>강도: 보통 (1.10배)</span>
+            </div>
+          </div>
+
+          <!-- 노란색 3개 강조선 -->
+          <div class="space-y-1 pt-1 border-t border-pink-100">
+            <div class="flex items-center justify-between text-[11px] font-semibold text-gray-700">
+              <span class="flex items-center gap-1">✨ 노란색 3개 강조선</span>
+              <select id="selRayMotion" class="px-2 py-0.5 rounded border border-gray-300 text-xs">
+                <option value="bounce" selected>통통 튀기 (1.06배)</option>
+                <option value="wiggle">살짝 흔들기</option>
+                <option value="fade">부드럽게 나타나기</option>
+                <option value="none">없음</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-gray-500">
+              <span>시작: 1.5초 / 반복: 1회</span>
+              <span>강도: 보통 (1.06배)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 비누방울 모션 (제자리에서 톡톡, 이동거리 0~5px) -->
+        <div class="p-2.5 rounded-xl bg-blue-50/40 border border-blue-200/70 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px] text-blue-600">bubble_chart</span>
+              <span class="text-xs font-bold text-gray-800">비누방울 모션 (제자리 톡톡)</span>
+            </div>
+            <button type="button" onclick="toggleBubbleMotion()" id="btnBubbleMotion" class="px-2.5 py-1 rounded-lg border border-blue-300 bg-blue-500 text-white text-xs font-bold shadow-2xs transition">
+              모션: ON
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span class="text-[11px] text-gray-600">방울 수량 (최대 3개):</span>
+            <div class="flex items-center gap-1.5">
+              <input type="range" id="rngBubbleCount" min="0" max="3" value="3" class="w-20 accent-blue-600 h-1.5 cursor-pointer">
+              <span id="lblBubbleCount" class="font-bold text-blue-700 font-mono text-xs w-4">3개</span>
+            </div>
+          </div>
+
+          <div class="text-[10px] text-gray-500 leading-relaxed bg-white/70 p-2 rounded-lg border border-blue-100">
+            <div>• <b>이동 거리</b>: 0~5px 이내 (화면 횡단 금지, 제자리 부유)</div>
+            <div>• <b>터짐 효과</b>: 제자리 1.08배 팝 확대 + 0.2초 미세 스파클</div>
+            <div>• <b>타이밍</b>: 1.8s(1번) · 3.2s(2번) · 4.5s(3번) · 5~6s 클린 정적</div>
+          </div>
+        </div>
+
+      </div>
+      
+    </aside>
+
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- 3. 핵심 JavaScript 엔진 (인터랙티브 캔버스, 드래그, Undo/Redo) -->
+  <!-- ============================================================== -->
+  <script>
+    // Canvas & State Setup
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+    const WIDTH = 1920;
+    const HEIGHT = 1080;
+    const FPS = 30;
+    const TOTAL_FRAMES = 180;
+
+    let currentFrame = 0;
+    let isPlaying = false;
+    let playbackSpeed = 1.0;
+    let animId = null;
+
+    // Default Configuration
+    const DEFAULT_CONFIG = {
+      fontFamily: 'GangwonEduModu',
+      paperColor: 'vintage',
+      layers: {
+        title: {
+          text: '',
+          size: 90,
+          bold: true,
+          align: 'center',
+          letterSpacing: 0,
+          x: 754,
+          y: 190,
+          defX: 754,
+          defY: 190
+        },
+        scroll: {
+          items: [
+            { l1: '', l2: '' },
+            { l1: '', l2: '' },
+            { l1: '', l2: '' }
+          ],
+          size: 42,
+          bold: true,
+          align: 'center',
+          gap: 170,
+          firstLineOffset: 0,
+          itemGap: 40,
+          letterSpacing: 0,
+          x: 790,
+          y: 440,
+          defX: 790,
+          defY: 440
+        },
+        right: {
+          lines: [
+            'Play온',
+            '모션',
+            '그래픽'
+          ],
+          size: 60,
+          bold: false,
+          align: 'center',
+          gap: 100,
+          letterSpacing: 0,
+          x: 1460,
+          y: 360,
+          defX: 1460,
+          defY: 360
+        },
+        punchline: {
+          text: '',
+          size: 66,
+          bold: true,
+          align: 'center',
+          letterSpacing: 0,
+          x: 1460,
+          y: 735,
+          defX: 1460,
+          defY: 735
+        },
+        org: {
+          text: '',
+          size: 52,
+          bold: false,
+          align: 'right',
+          letterSpacing: 1,
+          x: 1745,
+          y: 860,
+          defX: 1745,
+          defY: 860
+        }
+      },
+      motions: {
+        emoticon: true,
+        heart: 'bounce',
+        ray: 'bounce',
+        bubble: true,
+        bubbleCount: 3
+      }
+    };
+
+    // Deep clone config
+    let appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+
+    // Try loading from localStorage
+    try {
+      const saved = localStorage.getItem('playon_goodthought_b_config');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.layers?.scroll) {
+          if (parsed.layers.scroll.y <= 420) {
+            parsed.layers.scroll.y = 440;
+            parsed.layers.scroll.defY = 440;
+            parsed.layers.scroll.firstLineOffset = 0;
+          }
+        }
+        if (!parsed.layers?.org || parsed.layers.org.size < 50 || parsed.layers.org.align === 'center' || (parsed.layers.org.y && parsed.layers.org.y <= 830)) {
+          if (!parsed.layers) parsed.layers = {};
+          parsed.layers.org = {
+            text: parsed.layers?.org?.text || '사단법인 PLAY온',
+            size: 52,
+            bold: false,
+            align: 'right',
+            letterSpacing: 1,
+            x: 1745,
+            y: 860,
+            defX: 1745,
+            defY: 860
+          };
+        }
+        if (!parsed.motions) parsed.motions = {};
+        delete parsed.motions.hand;
+        appConfig = Object.assign(appConfig, parsed);
+      }
+    } catch (e) {
+      console.warn('LocalStorage load error:', e);
+    }
+
+    // Undo / Redo Stacks
+    const undoStack = [];
+    const redoStack = [];
+
+    function saveStateForUndo() {
+      undoStack.push(JSON.stringify(appConfig));
+      if (undoStack.length > 30) undoStack.shift();
+      redoStack.length = 0; // Clear redo
+      saveToLocalStorage();
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem('playon_goodthought_b_config', JSON.stringify(appConfig));
+      } catch (e) {}
+    }
+
+    // Load Master Background
+    const bgImage = new Image();
+    bgImage.src = 'images/좋은생각B-기본이미지.jpeg';
+    bgImage.onerror = () => {
+      bgImage.src = 'public/images/좋은생각B-기본이미지.jpeg';
+    };
+    bgImage.onload = () => render();
+
+    // Memo Paper Cutout for 2-Cycle Floating Bob Motion (1.0s ~ 3.66s)
+    const memoPaperImg = new Image();
+    memoPaperImg.src = 'images/b_memo_paper.png';
+    memoPaperImg.onerror = () => { memoPaperImg.src = 'public/images/b_memo_paper.png'; };
+    memoPaperImg.onload = () => render();
+
+    // Finger Heart Illustration Asset for Ending Gesture (손가락 하트)
+    const fingerHeartImg = new Image();
+    fingerHeartImg.src = 'images/b_finger_heart.png';
+    fingerHeartImg.onerror = () => { fingerHeartImg.src = 'public/images/b_finger_heart.png'; };
+    fingerHeartImg.onload = () => render();
+
+    // Yellow Ray Emoticons (위아래 노랑색 이모티콘)
+    const rayTopImg = new Image();
+    rayTopImg.src = 'images/b_ray_top.png';
+    rayTopImg.onerror = () => { rayTopImg.src = 'public/images/b_ray_top.png'; };
+    rayTopImg.onload = () => render();
+
+    const rayBotImg = new Image();
+    rayBotImg.src = 'images/b_ray_bot.png';
+    rayBotImg.onerror = () => { rayBotImg.src = 'public/images/b_ray_bot.png'; };
+    rayBotImg.onload = () => render();
+
+    // Bubble Specs (In-place float: travel distance 0~5px, gentle pop 1.08x)
+    const BUBBLES = [
+      {
+        id: 'bubble_01',
+        sizePx: 18,
+        color: 'rgba(176, 218, 255, 0.28)',
+        edgeColor: 'rgba(255, 255, 255, 0.65)',
+        highlightColor: 'rgba(255, 255, 255, 0.85)',
+        startFrame: 18,      // 0.6s
+        popFrame: 54,        // 1.8s
+        popDuration: 6,      // ~0.20s
+        startX: 1110,
+        startY: 340,
+        endX: 1113,
+        endY: 338,           // travel distance: 3.6px (< 5px)
+        maxSparkleR: 16
+      },
+      {
+        id: 'bubble_02',
+        sizePx: 14,
+        color: 'rgba(255, 198, 218, 0.30)',
+        edgeColor: 'rgba(255, 255, 255, 0.70)',
+        highlightColor: 'rgba(255, 255, 255, 0.90)',
+        startFrame: 60,      // 2.0s
+        popFrame: 96,        // 3.2s
+        popDuration: 5,      // ~0.17s
+        startX: 1430,
+        startY: 170,
+        endX: 1433,
+        endY: 168,           // travel distance: 3.6px (< 5px)
+        maxSparkleR: 14
+      },
+      {
+        id: 'bubble_03',
+        sizePx: 20,
+        color: 'rgba(225, 205, 255, 0.24)',
+        edgeColor: 'rgba(255, 255, 255, 0.60)',
+        highlightColor: 'rgba(255, 255, 255, 0.80)',
+        startFrame: 102,     // 3.4s
+        popFrame: 135,       // 4.5s
+        popDuration: 6,      // ~0.20s
+        startX: 1590,
+        startY: 890,
+        endX: 1593,
+        endY: 887,           // travel distance: 4.2px (< 5px)
+        maxSparkleR: 16
+      }
+    ];
+
+    function easeInOutQuad(t) {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    }
+
+    // -----------------------------------------------------------
+    // Selection & Drag State
+    // -----------------------------------------------------------
+    let selectedLayerKey = null; // 'title' | 'scroll' | 'right' | 'punchline' | 'org' | null
+    let isDragging = false;
+    dragStartX = 0;
+    let dragStartY = 0;
+    let layerStartPosX = 0;
+    let layerStartPosY = 0;
+
+    // Bounding boxes computed during render
+    const layerBoxes = {};
+
+    function selectLayer(key) {
+      selectedLayerKey = key;
+      const badge = document.getElementById('txtSelectedLayerBadge');
+      if (key) {
+        const names = { title: '상단 큰 제목', scroll: '왼쪽 편지글', right: '오른쪽 본문', punchline: '하단 강조 문구', org: '기관명 / 발행처' };
+        badge.innerText = `선택 레이어: ${names[key]}`;
+        badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold';
+      } else {
+        badge.innerText = '선택 레이어: 없음';
+        badge.className = 'px-2 py-0.5 rounded text-[11px] font-mono bg-white/10 text-gray-300';
+      }
+      render();
+    }
+
+    function setLayerAlign(key, align) {
+      saveStateForUndo();
+      appConfig.layers[key].align = align;
+      updateControlUI();
+      render();
+    }
+
+    function toggleLayerBold(key) {
+      saveStateForUndo();
+      appConfig.layers[key].bold = !appConfig.layers[key].bold;
+      updateControlUI();
+      render();
+    }
+
+    function resetLayerPos(key) {
+      saveStateForUndo();
+      appConfig.layers[key].x = appConfig.layers[key].defX;
+      appConfig.layers[key].y = appConfig.layers[key].defY;
+      updateControlUI();
+      render();
+    }
+
+    function nudgeScrollY(delta) {
+      saveStateForUndo();
+      appConfig.layers.scroll.y = (appConfig.layers.scroll.y || 440) + delta;
+      saveToLocalStorage();
+      updateControlUI();
+      render();
+    }
+
+    function resetScrollPosition() {
+      saveStateForUndo();
+      const s = appConfig.layers.scroll;
+      s.x = s.defX || 790;
+      s.y = 440;
+      s.defY = 440;
+      s.firstLineOffset = 0;
+      s.itemGap = 40;
+      s.gap = 170;
+      saveToLocalStorage();
+      updateControlUI();
+      render();
+    }
+
+    function setPlaybackSpeed(speed) {
+      playbackSpeed = speed;
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.innerText === `${speed}x`);
+      });
+    }
+
+    // -----------------------------------------------------------
+    // Motion Toggle Functions
+    // -----------------------------------------------------------
+    function toggleEmoticonMotion() {
+      saveStateForUndo();
+      if (!appConfig.motions) {
+        appConfig.motions = { emoticon: true, heart: 'bounce', ray: 'bounce', bubble: true, bubbleCount: 3 };
+      }
+      appConfig.motions.emoticon = !appConfig.motions.emoticon;
+      updateControlUI();
+      render();
+    }
+
+    function toggleBubbleMotion() {
+      saveStateForUndo();
+      if (!appConfig.motions) {
+        appConfig.motions = { emoticon: true, heart: 'bounce', ray: 'bounce', bubble: true, bubbleCount: 3 };
+      }
+      appConfig.motions.bubble = !appConfig.motions.bubble;
+      updateControlUI();
+      render();
+    }
+
+    // -----------------------------------------------------------
+    // Canvas Emoticon & Decorative Helpers
+    // -----------------------------------------------------------
+    function drawHeart(cx, cy, size, color, alpha, scale = 1.0, rot = 0) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (rot !== 0) ctx.rotate(rot);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+
+      const s = size / 30;
+      ctx.beginPath();
+      ctx.moveTo(0, s * 5);
+      ctx.bezierCurveTo(-s * 14, -s * 10, -s * 20, s * 8, 0, s * 22);
+      ctx.bezierCurveTo(s * 20, s * 8, s * 14, -s * 10, 0, s * 5);
+      ctx.fill();
+
+      // Watercolor soft inner highlight
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.beginPath();
+      ctx.arc(-s * 4, s * 2, s * 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawRayAccent(cx, cy, scale = 1.0, alpha = 0.8) {
+      if (scale <= 1.0 && alpha <= 0.05) return;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#FDD835';
+
+      // 3 cute ray strokes
+      [-25, 0, 25].forEach(deg => {
+        ctx.save();
+        ctx.rotate(deg * Math.PI / 180);
+        ctx.beginPath();
+        ctx.ellipse(0, -18, 2.5, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------
+    // Canvas Text Rendering with letter spacing & alignment
+    // -----------------------------------------------------------
+    function drawSpacedText(text, x, y, font, color, align, letterSpacing) {
+      ctx.save();
+      ctx.font = font;
+      ctx.fillStyle = color;
+      ctx.textBaseline = 'middle';
+
+      if (!letterSpacing || letterSpacing === 0) {
+        ctx.textAlign = align;
+        ctx.fillText(text, x, y);
+        ctx.restore();
+        const m = ctx.measureText(text);
+        return { width: m.width, height: 40 };
+      }
+
+      // Manual character rendering with letterSpacing
+      const chars = Array.from(text);
+      const charWidths = chars.map(c => ctx.measureText(c).width);
+      const totalWidth = charWidths.reduce((a, b) => a + b, 0) + (chars.length - 1) * letterSpacing;
+
+      let startX = x;
+      if (align === 'center') {
+        startX = x - totalWidth / 2;
+      } else if (align === 'right') {
+        startX = x - totalWidth;
+      }
+
+      ctx.textAlign = 'left';
+      let curX = startX;
+      for (let i = 0; i < chars.length; i++) {
+        ctx.fillText(chars[i], curX, y);
+        curX += charWidths[i] + letterSpacing;
+      }
+      ctx.restore();
+      return { width: totalWidth, height: 40 };
+    }
+
+    // -----------------------------------------------------------
+    // Core Render Engine
+    // -----------------------------------------------------------
+    function render() {
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+      // 1. Master Background
+      if (bgImage.complete && bgImage.naturalWidth > 0) {
+        ctx.drawImage(bgImage, 0, 0, WIDTH, HEIGHT);
+      } else {
+        ctx.fillStyle = '#FAF7F2';
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+      }
+
+      const fFamily = `"${appConfig.fontFamily}", -apple-system, sans-serif`;
+
+      // 2. Title Layer ("숙면비결", 0.2~0.8s elastic pop)
+      const tConf = appConfig.layers.title;
+      if (tConf.text && tConf.text.trim().length > 0 && currentFrame >= 6) {
+        const tProg = Math.min(1.0, (currentFrame - 6) / 18.0);
+        let scale = 1.0;
+        if (tProg < 0.7) scale = 0.94 + (1.03 - 0.94) * (tProg / 0.7);
+        else scale = 1.03 - (1.03 - 1.0) * ((tProg - 0.7) / 0.3);
+        const alpha = Math.min(1.0, tProg * 1.5);
+
+        ctx.save();
+        ctx.translate(tConf.x, tConf.y);
+        ctx.scale(scale, scale);
+        const weight = tConf.bold ? 'bold' : 'normal';
+        const fontStr = `${weight} ${tConf.size}px ${fFamily}`;
+        
+        ctx.font = fontStr;
+        const metrics = ctx.measureText(tConf.text);
+        const tW = metrics.width + (tConf.text.length - 1) * (tConf.letterSpacing || 0);
+        const tH = tConf.size;
+
+        drawSpacedText(tConf.text, 0, 0, fontStr, `rgba(33, 33, 33, ${alpha})`, tConf.align, tConf.letterSpacing);
+        ctx.restore();
+
+        // Save bounding box in canvas coords
+        let bX = tConf.x - tW / 2;
+        if (tConf.align === 'left') bX = tConf.x;
+        if (tConf.align === 'right') bX = tConf.x - tW;
+        layerBoxes.title = { x: bX - 10, y: tConf.y - tH / 2 - 10, w: tW + 20, h: tH + 20 };
+      }
+
+      // 2.5. Letter Paper 2-Cycle Vertical Bob Motion (1.0s ~ 3.66s, frames 30~110)
+      let paperOffsetY = 0;
+      if (currentFrame >= 30 && currentFrame <= 110) {
+        const pProg = (currentFrame - 30) / 80.0;
+        paperOffsetY = Math.sin(pProg * Math.PI * 4) * 7.0; // 2 gentle sine cycles, ±7px
+      }
+
+      // Draw floating memo paper overlay when active
+      const hasScrollItems = appConfig.layers.scroll && appConfig.layers.scroll.items && appConfig.layers.scroll.items.some(it => (it.l1 && it.l1.trim()) || (it.l2 && it.l2.trim()));
+      if (hasScrollItems && paperOffsetY !== 0 && memoPaperImg.complete && memoPaperImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.drawImage(memoPaperImg, 420, 260 + paperOffsetY, 740, 670);
+        ctx.restore();
+      }
+
+      // 3. Scroll Checklist (3 paragraphs, sequential slide up)
+      const sConf = appConfig.layers.scroll;
+      const firstOff = sConf.firstLineOffset || 0;
+      const itemSpacing = 130 + (sConf.itemGap !== undefined ? sConf.itemGap : 40);
+
+      const sParagraphs = [
+        { sF: 24, eF: 36, l1: sConf.items[0].l1, l2: sConf.items[0].l2, baseOff: 0 },
+        { sF: 42, eF: 54, l1: sConf.items[1].l1, l2: sConf.items[1].l2, baseOff: itemSpacing },
+        { sF: 60, eF: 72, l1: sConf.items[2].l1, l2: sConf.items[2].l2, baseOff: itemSpacing * 2 }
+      ];
+
+      let maxScrollW = 0;
+      sParagraphs.forEach(p => {
+        if (currentFrame >= p.sF) {
+          const prog = Math.min(1.0, (currentFrame - p.sF) / (p.eF - p.sF));
+          const easeP = easeInOutQuad(prog);
+          const alpha = easeP;
+          const offsetY = (1.0 - easeP) * 8.0;
+
+          const weight = sConf.bold ? '600' : 'normal';
+          const fontStr = `${weight} ${sConf.size}px ${fFamily}`;
+          const cy = sConf.y + firstOff + p.baseOff + offsetY + paperOffsetY;
+          const lineGap = sConf.size * 0.65;
+
+          const m1 = drawSpacedText(p.l1, sConf.x, cy - lineGap, fontStr, `rgba(45, 45, 45, ${alpha})`, sConf.align, sConf.letterSpacing);
+          const m2 = drawSpacedText(p.l2, sConf.x, cy + lineGap, fontStr, `rgba(45, 45, 45, ${alpha})`, sConf.align, sConf.letterSpacing);
+          maxScrollW = Math.max(maxScrollW, m1.width, m2.width);
+        }
+      });
+
+      const lineGap = sConf.size * 0.65;
+      const topTextY = sConf.y + firstOff - lineGap - (sConf.size / 2) + paperOffsetY;
+      const bottomTextY = sConf.y + firstOff + itemSpacing * 2 + lineGap + (sConf.size / 2) + paperOffsetY;
+      const boxPadY = 16;
+      const boxPadX = 20;
+
+      let sbX = sConf.x - maxScrollW / 2;
+      if (sConf.align === 'left') sbX = sConf.x;
+      if (sConf.align === 'right') sbX = sConf.x - maxScrollW;
+      layerBoxes.scroll = {
+        x: sbX - boxPadX,
+        y: topTextY - boxPadY,
+        w: maxScrollW + boxPadX * 2,
+        h: (bottomTextY - topTextY) + boxPadY * 2
+      };
+
+      // 4. Right Message (3 lines, sequential slide up)
+      const rConf = appConfig.layers.right;
+      const rTimings = [
+        { sF: 78, eF: 90, off: 0 },
+        { sF: 86, eF: 98, off: rConf.gap },
+        { sF: 94, eF: 106, off: rConf.gap * 2 }
+      ];
+
+      let maxRightW = 0;
+      rConf.lines.forEach((text, i) => {
+        const tInfo = rTimings[i];
+        if (currentFrame >= tInfo.sF) {
+          const prog = Math.min(1.0, (currentFrame - tInfo.sF) / (tInfo.eF - tInfo.sF));
+          const easeP = easeInOutQuad(prog);
+          const alpha = easeP;
+          const offsetY = (1.0 - easeP) * 7.0;
+
+          const weight = rConf.bold ? 'bold' : '500';
+          const fontStr = `${weight} ${rConf.size}px ${fFamily}`;
+          const cy = rConf.y + tInfo.off + offsetY;
+
+          const m = drawSpacedText(text, rConf.x, cy, fontStr, `rgba(35, 35, 35, ${alpha})`, rConf.align, rConf.letterSpacing);
+          maxRightW = Math.max(maxRightW, m.width);
+        }
+      });
+
+      let rbX = rConf.x - maxRightW / 2;
+      if (rConf.align === 'left') rbX = rConf.x;
+      if (rConf.align === 'right') rbX = rConf.x - maxRightW;
+      layerBoxes.right = { x: rbX - 15, y: rConf.y - 35, w: maxRightW + 30, h: rConf.gap * 2 + 70 };
+
+      // 5. Punchline ("든든한 힘이 됩니다.", 1.04x bounce)
+      const pConf = appConfig.layers.punchline;
+      if (pConf.text && pConf.text.trim().length > 0 && currentFrame >= 106) {
+        const prog = Math.min(1.0, (currentFrame - 106) / 16.0);
+        const easeP = easeInOutQuad(prog);
+        const alpha = easeP;
+        const offsetY = (1.0 - easeP) * 7.0;
+
+        let scale = 1.0;
+        if (prog < 0.6) scale = 1.0 + (1.04 - 1.0) * (prog / 0.6);
+        else scale = 1.04 - (1.04 - 1.0) * ((prog - 0.6) / 0.4);
+
+        ctx.save();
+        ctx.translate(pConf.x, pConf.y + offsetY);
+        ctx.scale(scale, scale);
+
+        const weight = pConf.bold ? 'bold' : 'normal';
+        const fontStr = `${weight} ${pConf.size}px ${fFamily}`;
+        
+        ctx.font = fontStr;
+        const m = ctx.measureText(pConf.text);
+        const pW = m.width + (pConf.text.length - 1) * (pConf.letterSpacing || 0);
+        const pH = pConf.size;
+
+        drawSpacedText(pConf.text, 0, 0, fontStr, `rgba(25, 25, 25, ${alpha})`, pConf.align, pConf.letterSpacing);
+        ctx.restore();
+
+        let pbX = pConf.x - pW / 2;
+        if (pConf.align === 'left') pbX = pConf.x;
+        if (pConf.align === 'right') pbX = pConf.x - pW;
+        layerBoxes.punchline = { x: pbX - 10, y: pConf.y - pH / 2 - 10, w: pW + 20, h: pH + 20 };
+      }
+
+      // 5.5. Organization Name ("사단법인 PLAY온", appears frame >= 116 with fade-in and subtle slide)
+      const orgConf = appConfig.layers.org;
+      if (orgConf && orgConf.text && orgConf.text.trim().length > 0 && currentFrame >= 116) {
+        const prog = Math.min(1.0, (currentFrame - 116) / 14.0);
+        const easeP = easeInOutQuad(prog);
+        const alpha = easeP;
+        const offsetY = (1.0 - easeP) * 5.0;
+
+        ctx.save();
+        ctx.translate(orgConf.x, orgConf.y + offsetY);
+
+        const weight = orgConf.bold ? 'bold' : 'normal';
+        const fontStr = `${weight} ${orgConf.size}px ${fFamily}`;
+        ctx.font = fontStr;
+        const m = ctx.measureText(orgConf.text);
+        const oW = m.width + (orgConf.text.length - 1) * (orgConf.letterSpacing || 0);
+        const oH = orgConf.size;
+
+        drawSpacedText(orgConf.text, 0, 0, fontStr, `rgba(70, 70, 70, ${alpha * 0.95})`, orgConf.align, orgConf.letterSpacing);
+        ctx.restore();
+
+        let obX = orgConf.x - oW / 2;
+        if (orgConf.align === 'left') obX = orgConf.x;
+        if (orgConf.align === 'right') obX = orgConf.x - oW;
+        layerBoxes.org = { x: obX - 10, y: orgConf.y - oH / 2 - 8, w: oW + 20, h: oH + 16 };
+      }
+
+      // 6. Emoticons (Pink Heart & Yellow 3 Rays)
+      const motions = appConfig.motions || { emoticon: true, heart: 'bounce', ray: 'bounce', bubble: true, bubbleCount: 3 };
+      if (motions.emoticon) {
+        // A. Pink Heart (starts at 0.8s = frame 24, 2 bounces between frames 24~42)
+        if (motions.heart && motions.heart !== 'none') {
+          let heartScale = 1.0;
+          let heartRot = 0;
+          let heartAlpha = 0;
+
+          if (currentFrame >= 24) {
+            heartAlpha = Math.min(1.0, (currentFrame - 24) / 6.0);
+            if (motions.heart === 'bounce') {
+              if (currentFrame >= 24 && currentFrame <= 42) {
+                // 2 bounces, 9 frames per bounce
+                const bProg = ((currentFrame - 24) % 9) / 9.0;
+                heartScale = 1.0 + 0.10 * Math.sin(bProg * Math.PI);
+              }
+            } else if (motions.heart === 'wiggle') {
+              heartRot = Math.sin((currentFrame - 24) * 0.4) * (2 * Math.PI / 180);
+            }
+            // Draw cute pink heart at top-right of title badge (X: 1025, Y: 195)
+            drawHeart(1025, 195, 34, '#F8A5C2', heartAlpha, heartScale, heartRot);
+          }
+        }
+
+        // B. Yellow Emoticons (위아래 노랑색 이모티콘 3개 막대기: 처음에 2번씩 귀엽게 튕기는 모션)
+        if (motions.ray !== 'none' && rayTopImg.complete && rayBotImg.complete) {
+          // 처음에 2번 튕김 (Frame 10~22: 1차 튕김, Frame 24~36: 2차 튕김)
+          let rayScale = 1.0;
+          if (currentFrame >= 10 && currentFrame <= 22) {
+            const p = (currentFrame - 10) / 12.0;
+            rayScale = 1.0 + 0.32 * Math.sin(p * Math.PI);
+          } else if (currentFrame >= 24 && currentFrame <= 36) {
+            const p = (currentFrame - 24) / 12.0;
+            rayScale = 1.0 + 0.32 * Math.sin(p * Math.PI);
+          }
+
+          ctx.save();
+          // 1. Wipe static background rays cleanly with white
+          ctx.fillStyle = '#FFFFFF';
+          // Top ray wipe polygon
+          ctx.beginPath();
+          ctx.moveTo(1065, 170);
+          ctx.lineTo(1190, 170);
+          ctx.lineTo(1190, 315);
+          ctx.lineTo(1055, 315);
+          ctx.lineTo(1055, 230);
+          ctx.lineTo(1065, 200);
+          ctx.closePath();
+          ctx.fill();
+
+          // Bottom ray wipe rectangle
+          ctx.fillRect(1100, 815, 115, 150);
+
+          // 2. Draw Top Ray (Center: 1120, 247.5, Base size: 120x135)
+          ctx.save();
+          ctx.translate(1120, 247.5);
+          ctx.scale(rayScale, rayScale);
+          ctx.drawImage(rayTopImg, -60, -67.5, 120, 135);
+          ctx.restore();
+
+          // 3. Draw Bottom Ray (Center: 1152.5, 887.5, Base size: 105x135)
+          ctx.save();
+          ctx.translate(1152.5, 887.5);
+          ctx.scale(rayScale, rayScale);
+          ctx.drawImage(rayBotImg, -52.5, -67.5, 105, 135);
+          ctx.restore();
+
+          ctx.restore();
+        }
+      }
+
+      // 7. Draw In-place Pastel Soap Bubbles (Travel 0~5px, gentle pop 1.08x)
+      if (motions.bubble && (motions.bubbleCount === undefined || motions.bubbleCount > 0)) {
+        const allowedBubbles = BUBBLES.slice(0, motions.bubbleCount !== undefined ? motions.bubbleCount : 3);
+        allowedBubbles.forEach(b => {
+          if (currentFrame >= b.startFrame && currentFrame < b.popFrame) {
+            const t = (currentFrame - b.startFrame) / (b.popFrame - b.startFrame);
+            const easeT = easeInOutQuad(t);
+            const fadeIn = Math.min(1.0, (currentFrame - b.startFrame) / 8.0);
+
+            // In-place gentle float (travel distance restricted to 0~5px)
+            const cx = b.startX + (b.endX - b.startX) * easeT + Math.sin(currentFrame * 0.08) * 0.4;
+            const cy = b.startY + (b.endY - b.startY) * easeT + Math.cos(currentFrame * 0.07) * 0.3;
+            const r = b.sizePx / 2;
+
+            ctx.save();
+            ctx.globalAlpha = fadeIn;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = b.color;
+            ctx.fill();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = b.edgeColor;
+            ctx.stroke();
+
+            // Inner highlight dot
+            ctx.beginPath();
+            ctx.arc(cx - r * 0.35, cy - r * 0.35, Math.max(1.5, r * 0.28), 0, Math.PI * 2);
+            ctx.fillStyle = b.highlightColor;
+            ctx.fill();
+            ctx.restore();
+          } else if (currentFrame >= b.popFrame && currentFrame < (b.popFrame + b.popDuration)) {
+            // Pop effect: in-place 1.08x expansion and 0.15~0.20s fade
+            const popT = (currentFrame - b.popFrame) / b.popDuration;
+            const popScale = 1.0 + 0.08 * popT;
+            const popAlpha = (1.0 - popT) * 0.7;
+            const curR = b.maxSparkleR * Math.sin(popT * Math.PI);
+            const cx = b.endX;
+            const cy = b.endY;
+
+            ctx.save();
+            // Fading bubble ring slightly expanding in-place
+            ctx.beginPath();
+            ctx.arc(cx, cy, (b.sizePx / 2) * popScale, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${popAlpha * 0.8})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // 4 gentle cross sparkles
+            [0, 90, 180, 270].forEach(deg => {
+              const rad = deg * Math.PI / 180;
+              ctx.beginPath();
+              ctx.arc(cx + curR * Math.cos(rad), cy + curR * Math.sin(rad), 1.4, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 255, 255, ${popAlpha})`;
+              ctx.fill();
+            });
+            // 4 mini diagonal sparkles
+            [45, 135, 225, 315].forEach(deg => {
+              const rad = deg * Math.PI / 180;
+              ctx.beginPath();
+              ctx.arc(cx + (curR * 0.6) * Math.cos(rad), cy + (curR * 0.6) * Math.sin(rad), 1.0, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 255, 255, ${popAlpha * 0.7})`;
+              ctx.fill();
+            });
+            ctx.restore();
+          }
+        });
+      }
+
+      // 7.5. Character Finger Heart & Floating Pink Heart (처음부터 사랑손동작 고정, 분홍하트 아주 천천히 상승)
+      if (fingerHeartImg.complete && fingerHeartImg.naturalWidth > 0) {
+        ctx.save();
+        // 1. Wipe original resting hand cleanly above the sleeve cuff
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.moveTo(160, 635);
+        ctx.lineTo(150, 390);
+        ctx.lineTo(480, 390);
+        ctx.lineTo(480, 780);
+        ctx.lineTo(300, 780);
+        ctx.lineTo(285, 755);
+        ctx.lineTo(170, 640);
+        ctx.closePath();
+        ctx.fill();
+
+        // 2. Draw Finger Heart Hand (처음부터 100% 고정, 모션 없음)
+        ctx.drawImage(fingerHeartImg, 0, 0, 1920, 1080);
+        ctx.restore();
+
+        // 3. Floating Pink Heart (분홍 하트가 아주 아주 천천히 하늘로 올라가는 애니메이션)
+        const heartProg = Math.min(1.0, Math.max(0.0, currentFrame / 180.0));
+        const heartX = 380 + Math.sin(heartProg * 3.0 * Math.PI) * 12.0;
+        const heartY = 420 - 270.0 * heartProg;
+        const heartRot = Math.sin(heartProg * 3.0 * Math.PI) * 0.08;
+        const heartScale = 1.0 + Math.sin(currentFrame * 0.08) * 0.05;
+
+        drawHeart(heartX, heartY, 28, '#F8A5C2', 1.0, heartScale, heartRot);
+      }
+
+      // 8. Draw Selection Bounding Box & Corner Handles
+      if (selectedLayerKey && layerBoxes[selectedLayerKey]) {
+        const box = layerBoxes[selectedLayerKey];
+        ctx.save();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(box.x, box.y, box.w, box.h);
+
+        // Corner handles
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#10b981';
+        const handleSize = 8;
+        const corners = [
+          [box.x, box.y],
+          [box.x + box.w, box.y],
+          [box.x, box.y + box.h],
+          [box.x + box.w, box.y + box.h]
+        ];
+        corners.forEach(([hx, hy]) => {
+          ctx.fillRect(hx - handleSize/2, hy - handleSize/2, handleSize, handleSize);
+        });
+        ctx.restore();
+      }
+
+      updateUI();
+    }
+
+    // -----------------------------------------------------------
+    // Update Control Panel UI Values from State
+    // -----------------------------------------------------------
+    function updateControlUI() {
+      // Font
+      document.getElementById('fontFamilySelect').value = appConfig.fontFamily;
+
+      // Title
+      const t = appConfig.layers.title;
+      document.getElementById('inputTitle').value = t.text;
+      document.getElementById('inputTitleSize').value = t.size;
+      document.getElementById('rngTitleSize').value = t.size;
+      document.getElementById('lblTitleSize').innerText = `${t.size}px`;
+      document.getElementById('inputTitleLetterSpacing').value = t.letterSpacing || 0;
+      document.getElementById('rngTitleLetterSpacing').value = t.letterSpacing || 0;
+      document.getElementById('lblTitleLetterSpacing').innerText = `${t.letterSpacing || 0}px`;
+      document.getElementById('inputTitleX').value = Math.round(t.x);
+      document.getElementById('inputTitleY').value = Math.round(t.y);
+      ['Left', 'Center', 'Right'].forEach(a => {
+        document.getElementById(`btnTitleAlign${a}`).classList.toggle('active', t.align.toLowerCase() === a.toLowerCase());
+      });
+      document.getElementById('btnTitleBold').classList.toggle('active', t.bold);
+      document.getElementById('btnTitleBold').innerText = t.bold ? '굵게 (ON)' : '굵게 (OFF)';
+
+      // Scroll
+      const s = appConfig.layers.scroll;
+      if (document.getElementById('inputFirstLineOffset')) {
+        document.getElementById('inputFirstLineOffset').value = s.firstLineOffset || 0;
+        document.getElementById('rngFirstLineOffset').value = s.firstLineOffset || 0;
+        document.getElementById('lblFirstLineOffset').innerText = `${s.firstLineOffset || 0}px`;
+      }
+      if (document.getElementById('inputItemGap')) {
+        document.getElementById('inputItemGap').value = s.itemGap !== undefined ? s.itemGap : 40;
+        document.getElementById('rngItemGap').value = s.itemGap !== undefined ? s.itemGap : 40;
+        document.getElementById('lblItemGap').innerText = `${s.itemGap !== undefined ? s.itemGap : 40}px`;
+      }
+      document.getElementById('inputCheck1_L1').value = s.items[0].l1;
+      document.getElementById('inputCheck1_L2').value = s.items[0].l2;
+      document.getElementById('inputCheck2_L1').value = s.items[1].l1;
+      document.getElementById('inputCheck2_L2').value = s.items[1].l2;
+      document.getElementById('inputCheck3_L1').value = s.items[2].l1;
+      document.getElementById('inputCheck3_L2').value = s.items[2].l2;
+      document.getElementById('rngScrollSize').value = s.size;
+      document.getElementById('lblScrollSize').innerText = `${s.size}px`;
+      document.getElementById('rngScrollLetterSpacing').value = s.letterSpacing || 0;
+      document.getElementById('lblScrollLetterSpacing').innerText = `${s.letterSpacing || 0}px`;
+      document.getElementById('inputScrollX').value = Math.round(s.x);
+      document.getElementById('inputScrollY').value = Math.round(s.y);
+      ['Left', 'Center', 'Right'].forEach(a => {
+        document.getElementById(`btnScrollAlign${a}`).classList.toggle('active', s.align.toLowerCase() === a.toLowerCase());
+      });
+      document.getElementById('btnScrollBold').classList.toggle('active', s.bold);
+      document.getElementById('btnScrollBold').innerText = s.bold ? '굵게 (ON)' : '굵게 (OFF)';
+
+      // Right
+      const r = appConfig.layers.right;
+      document.getElementById('inputRightL1').value = r.lines[0];
+      document.getElementById('inputRightL2').value = r.lines[1];
+      document.getElementById('inputRightL3').value = r.lines[2];
+      document.getElementById('rngRightSize').value = r.size;
+      document.getElementById('lblRightSize').innerText = `${r.size}px`;
+      document.getElementById('rngRightGap').value = r.gap;
+      document.getElementById('lblRightGap').innerText = `${r.gap}px`;
+      document.getElementById('rngRightLetterSpacing').value = r.letterSpacing || 0;
+      document.getElementById('lblRightLetterSpacing').innerText = `${r.letterSpacing || 0}px`;
+      document.getElementById('inputRightX').value = Math.round(r.x);
+      document.getElementById('inputRightY').value = Math.round(r.y);
+      ['Left', 'Center', 'Right'].forEach(a => {
+        document.getElementById(`btnRightAlign${a}`).classList.toggle('active', r.align.toLowerCase() === a.toLowerCase());
+      });
+      document.getElementById('btnRightBold').classList.toggle('active', r.bold);
+      document.getElementById('btnRightBold').innerText = r.bold ? '굵게 (ON)' : '굵게 (OFF)';
+
+      // Punchline
+      const p = appConfig.layers.punchline;
+      document.getElementById('inputPunchline').value = p.text;
+      document.getElementById('inputPunchSize').value = p.size;
+      document.getElementById('rngPunchSize').value = p.size;
+      document.getElementById('lblPunchSize').innerText = `${p.size}px`;
+      document.getElementById('inputPunchLetterSpacing').value = p.letterSpacing || 0;
+      document.getElementById('rngPunchLetterSpacing').value = p.letterSpacing || 0;
+      document.getElementById('lblPunchLetterSpacing').innerText = `${p.letterSpacing || 0}px`;
+      document.getElementById('inputPunchX').value = Math.round(p.x);
+      document.getElementById('inputPunchY').value = Math.round(p.y);
+      ['Left', 'Center', 'Right'].forEach(a => {
+        document.getElementById(`btnPunchAlign${a}`).classList.toggle('active', p.align.toLowerCase() === a.toLowerCase());
+      });
+      document.getElementById('btnPunchBold').classList.toggle('active', p.bold);
+      document.getElementById('btnPunchBold').innerText = p.bold ? '굵게 (ON)' : '굵게 (OFF)';
+
+      // Org Name
+      const o = appConfig.layers.org || { text: '사단법인 PLAY온', size: 52, bold: false, align: 'right', letterSpacing: 1, x: 1745, y: 860 };
+      if (document.getElementById('inputOrg')) {
+        document.getElementById('inputOrg').value = o.text || '';
+        document.getElementById('inputOrgSize').value = o.size;
+        document.getElementById('rngOrgSize').value = o.size;
+        document.getElementById('lblOrgSize').innerText = `${o.size}px`;
+        document.getElementById('inputOrgLetterSpacing').value = o.letterSpacing || 0;
+        document.getElementById('rngOrgLetterSpacing').value = o.letterSpacing || 0;
+        document.getElementById('lblOrgLetterSpacing').innerText = `${o.letterSpacing || 0}px`;
+        document.getElementById('inputOrgX').value = Math.round(o.x);
+        document.getElementById('inputOrgY').value = Math.round(o.y);
+        ['Left', 'Center', 'Right'].forEach(a => {
+          const btn = document.getElementById(`btnOrgAlign${a}`);
+          if (btn) btn.classList.toggle('active', (o.align || 'center').toLowerCase() === a.toLowerCase());
+        });
+        const btnBold = document.getElementById('btnOrgBold');
+        if (btnBold) {
+          btnBold.classList.toggle('active', !!o.bold);
+          btnBold.innerText = o.bold ? '굵게 (ON)' : '굵게 (OFF)';
+        }
+      }
+
+      // Motions State
+      const m = appConfig.motions || { emoticon: true, heart: 'bounce', ray: 'bounce', bubble: true, bubbleCount: 3 };
+
+      const btnEmo = document.getElementById('btnEmoticonMotion');
+      if (btnEmo) {
+        btnEmo.innerText = m.emoticon ? '모션: ON' : '모션: OFF';
+        btnEmo.className = m.emoticon
+          ? 'px-2.5 py-1 rounded-lg border border-pink-400 bg-pink-500 text-white text-xs font-bold shadow-2xs transition'
+          : 'px-2.5 py-1 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-bold shadow-2xs transition';
+      }
+      if (document.getElementById('selHeartMotion')) {
+        document.getElementById('selHeartMotion').value = m.heart || 'bounce';
+      }
+      if (document.getElementById('selRayMotion')) {
+        document.getElementById('selRayMotion').value = m.ray || 'bounce';
+      }
+
+      const btnBub = document.getElementById('btnBubbleMotion');
+      if (btnBub) {
+        btnBub.innerText = m.bubble ? '모션: ON' : '모션: OFF';
+        btnBub.className = m.bubble
+          ? 'px-2.5 py-1 rounded-lg border border-blue-400 bg-blue-500 text-white text-xs font-bold shadow-2xs transition'
+          : 'px-2.5 py-1 rounded-lg border border-gray-300 bg-white text-gray-700 text-xs font-bold shadow-2xs transition';
+      }
+      if (document.getElementById('rngBubbleCount')) {
+        document.getElementById('rngBubbleCount').value = m.bubbleCount !== undefined ? m.bubbleCount : 3;
+        document.getElementById('lblBubbleCount').innerText = `${m.bubbleCount !== undefined ? m.bubbleCount : 3}개`;
+      }
+    }
+
+    // -----------------------------------------------------------
+    // Mouse Event Handlers for Drag & Drop
+    // -----------------------------------------------------------
+    function getCanvasCoordinates(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = WIDTH / rect.width;
+      const scaleY = HEIGHT / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      const { x, y } = getCanvasCoordinates(e);
+
+      // Hit testing in reverse order
+      const keys = ['org', 'punchline', 'right', 'scroll', 'title'];
+      let hitKey = null;
+
+      for (const k of keys) {
+        const box = layerBoxes[k];
+        if (box && x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) {
+          hitKey = k;
+          break;
+        }
+      }
+
+      if (hitKey) {
+        selectLayer(hitKey);
+        isDragging = true;
+        dragStartX = x;
+        dragStartY = y;
+        layerStartPosX = appConfig.layers[hitKey].x;
+        layerStartPosY = appConfig.layers[hitKey].y;
+        saveStateForUndo();
+      } else {
+        selectLayer(null);
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging || !selectedLayerKey) return;
+      const { x, y } = getCanvasCoordinates(e);
+      const dx = x - dragStartX;
+      const dy = y - dragStartY;
+
+      // Clamp within canvas boundaries
+      const newX = Math.max(50, Math.min(WIDTH - 50, layerStartPosX + dx));
+      const newY = Math.max(50, Math.min(HEIGHT - 50, layerStartPosY + dy));
+
+      appConfig.layers[selectedLayerKey].x = Math.round(newX);
+      appConfig.layers[selectedLayerKey].y = Math.round(newY);
+
+      // Update tooltip
+      const tooltip = document.getElementById('dragTooltip');
+      const rect = canvas.getBoundingClientRect();
+      tooltip.style.left = `${e.clientX - rect.left + 15}px`;
+      tooltip.style.top = `${e.clientY - rect.top + 15}px`;
+      tooltip.innerText = `X: ${Math.round(newX)}, Y: ${Math.round(newY)}`;
+      tooltip.classList.remove('hidden');
+
+      updateControlUI();
+      render();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        document.getElementById('dragTooltip').classList.add('hidden');
+        saveToLocalStorage();
+      }
+    });
+
+    // Arrow keys nudge (1px, Shift: 10px)
+    window.addEventListener('keydown', (e) => {
+      if (!selectedLayerKey) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+
+      const step = e.shiftKey ? 10 : 1;
+      let moved = false;
+
+      if (e.key === 'ArrowLeft') {
+        appConfig.layers[selectedLayerKey].x -= step;
+        moved = true;
+      } else if (e.key === 'ArrowRight') {
+        appConfig.layers[selectedLayerKey].x += step;
+        moved = true;
+      } else if (e.key === 'ArrowUp') {
+        appConfig.layers[selectedLayerKey].y -= step;
+        moved = true;
+      } else if (e.key === 'ArrowDown') {
+        appConfig.layers[selectedLayerKey].y += step;
+        moved = true;
+      }
+
+      if (moved) {
+        e.preventDefault();
+        saveToLocalStorage();
+        updateControlUI();
+        render();
+      }
+    });
+
+    // Undo / Redo Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+        if (e.shiftKey) {
+          // Redo
+          doRedo();
+        } else {
+          // Undo
+          doUndo();
+        }
+      } else if ((e.ctrlKey || e.metaKey) && e.key === 'y') {
+        doRedo();
+      }
+    });
+
+    function doUndo() {
+      if (undoStack.length === 0) return;
+      redoStack.push(JSON.stringify(appConfig));
+      const prev = undoStack.pop();
+      appConfig = JSON.parse(prev);
+      saveToLocalStorage();
+      updateControlUI();
+      render();
+    }
+
+    function doRedo() {
+      if (redoStack.length === 0) return;
+      undoStack.push(JSON.stringify(appConfig));
+      const next = redoStack.pop();
+      appConfig = JSON.parse(next);
+      saveToLocalStorage();
+      updateControlUI();
+      render();
+    }
+
+    document.getElementById('btnUndo').addEventListener('click', doUndo);
+    document.getElementById('btnRedo').addEventListener('click', doRedo);
+
+    // -----------------------------------------------------------
+    // Wire Input Controls to State & Auto-Save
+    // -----------------------------------------------------------
+    function bindInputs() {
+      // Font
+      document.getElementById('fontFamilySelect').addEventListener('change', (e) => {
+        saveStateForUndo();
+        appConfig.fontFamily = e.target.value;
+        render();
+      });
+
+      // Title
+      document.getElementById('inputTitle').addEventListener('input', (e) => {
+        appConfig.layers.title.text = e.target.value;
+        saveToLocalStorage();
+        render();
+      });
+      const updateTitleSize = (val) => {
+        appConfig.layers.title.size = parseInt(val, 10);
+        document.getElementById('inputTitleSize').value = val;
+        document.getElementById('rngTitleSize').value = val;
+        document.getElementById('lblTitleSize').innerText = `${val}px`;
+        saveToLocalStorage();
+        render();
+      };
+      document.getElementById('rngTitleSize').addEventListener('input', (e) => updateTitleSize(e.target.value));
+      document.getElementById('inputTitleSize').addEventListener('input', (e) => updateTitleSize(e.target.value));
+
+      const updateTitleSpacing = (val) => {
+        appConfig.layers.title.letterSpacing = parseInt(val, 10);
+        document.getElementById('inputTitleLetterSpacing').value = val;
+        document.getElementById('rngTitleLetterSpacing').value = val;
+        document.getElementById('lblTitleLetterSpacing').innerText = `${val}px`;
+        saveToLocalStorage();
+        render();
+      };
+      document.getElementById('rngTitleLetterSpacing').addEventListener('input', (e) => updateTitleSpacing(e.target.value));
+      document.getElementById('inputTitleLetterSpacing').addEventListener('input', (e) => updateTitleSpacing(e.target.value));
+
+      document.getElementById('inputTitleX').addEventListener('input', (e) => {
+        appConfig.layers.title.x = parseInt(e.target.value, 10) || 0;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('inputTitleY').addEventListener('input', (e) => {
+        appConfig.layers.title.y = parseInt(e.target.value, 10) || 0;
+        saveToLocalStorage();
+        render();
+      });
+
+      // Scroll Checklist - First Line Offset & Item Gap
+      const updateFirstLineOffset = (val) => {
+        const num = Math.max(0, Math.min(150, parseInt(val, 10) || 0));
+        appConfig.layers.scroll.firstLineOffset = num;
+        if (document.getElementById('inputFirstLineOffset')) document.getElementById('inputFirstLineOffset').value = num;
+        if (document.getElementById('rngFirstLineOffset')) document.getElementById('rngFirstLineOffset').value = num;
+        if (document.getElementById('lblFirstLineOffset')) document.getElementById('lblFirstLineOffset').innerText = `${num}px`;
+        saveToLocalStorage();
+        render();
+      };
+      if (document.getElementById('rngFirstLineOffset')) {
+        document.getElementById('rngFirstLineOffset').addEventListener('input', (e) => updateFirstLineOffset(e.target.value));
+      }
+      if (document.getElementById('inputFirstLineOffset')) {
+        document.getElementById('inputFirstLineOffset').addEventListener('input', (e) => updateFirstLineOffset(e.target.value));
+      }
+
+      const updateItemGap = (val) => {
+        const num = Math.max(0, Math.min(80, parseInt(val, 10) || 0));
+        appConfig.layers.scroll.itemGap = num;
+        appConfig.layers.scroll.gap = 130 + num;
+        if (document.getElementById('inputItemGap')) document.getElementById('inputItemGap').value = num;
+        if (document.getElementById('rngItemGap')) document.getElementById('rngItemGap').value = num;
+        if (document.getElementById('lblItemGap')) document.getElementById('lblItemGap').innerText = `${num}px`;
+        saveToLocalStorage();
+        render();
+      };
+      if (document.getElementById('rngItemGap')) {
+        document.getElementById('rngItemGap').addEventListener('input', (e) => updateItemGap(e.target.value));
+      }
+      if (document.getElementById('inputItemGap')) {
+        document.getElementById('inputItemGap').addEventListener('input', (e) => updateItemGap(e.target.value));
+      }
+
+      ['1_L1', '1_L2', '2_L1', '2_L2', '3_L1', '3_L2'].forEach(id => {
+        document.getElementById(`inputCheck${id}`).addEventListener('input', () => {
+          appConfig.layers.scroll.items[0].l1 = document.getElementById('inputCheck1_L1').value;
+          appConfig.layers.scroll.items[0].l2 = document.getElementById('inputCheck1_L2').value;
+          appConfig.layers.scroll.items[1].l1 = document.getElementById('inputCheck2_L1').value;
+          appConfig.layers.scroll.items[1].l2 = document.getElementById('inputCheck2_L2').value;
+          appConfig.layers.scroll.items[2].l1 = document.getElementById('inputCheck3_L1').value;
+          appConfig.layers.scroll.items[2].l2 = document.getElementById('inputCheck3_L2').value;
+          saveToLocalStorage();
+          render();
+        });
+      });
+      document.getElementById('rngScrollSize').addEventListener('input', (e) => {
+        appConfig.layers.scroll.size = parseInt(e.target.value, 10);
+        document.getElementById('lblScrollSize').innerText = `${e.target.value}px`;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('rngScrollLetterSpacing').addEventListener('input', (e) => {
+        appConfig.layers.scroll.letterSpacing = parseInt(e.target.value, 10);
+        document.getElementById('lblScrollLetterSpacing').innerText = `${e.target.value}px`;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('inputScrollX').addEventListener('input', (e) => {
+        appConfig.layers.scroll.x = parseInt(e.target.value, 10) || 0;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('inputScrollY').addEventListener('input', (e) => {
+        appConfig.layers.scroll.y = parseInt(e.target.value, 10) || 0;
+        saveToLocalStorage();
+        render();
+      });
+
+      // Right Message
+      [1, 2, 3].forEach(idx => {
+        document.getElementById(`inputRightL${idx}`).addEventListener('input', () => {
+          appConfig.layers.right.lines[idx - 1] = document.getElementById(`inputRightL${idx}`).value;
+          saveToLocalStorage();
+          render();
+        });
+      });
+      document.getElementById('rngRightSize').addEventListener('input', (e) => {
+        appConfig.layers.right.size = parseInt(e.target.value, 10);
+        document.getElementById('lblRightSize').innerText = `${e.target.value}px`;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('rngRightGap').addEventListener('input', (e) => {
+        appConfig.layers.right.gap = parseInt(e.target.value, 10);
+        document.getElementById('lblRightGap').innerText = `${e.target.value}px`;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('rngRightLetterSpacing').addEventListener('input', (e) => {
+        appConfig.layers.right.letterSpacing = parseInt(e.target.value, 10);
+        document.getElementById('lblRightLetterSpacing').innerText = `${e.target.value}px`;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('inputRightX').addEventListener('input', (e) => {
+        appConfig.layers.right.x = parseInt(e.target.value, 10) || 0;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('inputRightY').addEventListener('input', (e) => {
+        appConfig.layers.right.y = parseInt(e.target.value, 10) || 0;
+        saveToLocalStorage();
+        render();
+      });
+
+      // Punchline
+      document.getElementById('inputPunchline').addEventListener('input', (e) => {
+        appConfig.layers.punchline.text = e.target.value;
+        saveToLocalStorage();
+        render();
+      });
+      const updatePunchSize = (val) => {
+        appConfig.layers.punchline.size = parseInt(val, 10);
+        document.getElementById('inputPunchSize').value = val;
+        document.getElementById('rngPunchSize').value = val;
+        document.getElementById('lblPunchSize').innerText = `${val}px`;
+        saveToLocalStorage();
+        render();
+      };
+      document.getElementById('rngPunchSize').addEventListener('input', (e) => updatePunchSize(e.target.value));
+      document.getElementById('inputPunchSize').addEventListener('input', (e) => updatePunchSize(e.target.value));
+
+      const updatePunchSpacing = (val) => {
+        appConfig.layers.punchline.letterSpacing = parseInt(val, 10);
+        document.getElementById('inputPunchLetterSpacing').value = val;
+        document.getElementById('rngPunchLetterSpacing').value = val;
+        document.getElementById('lblPunchLetterSpacing').innerText = `${val}px`;
+        saveToLocalStorage();
+        render();
+      };
+      document.getElementById('rngPunchLetterSpacing').addEventListener('input', (e) => updatePunchSpacing(e.target.value));
+      document.getElementById('inputPunchLetterSpacing').addEventListener('input', (e) => updatePunchSpacing(e.target.value));
+
+      document.getElementById('inputPunchX').addEventListener('input', (e) => {
+        appConfig.layers.punchline.x = parseInt(e.target.value, 10) || 0;
+        saveToLocalStorage();
+        render();
+      });
+      document.getElementById('inputPunchY').addEventListener('input', (e) => {
+        appConfig.layers.punchline.y = parseInt(e.target.value, 10) || 0;
+        saveToLocalStorage();
+        render();
+      });
+
+      // Org Name Bindings
+      if (document.getElementById('inputOrg')) {
+        document.getElementById('inputOrg').addEventListener('input', (e) => {
+          if (!appConfig.layers.org) appConfig.layers.org = {};
+          appConfig.layers.org.text = e.target.value;
+          saveToLocalStorage();
+          render();
+        });
+      }
+      const updateOrgSize = (val) => {
+        if (!appConfig.layers.org) appConfig.layers.org = {};
+        appConfig.layers.org.size = parseInt(val, 10);
+        if (document.getElementById('inputOrgSize')) document.getElementById('inputOrgSize').value = val;
+        if (document.getElementById('rngOrgSize')) document.getElementById('rngOrgSize').value = val;
+        if (document.getElementById('lblOrgSize')) document.getElementById('lblOrgSize').innerText = `${val}px`;
+        saveToLocalStorage();
+        render();
+      };
+      if (document.getElementById('rngOrgSize')) {
+        document.getElementById('rngOrgSize').addEventListener('input', (e) => updateOrgSize(e.target.value));
+      }
+      if (document.getElementById('inputOrgSize')) {
+        document.getElementById('inputOrgSize').addEventListener('input', (e) => updateOrgSize(e.target.value));
+      }
+
+      const updateOrgSpacing = (val) => {
+        if (!appConfig.layers.org) appConfig.layers.org = {};
+        appConfig.layers.org.letterSpacing = parseInt(val, 10);
+        if (document.getElementById('inputOrgLetterSpacing')) document.getElementById('inputOrgLetterSpacing').value = val;
+        if (document.getElementById('rngOrgLetterSpacing')) document.getElementById('rngOrgLetterSpacing').value = val;
+        if (document.getElementById('lblOrgLetterSpacing')) document.getElementById('lblOrgLetterSpacing').innerText = `${val}px`;
+        saveToLocalStorage();
+        render();
+      };
+      if (document.getElementById('rngOrgLetterSpacing')) {
+        document.getElementById('rngOrgLetterSpacing').addEventListener('input', (e) => updateOrgSpacing(e.target.value));
+      }
+      if (document.getElementById('inputOrgLetterSpacing')) {
+        document.getElementById('inputOrgLetterSpacing').addEventListener('input', (e) => updateOrgSpacing(e.target.value));
+      }
+
+      if (document.getElementById('inputOrgX')) {
+        document.getElementById('inputOrgX').addEventListener('input', (e) => {
+          if (!appConfig.layers.org) appConfig.layers.org = {};
+          appConfig.layers.org.x = parseInt(e.target.value, 10) || 0;
+          saveToLocalStorage();
+          render();
+        });
+      }
+      if (document.getElementById('inputOrgY')) {
+        document.getElementById('inputOrgY').addEventListener('input', (e) => {
+          if (!appConfig.layers.org) appConfig.layers.org = {};
+          appConfig.layers.org.y = parseInt(e.target.value, 10) || 0;
+          saveToLocalStorage();
+          render();
+        });
+      }
+
+      // Motion Listeners
+      const selHeart = document.getElementById('selHeartMotion');
+      if (selHeart) {
+        selHeart.addEventListener('change', (e) => {
+          saveStateForUndo();
+          if (!appConfig.motions) appConfig.motions = {};
+          appConfig.motions.heart = e.target.value;
+          saveToLocalStorage();
+          render();
+        });
+      }
+      const selRay = document.getElementById('selRayMotion');
+      if (selRay) {
+        selRay.addEventListener('change', (e) => {
+          saveStateForUndo();
+          if (!appConfig.motions) appConfig.motions = {};
+          appConfig.motions.ray = e.target.value;
+          saveToLocalStorage();
+          render();
+        });
+      }
+      const rngBub = document.getElementById('rngBubbleCount');
+      if (rngBub) {
+        rngBub.addEventListener('input', (e) => {
+          if (!appConfig.motions) appConfig.motions = {};
+          appConfig.motions.bubbleCount = parseInt(e.target.value, 10);
+          document.getElementById('lblBubbleCount').innerText = `${e.target.value}개`;
+          saveToLocalStorage();
+          render();
+        });
+      }
+
+      // Reset All
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        if (confirm('모든 편집 설정을 기본값으로 복원하시겠습니까?')) {
+          saveStateForUndo();
+          appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+          localStorage.removeItem('playon_goodthought_b_config');
+          updateControlUI();
+          render();
+        }
+      });
+    }
+
+    // -----------------------------------------------------------
+    // UI Update & Timeline Loop
+    // -----------------------------------------------------------
+    function updateUI() {
+      const curSec = (currentFrame / FPS).toFixed(2);
+      const txtTimestamp = document.getElementById('txtTimestamp');
+      if (txtTimestamp) txtTimestamp.innerText = `${curSec}s / Frame ${currentFrame}`;
+      const lblCurrentTime = document.getElementById('lblCurrentTime');
+      if (lblCurrentTime) lblCurrentTime.innerText = `${curSec}s`;
+      const timeSlider = document.getElementById('timeSlider');
+      if (timeSlider) timeSlider.value = currentFrame;
+
+      // Monitor Highlights (if present)
+      const m1 = document.getElementById('monBubble1');
+      const m2 = document.getElementById('monBubble2');
+      const m3 = document.getElementById('monBubble3');
+      const mq = document.getElementById('monQuiet');
+
+      if (m1) m1.style.borderColor = (currentFrame >= 18 && currentFrame <= 59) ? '#3b82f6' : '';
+      if (m2) m2.style.borderColor = (currentFrame >= 60 && currentFrame <= 100) ? '#ec4899' : '';
+      if (m3) m3.style.borderColor = (currentFrame >= 102 && currentFrame <= 140) ? '#a855f7' : '';
+      if (mq) mq.style.borderColor = (currentFrame >= 135) ? '#10b981' : '';
+    }
+
+    let lastAnimTime = 0;
+    let animReqId = null;
+
+    function animLoop(timestamp) {
+      if (!isPlaying) return;
+      if (!lastAnimTime) lastAnimTime = timestamp;
+      const elapsed = timestamp - lastAnimTime;
+      const frameInterval = (1000 / FPS) / playbackSpeed;
+
+      if (elapsed >= frameInterval) {
+        lastAnimTime = timestamp - (elapsed % frameInterval);
+        currentFrame++;
+        if (currentFrame > TOTAL_FRAMES) {
+          currentFrame = 0;
+        }
+        render();
+      }
+      animReqId = requestAnimationFrame(animLoop);
+    }
+
+    function togglePlay() {
+      if (!isPlaying && currentFrame >= TOTAL_FRAMES) {
+        currentFrame = 0;
+      }
+      isPlaying = !isPlaying;
+      const playIcon = document.getElementById('playIcon');
+      const playText = document.getElementById('playText');
+      if (playIcon) playIcon.innerText = isPlaying ? 'pause' : 'play_arrow';
+      if (playText) playText.innerText = isPlaying ? '일시정지 (Space)' : '재생 (Space)';
+
+      if (isPlaying) {
+        lastAnimTime = performance.now();
+        animReqId = requestAnimationFrame(animLoop);
+      } else {
+        if (animReqId) {
+          cancelAnimationFrame(animReqId);
+          animReqId = null;
+        }
+      }
+    }
+
+    // -----------------------------------------------------------
+    // Event Listeners
+    // -----------------------------------------------------------
+    document.getElementById('btnPlayPause').addEventListener('click', togglePlay);
+    document.getElementById('btnReset').addEventListener('click', () => {
+      currentFrame = 0;
+      render();
+    });
+    document.getElementById('btnJump18').addEventListener('click', () => {
+      currentFrame = 54;
+      render();
+    });
+    document.getElementById('btnJump32').addEventListener('click', () => {
+      currentFrame = 96;
+      render();
+    });
+    document.getElementById('btnJump45').addEventListener('click', () => {
+      currentFrame = 135;
+      render();
+    });
+    document.getElementById('timeSlider').addEventListener('input', (e) => {
+      currentFrame = parseInt(e.target.value);
+      render();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        togglePlay();
+      }
+    });
+
+    // Capture Frame to PNG (without selection box)
+    function downloadCurrentFrame() {
+      const prevSelected = selectedLayerKey;
+      selectedLayerKey = null;
+      render();
+      const link = document.createElement('a');
+      link.download = `좋은생각B_1920x1080_프레임${currentFrame}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      selectedLayerKey = prevSelected;
+      render();
+    }
+
+    function exportConfigJson() {
+      const exportData = {
+        project: {
+          title: "Sleep_Management_Guide_Motion_B",
+          aspectRatio: "16:9",
+          resolution: { width: 1920, height: 1080 },
+          fps: 30,
+          totalFrames: 180,
+          durationSeconds: 6.0
+        },
+        config: appConfig,
+        bubbles: BUBBLES
+      };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = '가로형 좋은생각 B-사용자설정.json';
+      link.click();
+    }
+
+    document.getElementById('btnCaptureFrame').addEventListener('click', downloadCurrentFrame);
+    const btnTimelineCap = document.getElementById('btnCaptureFrameTimeline');
+    if (btnTimelineCap) btnTimelineCap.addEventListener('click', downloadCurrentFrame);
+    const btnSideCap = document.getElementById('btnSideCaptureFrame');
+    if (btnSideCap) btnSideCap.addEventListener('click', downloadCurrentFrame);
+
+    document.getElementById('btnExportJson').addEventListener('click', exportConfigJson);
+    const btnSideExp = document.getElementById('btnSideExportJson');
+    if (btnSideExp) btnSideExp.addEventListener('click', exportConfigJson);
+
+    // MP4 Video Generation & Download
+    async function downloadMp4Video() {
+      const btn = document.getElementById('btnHeaderDownloadMp4');
+      const btnSide = document.getElementById('btnSideDownloadMp4');
+
+      const originalText = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-80', 'cursor-wait');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[17px] animate-spin">refresh</span><span>영상 녹화 중...</span>';
+      }
+      if (btnSide) {
+        btnSide.disabled = true;
+        btnSide.classList.add('opacity-80', 'cursor-wait');
+        btnSide.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span><span>녹화 중...</span>';
+      }
+
+      showToast('🎬 6초 모션 영상을 렌더링 중입니다. 잠시만 기다려주세요...');
+
+      try {
+        if (isPlaying) togglePlay();
+        currentFrame = 0;
+        render();
+
+        const stream = canvas.captureStream(30);
+        let mimeType = 'video/mp4;codecs=avc1';
+        if (!MediaRecorder.isTypeSupported(mimeType)) {
+          mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+        }
+
+        const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 6000000 });
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: mimeType });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'PLAYON_좋은생각B_6초.mp4';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('opacity-80', 'cursor-wait');
+            btn.innerHTML = originalText;
+          }
+          if (btnSide) {
+            btnSide.disabled = false;
+            btnSide.classList.remove('opacity-80', 'cursor-wait');
+            btnSide.innerHTML = '<span class="material-symbols-outlined text-[17px]">movie_filter</span><span>6초 MP4 다운로드</span>';
+          }
+          showToast('✅ 6초 MP4 비디오가 성공적으로 다운로드되었습니다!');
+        };
+
+        recorder.start();
+
+        const frameInterval = 1000 / FPS;
+        const renderRecordStep = () => {
+          currentFrame++;
+          render();
+          if (currentFrame < TOTAL_FRAMES) {
+            setTimeout(renderRecordStep, frameInterval);
+          } else {
+            setTimeout(() => {
+              recorder.stop();
+            }, 300);
+          }
+        };
+        setTimeout(renderRecordStep, frameInterval);
+
+      } catch (err) {
+        console.warn('Canvas record fallback:', err);
+        const a = document.createElement('a');
+        a.href = 'videos/GoodThoughtB_6s.mp4';
+        a.download = 'PLAYON_좋은생각B_6초.mp4';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-80', 'cursor-wait');
+          btn.innerHTML = originalText;
+        }
+        if (btnSide) {
+          btnSide.disabled = false;
+          btnSide.classList.remove('opacity-80', 'cursor-wait');
+          btnSide.innerHTML = '<span class="material-symbols-outlined text-[17px]">movie_filter</span><span>6초 MP4 다운로드</span>';
+        }
+        showToast('✅ 6초 MP4 비디오를 다운로드합니다!');
+      }
+    }
+
+    // 카카오톡 공유
+    function shareKakaoNotice() {
+      const shareTitle = 'PLAY온 — 좋은생각 B 감성 모션 스튜디오';
+      const shareText = `[PLAY온 좋은생각 B] 숙면비결 6초 모션그래픽\n${window.location.href}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: window.location.href,
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText).then(() => {
+          showToast('💬 카톡 공유 링크가 복사되었습니다! 카카오톡 대화방에 붙여넣기(Ctrl+V)하세요. ✨');
+        }).catch(() => {
+          showToast('💬 영상을 다운로드하신 후 카카오톡으로 전송하시면 100% 원본 화질로 공유됩니다!');
+        });
+      }
+    }
+
+    // 토스트 팝업 함수
+    function showToast(msg) {
+      let toast = document.getElementById('toastNotification');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toastNotification';
+        toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-950/95 text-white text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 border border-emerald-500/40';
+        toast.innerHTML = '<span class="material-symbols-outlined text-[18px] text-emerald-400">check_circle</span><span id="toastMessage"></span>';
+        document.body.appendChild(toast);
+      }
+      const toastMsg = document.getElementById('toastMessage');
+      if (toastMsg) toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3500);
+    }
+
+    // Import JSON
+    document.getElementById('inputImportJson').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const data = JSON.parse(event.target.result);
+          if (data.config) {
+            saveStateForUndo();
+            appConfig = Object.assign(appConfig, data.config);
+            saveToLocalStorage();
+            updateControlUI();
+            render();
+            alert('설정 JSON을 성공적으로 불러왔습니다!');
+          }
+        } catch (err) {
+          alert('JSON 파일 형식이 올바르지 않습니다: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Initialize
+    bindInputs();
+    updateControlUI();
+    render();
+  </script>
+</body>
+</html>

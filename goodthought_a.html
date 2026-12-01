@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLAY온 — 좋은생각 A 종이질감 감성 모션 스튜디오</title>
+
+  <!-- Google Web Fonts & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Hi+Melody&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Nanum Gothic", sans-serif;
+    }
+    /* ---------------------------------------------------- */
+    /* 눈누 8종 사용자 선택 글씨체 @font-face 정의            */
+    /* ---------------------------------------------------- */
+    /* 1. 강원교육모두체 (공공누리 제1유형 · 활성화) */
+    @font-face {
+      font-family: 'GangwonEduModu';
+      src: url('fonts/GangwonEdu_OTFBoldA.woff') format('woff'),
+           url('fonts/GangwonEdu_OTFBoldA.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEdu_OTFBoldA.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    /* 2. 오이냉체 (얼리폰트 · 조건부 라이선스) */
+    @font-face {
+      font-family: 'CucumberSalad';
+      src: url('fonts/EF_cucumbersalad.woff2') format('woff2'),
+           url('fonts/EF_cucumbersalad.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-EF@1.0/EF_cucumbersalad.woff2') format('woff2');
+      font-weight: normal;
+      font-display: swap;
+    }
+    /* 3. 부산단디손글씨 (공공누리 제1유형 · 활성화) */
+    @font-face {
+      font-family: 'BusanDandiHandwriting';
+      src: url('fonts/BusanDandiHandwriting.woff2') format('woff2'),
+           url('fonts/BusanDandiHandwriting.ttf') format('truetype');
+      font-weight: normal;
+      font-display: swap;
+    }
+    /* 4. 조선굴림체 (조선일보 무료 · 활성화) */
+    @font-face {
+      font-family: 'JoseonGulim';
+      src: url('fonts/ChosunGu.woff') format('woff'),
+           url('fonts/ChosunGu.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff') format('woff');
+      font-weight: normal;
+      font-display: swap;
+    }
+    /* 5. G마켓 산스 (SIL OFL · 활성화) */
+    @font-face {
+      font-family: 'GmarketSans';
+      src: url('fonts/GmarketSansBold.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    /* 6. 메모먼트 꾹꾹체 (웹임베딩 제한 비활성화) */
+    @font-face {
+      font-family: 'MemomentKkukkukk';
+      src: local('MemomentKkukkukk'), local('메모먼트 꾹꾹체');
+      font-display: swap;
+    }
+    /* 7. 부산단디명조 (공공누리 제1유형 · 활성화) */
+    @font-face {
+      font-family: 'BusanDandiMyeongjo';
+      src: url('fonts/BusanDandiMyeongjoB.woff2') format('woff2'),
+           url('fonts/BusanDandiMyeongjoB.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    /* 8. 조선일보명조체 (조선일보 무료 · 활성화) */
+    @font-face {
+      font-family: 'ChosunIlboMyungjo';
+      src: url('fonts/Chosunilbo_myungjo.woff') format('woff'),
+           url('fonts/Chosunilbo_myungjo.ttf') format('truetype'),
+           url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Chosunilbo_myungjo.woff') format('woff');
+      font-weight: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Nanum Pen Script';
+      src: url('fonts/NanumPenScript-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Nanum Brush Script';
+      src: url('fonts/NanumBrushScript-Regular.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Gaegu';
+      src: url('fonts/Gaegu-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'Hi Melody';
+      src: url('fonts/HiMelody-Regular.ttf') format('truetype');
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #d97706; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #fef3c7; }
+  </style>
+</head>
+<body class="bg-[#FAF5E9] text-gray-900 min-h-screen flex flex-col antialiased selection:bg-amber-300 selection:text-amber-950">
+
+  <!-- ============================================================== -->
+  <!-- 1. 상단 글로벌 네비게이션 헤더 -->
+  <!-- ============================================================== -->
+  <header class="h-16 border-b border-amber-200/80 bg-white/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 shrink-0 shadow-xs">
+    <div class="flex items-center gap-3">
+      <!-- 모션그래픽 목록으로 돌아가기 버튼 -->
+      <a href="index.html#motion" id="btnBackToMotionList" onclick="window.location.href = window.location.pathname.includes('/모션그래픽') || window.location.pathname.includes('/good_thought') ? '../index.html#motion' : 'index.html#motion'; return false;"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-bold border border-amber-300 shadow-2xs transition-all active:scale-95 cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>모션 목록</span>
+      </a>
+
+      <a href="motion_templates.html" id="btnNavMotionTemplates"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold shadow-2xs transition-all active:scale-95 cursor-pointer">
+        <span>🎬</span>
+        <span>모션 템플릿</span>
+      </a>
+
+      <div class="h-5 w-px bg-amber-200 hidden sm:block"></div>
+
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center font-bold text-sm shadow-xs">
+          ✉️
+        </span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-bold text-sm sm:text-base text-gray-900 tracking-tight">좋은생각 A · 감성 모션 스튜디오</h1>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-[10px] font-bold">종이질감 템플릿</span>
+          </div>
+          <p class="text-[11px] text-gray-500 hidden sm:block">감성 문구를 입력하면 손글씨와 미세 모션이 살아 숨쉬는 5초 영상을 제작합니다</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우측 헤더 액션 -->
+    <div class="flex items-center gap-2">
+      <button type="button" id="btnHeaderCopyPrompt" onclick="copyPromptToClipboard()"
+        class="px-3 py-2 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold transition-all shadow-2xs flex items-center gap-1 active:scale-95">
+        <span class="material-symbols-outlined text-[16px]">content_copy</span>
+        <span class="hidden sm:inline">프롬프트 </span>복사하기
+      </button>
+
+      <button type="button" id="btnHeaderDownloadImage" onclick="downloadImageStill()"
+        class="px-3 py-2 rounded-xl bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 active:scale-95">
+        <span class="material-symbols-outlined text-[17px]">photo_camera</span>
+        <span class="hidden sm:inline">이미지 </span>저장
+      </button>
+
+      <button type="button" id="btnHeaderDownloadMp4" onclick="downloadMp4Video()"
+        class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-black shadow-md shadow-amber-500/20 transition-all flex items-center gap-1.5 active:scale-95">
+        <span class="material-symbols-outlined text-[17px]">download</span>
+        <span>MP4 다운로드</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- 2. 메인 워크스페이스 레이아웃 (좌측: 프리뷰 & 플레이어 / 우측: 컨트롤 패널) -->
+  <!-- ============================================================== -->
+  <main class="flex-1 flex flex-col lg:flex-row overflow-x-hidden min-h-0 bg-[#FAF5E9]">
+
+    <!-- ------------------------------------------------------------ -->
+    <!-- [좌측] 영상 미리보기 & 실시간 모션 플레이어 컨트롤러 -->
+    <!-- ------------------------------------------------------------ -->
+    <section class="w-full lg:flex-1 flex flex-col items-center justify-center p-3 sm:p-5 lg:p-6 bg-gradient-to-b from-[#F5EEDC] to-[#EFE6D2] border-b lg:border-b-0 lg:border-r border-amber-200/90 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:overflow-hidden shrink-0">
+      
+      <!-- 캔버스 프레임 (세로 9:16 / 가로 16:9 반응형 자동 전환) -->
+      <div id="canvasViewportFrame"
+        class="relative shadow-2xl rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-amber-300/80 bg-[#FDF6E2] flex items-center justify-center transition-all duration-300"
+        style="width: 360px; height: 640px; max-width: 90vw; max-height: calc(100vh - 14rem);">
+        
+        <!-- 실시간 렌더링 캔버스 (내부 해상도 1080x1920 or 1920x1080) -->
+        <canvas id="motionCanvas" width="1080" height="1920" class="w-full h-full object-contain"></canvas>
+
+        <!-- 모션 상태 뱃지 (5초 @ 30fps) -->
+        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white font-mono text-[11px] font-bold flex items-center gap-1.5 pointer-events-none">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="badgeResolution">1080×1920 (9:16)</span>
+        </div>
+
+        <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amber-500/90 backdrop-blur-md text-white font-mono text-[11px] font-black pointer-events-none shadow-xs">
+          5초 모션그래픽
+        </div>
+      </div>
+
+      <!-- 타임라인 스크러버 & 플레이어 컨트롤 바 -->
+      <div class="w-full max-w-[500px] mt-3 flex flex-col gap-2 bg-white/90 backdrop-blur-md p-3 rounded-2xl border border-amber-200 shrink-0 shadow-md">
+        
+        <!-- 재생/일시정지/처음부터 버튼 및 프레임 표시 -->
+        <div class="flex items-center justify-between text-xs text-gray-700">
+          <div class="flex items-center gap-2">
+            <!-- 재생 / 일시정지 -->
+            <button type="button" id="btnPlayPause" onclick="togglePlay()"
+              class="w-8 h-8 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-bold flex items-center justify-center transition shadow-xs active:scale-90">
+              <span class="material-symbols-outlined text-[18px]" id="iconPlayPause">pause</span>
+            </button>
+
+            <!-- 처음부터 재생 -->
+            <button type="button" onclick="restartVideo()"
+              class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold flex items-center gap-1 transition active:scale-95" title="처음부터 재생">
+              <span class="material-symbols-outlined text-[14px]">replay</span>
+              <span>처음부터</span>
+            </button>
+
+            <!-- 타임코드 / 프레임 카운터 -->
+            <span class="font-mono text-gray-600 text-xs pl-1">
+              <span id="lblTimeSeconds" class="font-bold text-gray-900">0.0s</span>
+              <span class="text-gray-400">/ 5.0s</span>
+              <span class="text-[10px] text-gray-400">(<span id="lblFrame">0</span>/150F)</span>
+            </span>
+          </div>
+
+          <!-- 재생 속도 컨트롤러 (0.5x / 0.75x / 1.0x) -->
+          <div class="flex items-center gap-1 bg-amber-50 p-1 rounded-xl border border-amber-200 text-xs">
+            <span class="text-amber-800 text-[11px] font-bold px-1">속도:</span>
+            <button type="button" onclick="setSpeed(0.5)" id="btnSpeed05" class="speed-btn px-2 py-0.5 rounded-lg text-gray-600 hover:text-gray-900 transition">0.5x</button>
+            <button type="button" onclick="setSpeed(0.75)" id="btnSpeed075" class="speed-btn px-2 py-0.5 rounded-lg text-gray-600 hover:text-gray-900 transition">0.75x</button>
+            <button type="button" onclick="setSpeed(1.0)" id="btnSpeed10" class="speed-btn px-2 py-0.5 rounded-lg bg-amber-500 text-white font-bold shadow-2xs transition">1.0x</button>
+          </div>
+        </div>
+
+        <!-- 재생 위치 슬라이더 (0 ~ 150 프레임) -->
+        <input id="timelineSlider" type="range" min="0" max="150" value="0"
+          oninput="seekFrame(this.value)"
+          class="w-full h-2 bg-amber-100 rounded-lg appearance-none cursor-pointer accent-amber-500">
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <!-- [우측] 텍스트 입력 및 상세 디자인 설정 컨트롤 패널 -->
+    <!-- ------------------------------------------------------------ -->
+    <aside class="w-full lg:w-[480px] p-4 sm:p-6 flex flex-col gap-4 overflow-y-auto lg:h-[calc(100vh-4rem)] custom-scrollbar">
+
+      <!-- 세로(9:16) / 가로(16:9) 선택 -->
+      <div class="bg-white rounded-2xl p-4 border border-amber-200/90 shadow-2xs space-y-2.5">
+        <label class="text-xs font-bold text-gray-800 flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-amber-600">aspect_ratio</span>
+            <span>화면 비율 선택</span>
+          </span>
+          <span class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+            인스타 쇼츠 / 유튜브 가로
+          </span>
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnAspectPortrait" onclick="setAspectRatio('9:16')"
+            class="aspect-btn py-2.5 px-3 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm border border-amber-600 shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span>▯</span> <span>세로형 9:16 (숏폼·릴스)</span>
+          </button>
+          <button type="button" id="btnAspectLandscape" onclick="setAspectRatio('16:9')"
+            class="aspect-btn py-2.5 px-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold text-xs sm:text-sm border border-gray-200 flex items-center justify-center gap-1.5 transition active:scale-95">
+            <span>▭</span> <span>가로형 16:9 (유튜브)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 글씨체 (폰트 8종) 및 영역별 개별 선택 UI -->
+      <div class="bg-white rounded-2xl p-4 border border-amber-200/90 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-amber-600">format_paint</span>
+            <span>사용자 선택 글씨체 (눈누 8종 후보)</span>
+          </label>
+          <button type="button" onclick="toggleFontAdvanced()" id="btnFontModeToggle" class="text-[11px] font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded border border-amber-300 transition">
+            부위별 개별 선택 ▾
+          </button>
+        </div>
+
+        <!-- 1. 일괄 전체 글씨체 선택 -->
+        <div id="fontGroupGlobal" class="space-y-1">
+          <label class="text-[11px] font-semibold text-gray-600 flex items-center justify-between">
+            <span>전체 일괄 적용 글씨체</span>
+            <span class="text-[10px] text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded font-bold">실시간 반영</span>
+          </label>
+          <select id="selectFontFamily" onchange="applyGlobalFont(this.value)"
+            class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-gray-900 font-bold focus:outline-none focus:border-amber-500 cursor-pointer">
+            <optgroup label="✨ 사용자 선택 눈누 8종 글씨체">
+              <option value="'GangwonEduModu', sans-serif" style="font-family: 'GangwonEduModu', sans-serif;" selected>1. 강원교육모두체 [공공누리1유형 · 활성화]</option>
+              <option value="'CucumberSalad', cursive" style="font-family: 'CucumberSalad', cursive;">2. 오이냉체 (얼리폰트) [⚠️ 조건부: 서버임베딩 문의필요]</option>
+              <option value="'BusanDandiHandwriting', cursive" style="font-family: 'BusanDandiHandwriting', cursive;">3. 부산단디손글씨 (부산시청) [공공누리1유형 · 활성화]</option>
+              <option value="'JoseonGulim', sans-serif" style="font-family: 'JoseonGulim', sans-serif;">4. 조선굴림체 (조선일보) [조선일보 무료 · 활성화]</option>
+              <option value="'GmarketSans', sans-serif" style="font-family: 'GmarketSans', sans-serif;">5. G마켓 산스 (G마켓) [SIL OFL · 활성화]</option>
+              <option value="'MemomentKkukkukk', cursive" style="font-family: 'MemomentKkukkukk', cursive;" disabled>6. 메모먼트 꾹꾹체 [⚠️ 비활성화: 웹임베딩/API 불가]</option>
+              <option value="'BusanDandiMyeongjo', serif" style="font-family: 'BusanDandiMyeongjo', serif;">7. 부산단디명조 (부산시청) [공공누리1유형 · 활성화]</option>
+              <option value="'ChosunIlboMyungjo', serif" style="font-family: 'ChosunIlboMyungjo', serif;">8. 조선일보명조체 (조선일보) [조선일보 무료 · 활성화]</option>
+            </optgroup>
+            <optgroup label="🍃 기존 감성 손글씨체">
+              <option value="'NanumBaReunHiPi', cursive" style="font-family: 'NanumBaReunHiPi', cursive;">나눔손글씨 바른히피 (도톰하고 둥근 손글씨)</option>
+              <option value="'Nanum Pen Script', cursive" style="font-family: 'Nanum Pen Script', cursive;">나눔손글씨 펜 (정갈한 손편지체)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- 2. 제목/본문/하단 개별 선택 (토글 접이식) -->
+        <div id="fontGroupIndividual" class="hidden space-y-2 pt-2 border-t border-amber-100 bg-amber-50/50 p-2.5 rounded-xl">
+          <!-- 제목 폰트 -->
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-gray-700">🏷️ 태그 제목 폰트</label>
+            <select id="selectTitleFont" onchange="updateDesign()"
+              class="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-800 font-bold focus:outline-none focus:border-amber-500 cursor-pointer">
+            </select>
+          </div>
+          <!-- 본문 폰트 -->
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-gray-700">📜 편지 본문 폰트</label>
+            <select id="selectBodyFont" onchange="updateDesign()"
+              class="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-800 font-bold focus:outline-none focus:border-amber-500 cursor-pointer">
+            </select>
+          </div>
+          <!-- 하단 폰트 -->
+          <div class="space-y-1">
+            <label class="text-[11px] font-bold text-gray-700">💬 하단 좋은 글귀 폰트</label>
+            <select id="selectQuoteFont" onchange="updateDesign()"
+              class="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-xs text-gray-800 font-bold focus:outline-none focus:border-amber-500 cursor-pointer">
+            </select>
+          </div>
+        </div>
+
+        <!-- 폰트 로딩 경고/상태 메시지 바 -->
+        <div id="fontStatusAlert" class="hidden p-2 rounded-lg bg-red-50 border border-red-200 text-[11px] text-red-700 flex items-start gap-1.5">
+          <span class="material-symbols-outlined text-[15px] shrink-0 text-red-600">error</span>
+          <span id="fontStatusMsg">폰트 로딩 오류</span>
+        </div>
+
+        <!-- 글자 크기 슬라이더 -->
+        <div class="flex items-center justify-between pt-1 text-xs text-gray-600">
+          <span>글자 크기 배율</span>
+          <span id="lblFontScale" class="font-mono font-bold text-amber-700">1.0x</span>
+        </div>
+        <input id="sliderFontScale" type="range" min="0.8" max="1.2" step="0.05" value="1.0"
+          oninput="setFontScale(this.value)"
+          class="w-full h-1.5 bg-amber-100 rounded-lg appearance-none cursor-pointer accent-amber-500">
+      </div>
+
+      <!-- 상단 태그 텍스트 ('나에게' 등, 최대 10자) -->
+      <div class="bg-white rounded-2xl p-4 border border-amber-200/90 shadow-2xs space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+            <span>상단 태그 텍스트 (피치 찢어진 종이 태그)</span>
+          </label>
+          <span id="badgeCharCount" class="text-[11px] text-gray-500 font-semibold">3/10자 (최대 10자)</span>
+        </div>
+        <input id="inputBadgeText" type="text" value="" maxlength="10"
+          oninput="handleBadgeInput(this)"
+          class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 font-bold focus:outline-none focus:border-amber-500">
+        <p id="badgeWarning" class="text-[11px] text-red-500 hidden font-medium">⚠️ 최대 10자까지 입력 가능합니다. (자동 조절 및 1줄 유지)</p>
+      </div>
+
+      <!-- 5줄 문구 입력 영역 (편지지 본문) -->
+      <div class="bg-white rounded-2xl p-4 border border-amber-200/90 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between border-b border-amber-100 pb-2">
+          <label class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-amber-600">edit_note</span>
+            <span>편지지 본문 문구 (5칸 구성)</span>
+          </label>
+          <span class="text-[11px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-semibold">실시간 캔버스 반영</span>
+        </div>
+
+        <!-- 1번째 줄 -->
+        <div class="space-y-1">
+          <label class="text-[11px] font-bold text-gray-600 flex items-center justify-between">
+            <span>1번째 줄</span>
+            <span class="text-gray-400 font-normal">최대 18자</span>
+          </label>
+          <input id="inputLine1" type="text" value="Play온"
+            oninput="updateDesign()"
+            class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 font-bold focus:outline-none focus:border-amber-500">
+        </div>
+
+        <!-- 2번째 줄 -->
+        <div class="space-y-1">
+          <label class="text-[11px] font-bold text-gray-600 flex items-center justify-between">
+            <span>2번째 줄</span>
+            <span class="text-gray-400 font-normal">최대 18자</span>
+          </label>
+          <input id="inputLine2" type="text" value="모션"
+            oninput="updateDesign()"
+            class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 font-bold focus:outline-none focus:border-amber-500">
+        </div>
+
+        <!-- 3번째 줄 -->
+        <div class="space-y-1">
+          <label class="text-[11px] font-bold text-gray-600 flex items-center justify-between">
+            <span>3번째 줄 · 기본 강조</span>
+            <span class="text-gray-400 font-normal">최대 18자</span>
+          </label>
+          <input id="inputLine3" type="text" value="그래픽"
+            oninput="updateDesign()"
+            class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 font-bold focus:outline-none focus:border-amber-500">
+        </div>
+
+        <!-- 4번째 줄 -->
+        <div class="space-y-1">
+          <label class="text-[11px] font-bold text-gray-600 flex items-center justify-between">
+            <span>4번째 줄</span>
+            <span class="text-gray-400 font-normal">최대 18자</span>
+          </label>
+          <input id="inputLine4" type="text" value=""
+            oninput="updateDesign()"
+            class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 font-bold focus:outline-none focus:border-amber-500">
+        </div>
+
+        <!-- 5번째 줄 -->
+        <div class="space-y-1">
+          <label class="text-[11px] font-bold text-gray-600 flex items-center justify-between">
+            <span>5번째 줄 · 마무리 구절</span>
+            <span class="text-gray-400 font-normal">최대 18자</span>
+          </label>
+          <input id="inputLine5" type="text" value=""
+            oninput="updateDesign()"
+            class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm text-gray-900 font-bold focus:outline-none focus:border-amber-500">
+        </div>
+
+        <!-- 강조 위치 선택 (1줄 / 2줄 / 3줄 / 4줄 / 5줄 / 없음) -->
+        <div class="pt-2 border-t border-amber-100 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-gray-700">강조 위치 선택 (1~5줄)</span>
+            <span class="text-[11px] text-amber-700">선택한 줄이 색상으로 강조됩니다 (글씨 크기 동일 유지)</span>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5" id="highlightBtnGroup">
+            <button type="button" onclick="setHighlightLine(1)" class="hl-btn py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 transition" id="hlBtn1">1줄</button>
+            <button type="button" onclick="setHighlightLine(2)" class="hl-btn py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 transition" id="hlBtn2">2줄</button>
+            <button type="button" onclick="setHighlightLine(3)" class="hl-btn py-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold shadow-2xs transition" id="hlBtn3">3줄</button>
+            <button type="button" onclick="setHighlightLine(4)" class="hl-btn py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 transition" id="hlBtn4">4줄</button>
+            <button type="button" onclick="setHighlightLine(5)" class="hl-btn py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 transition" id="hlBtn5">5줄</button>
+            <button type="button" onclick="setHighlightLine(0)" class="hl-btn py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 transition" id="hlBtn0">없음</button>
+          </div>
+
+          <!-- 강조 색상 스와치 -->
+          <div class="flex items-center gap-2 pt-1">
+            <span class="text-[11px] text-gray-500 font-semibold">강조 색상:</span>
+            <button type="button" onclick="setHighlightColor('#B54A38')" class="w-6 h-6 rounded-full bg-[#B54A38] border-2 border-white shadow-xs transition hover:scale-110" title="웜 브라운"></button>
+            <button type="button" onclick="setHighlightColor('#EF4444')" class="w-6 h-6 rounded-full bg-[#EF4444] border-2 border-white shadow-xs transition hover:scale-110" title="소프트 레드"></button>
+            <button type="button" onclick="setHighlightColor('#F59E0B')" class="w-6 h-6 rounded-full bg-[#F59E0B] border-2 border-white shadow-xs transition hover:scale-110" title="따뜻한 앰버"></button>
+            <button type="button" onclick="setHighlightColor('#10B981')" class="w-6 h-6 rounded-full bg-[#10B981] border-2 border-white shadow-xs transition hover:scale-110" title="생기있는 그린"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 좋은 글귀 (3칸 유지) -->
+      <div class="bg-white rounded-2xl p-4 border border-amber-200/90 shadow-2xs space-y-2.5">
+        <label class="text-xs font-bold text-gray-800 flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-amber-600">format_quote</span>
+            <span>하단 좋은 글귀 (3칸 유지)</span>
+          </span>
+          <span class="text-[11px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-semibold">노란 밑줄 정렬</span>
+        </label>
+        <input id="inputQuote1" type="text" value=""
+          oninput="updateDesign()"
+          class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2 text-xs text-gray-900 font-medium focus:outline-none focus:border-amber-500">
+        <input id="inputQuote2" type="text" value=""
+          oninput="updateDesign()"
+          class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2 text-xs text-gray-900 font-medium focus:outline-none focus:border-amber-500">
+        <input id="inputQuote3" type="text" value=""
+          oninput="updateDesign()"
+          class="w-full bg-[#FAF5E9] border border-amber-300 rounded-xl px-3.5 py-2 text-xs text-gray-900 font-medium focus:outline-none focus:border-amber-500">
+      </div>
+
+      <!-- 하단 액션 버튼 그룹 -->
+      <div class="space-y-2 pt-2">
+        <button type="button" onclick="copyPromptToClipboard()"
+          class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-300 text-amber-900 font-black text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[19px]">content_copy</span>
+          <span>프롬프트 복사하기</span>
+        </button>
+
+        <button type="button" id="btnMainDownload" onclick="downloadMp4Video()"
+          class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[20px]">movie_filter</span>
+          <span>5초 MP4 영상 생성 및 다운로드</span>
+        </button>
+
+        <button type="button" onclick="shareKakaoNotice()"
+          class="w-full py-3 px-4 rounded-2xl bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition active:scale-[0.98]">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3c-5.523 0-10 3.582-10 8 0 2.855 1.867 5.372 4.678 6.713-.207.77-.751 2.784-.86 3.221-.137.545.2.538.421.392.292-.194 4.01-2.721 4.646-3.159.367.051.74.078 1.115.078 5.523 0 10-3.582 10-8s-4.477-8-10-8z"/></svg>
+          <span>카카오톡으로 공유하기</span>
+        </button>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- 3. 토스트 알림 컴포넌트 -->
+  <!-- ============================================================== -->
+  <div id="toastNotification"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-950/95 text-white text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 border border-amber-400/40">
+    <span class="material-symbols-outlined text-[18px] text-amber-400" id="toastIcon">check_circle</span>
+    <span id="toastMessage">프롬프트가 클립보드에 복사되었습니다!</span>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 4. 실시간 모션 캔버스 렌더링 & 제어 스크립트 -->
+  <!-- ============================================================== -->
+  <script>
+    // 상태 관리 객체
+    const appState = {
+      aspectRatio: '9:16', // '9:16' or '16:9'
+      badgeText: '나에게',
+      line1: '어제의 후회는',
+      line2: '내려놓고',
+      line3: '오늘의 나를 안아주자.',
+      line4: '아직 늦지 않았어.',
+      line5: '다시 시작하자',
+      quote1: '새로운 시작에',
+      quote2: '정해진 나이는 없다.',
+      quote3: '첫날이 될 수 있어.',
+      highlightLine: 3,
+      highlightColor: '#B54A38',
+      textColor: '#1F2937',
+      fontFamily: "'GangwonEduModu', sans-serif",
+      titleFontFamily: "'GangwonEduModu', sans-serif",
+      bodyFontFamily: "'GangwonEduModu', sans-serif",
+      quoteFontFamily: "'GangwonEduModu', sans-serif",
+      isIndividualFont: false,
+      fontScale: 1.0,
+      
+      // 애니메이션 플레이어 상태
+      currentFrame: 0,
+      totalFrames: 150, // 5초 @ 30fps
+      fps: 30,
+      isPlaying: true,
+      enableSound: true,
+      playbackSpeed: 1.0,
+      lastTimestamp: 0,
+    };
+
+    // 이미지 리소스 캐시 (심볼릭 링크 없이 정상 경로 자동 감지)
+    const isSubfolder = window.location.pathname.includes('/모션그래픽');
+    const pathPrefix = isSubfolder ? '' : '모션그래픽/';
+
+    const bgImages = {
+      portrait: new Image(),
+      landscape: new Image(),
+    };
+    bgImages.portrait.crossOrigin = 'anonymous';
+    bgImages.landscape.crossOrigin = 'anonymous';
+
+    // 1차: 사용자 승인 원본 기본 이미지 로드 (좋은생각A기본이미지.png)
+    bgImages.portrait.src = pathPrefix + 'images/좋은생각A기본이미지.png';
+    bgImages.landscape.src = pathPrefix + 'images/좋은생각 좋은하루 종이질감 가로.png';
+
+    // 2차 백업: public/images/
+    bgImages.portrait.onerror = function() {
+      console.warn('1차 원본 경로 실패, 2차 백업 로드 시도');
+      bgImages.portrait.src = 'public/images/좋은생각A기본이미지.png';
+    };
+    bgImages.landscape.onerror = function() {
+      bgImages.landscape.src = 'public/images/bg_handdrawn_clean.png';
+    };
+
+    // 이미지 로드 완료 시 즉시 캔버스 리렌더링
+    bgImages.portrait.onload = function() { renderCanvasFrame(appState.currentFrame); };
+    bgImages.landscape.onload = function() { renderCanvasFrame(appState.currentFrame); };
+
+    const canvas = document.getElementById('motionCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // UI 요소 캐시
+    const timelineSlider = document.getElementById('timelineSlider');
+    const lblFrame = document.getElementById('lblFrame');
+    const lblTimeSeconds = document.getElementById('lblTimeSeconds');
+    const iconPlayPause = document.getElementById('iconPlayPause');
+
+    // 프레임 애니메이션 루프
+    
+    // 효과음 오디오 엘리먼트 초기화 (바람 + 하트 반짝임 5초)
+    const sfxAudio = new Audio();
+    sfxAudio.src = pathPrefix + 'audio/goodthought_a_sfx.wav';
+    sfxAudio.onerror = function() {
+      sfxAudio.src = 'public/audio/goodthought_a_sfx.wav';
+    };
+
+    function toggleSound() {
+      appState.enableSound = !appState.enableSound;
+      const btn = document.getElementById('btnToggleSound');
+      const icon = document.getElementById('iconSoundToggle');
+      const lbl = document.getElementById('lblSoundStatus');
+
+      if (appState.enableSound) {
+        btn.className = 'flex-1 py-2 px-3 rounded-xl bg-amber-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow-xs';
+        icon.textContent = 'volume_up';
+        lbl.textContent = '효과음 켜짐 (기본)';
+        showToast('🔔 자연 바람 + 반짝임 효과음이 켜졌습니다');
+      } else {
+        btn.className = 'flex-1 py-2 px-3 rounded-xl bg-gray-100 text-gray-600 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95';
+        icon.textContent = 'volume_off';
+        lbl.textContent = '효과음 끄기 (무음)';
+        sfxAudio.pause();
+        sfxAudio.currentTime = 0;
+        showToast('🔕 효과음이 꺼졌습니다 (무음 모드)');
+      }
+    }
+
+    function previewSfxSound() {
+      sfxAudio.currentTime = 0;
+      sfxAudio.play().then(() => {
+        showToast('🎵 5초 감성 효과음을 재생합니다 (바람소리 + 1초/3초 반짝임)');
+      }).catch(err => {
+        console.warn('Audio play prevented', err);
+      });
+    }
+
+    function animationLoop(timestamp) {
+      if (!appState.lastTimestamp) appState.lastTimestamp = timestamp;
+      const delta = timestamp - appState.lastTimestamp;
+
+      if (appState.isPlaying) {
+        const frameInterval = (1000 / appState.fps) / appState.playbackSpeed;
+        if (delta >= frameInterval) {
+          appState.currentFrame = (appState.currentFrame + 1) % appState.totalFrames;
+          appState.lastTimestamp = timestamp - (delta % frameInterval);
+          updatePlayerUI();
+        }
+      }
+
+      renderCanvasFrame(appState.currentFrame);
+      requestAnimationFrame(animationLoop);
+    }
+
+    // 캔버스 1프레임 그리기
+    function renderCanvasFrame(f) {
+      const isPortrait = appState.aspectRatio === '9:16';
+      const w = isPortrait ? 1080 : 1920;
+      const h = isPortrait ? 1920 : 1080;
+
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      // 1. 배경 이미지 그리기
+      const bgImg = isPortrait ? bgImages.portrait : bgImages.landscape;
+      if (bgImg.complete && bgImg.naturalWidth > 0) {
+        ctx.drawImage(bgImg, 0, 0, w, h);
+      } else {
+        ctx.fillStyle = '#FDF6E2';
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // 미세 모션 계산 (호흡 애니메이션 translateY: ±3.5px)
+      const breathY = Math.sin((f / appState.fps) * Math.PI * 1.2) * 3.5;
+      const heartPulse = 1 + Math.sin((f / appState.fps) * Math.PI * 2) * 0.12;
+
+      ctx.save();
+
+      if (isPortrait) {
+        // [세로 9:16 모드 렌더링 - 원본 참고 영상 실측 통합 규격 적용]
+
+        // 1. 상단 피치 찢어진 종이 태그 제목 (최대 10자 허용, 기본 86px, 자동 축소 및 1줄 유지)
+        // 실측된 분홍색 태그 긴 중심축 기울기: -12.5도 (태그 상하 테두리와 완전 평행!)
+        // 회전 기준점: center center / 태그 내부 중심 좌표: X=510, Y=282
+        // 안전 가용 너비: 380px (리본 침범 방지, 자동 크기 조절, 줄바꿈 금지)
+        if (appState.badgeText && appState.badgeText.trim()) {
+          ctx.save();
+          ctx.translate(510, 282);
+          ctx.rotate(-12.5 * Math.PI / 180);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          const titleFont = appState.titleFontFamily || appState.fontFamily;
+          const isPenOrBrushTitle = titleFont.includes('Nanum Pen') || titleFont.includes('Nanum Brush');
+          let badgeSize = Math.round((isPenOrBrushTitle ? 104 : 86) * appState.fontScale);
+
+          ctx.letterSpacing = '-2px';
+          ctx.font = `900 ${badgeSize}px ${titleFont}`;
+          const maxTagW = 380;
+          const tagW = ctx.measureText(appState.badgeText).width;
+          if (tagW > maxTagW) {
+            badgeSize = Math.floor(badgeSize * (maxTagW / tagW));
+            ctx.font = `900 ${badgeSize}px ${titleFont}`;
+          }
+          ctx.fillStyle = '#40281E';
+          ctx.strokeStyle = '#40281E';
+          ctx.lineWidth = 1.5;
+          ctx.strokeText(appState.badgeText, 0, 0);
+          ctx.fillText(appState.badgeText, 0, 0);
+          ctx.restore();
+        }
+
+        // 2. 편지지 본문 그룹 (좌측 정렬 · 하트 테두리 실측 각도 및 안전여백 반영!)
+        // 실측 하트 라인 기울기(17.85°) 직각 회전: -17.8도 (하트와 완전 평행!)
+        // 자연스러운 중앙 배치: 5줄 기준 Y=630, 3줄 기준 Y=610
+        // 좌측 시작점: startX = -155 (기존 대비 우측으로 이동하여 빨간 하트 장식과 44px 안전 여백 확보, 하트 가림 0%)
+        const bodyLines = [
+          { text: appState.line1, lineNum: 1 },
+          { text: appState.line2, lineNum: 2 },
+          { text: appState.line3, lineNum: 3 },
+          { text: appState.line4, lineNum: 4 },
+          { text: appState.line5, lineNum: 5 },
+        ].filter(item => item.text && item.text.trim().length > 0);
+
+        const centerY = bodyLines.length >= 5 ? 630 : 610;
+
+        ctx.save();
+        ctx.translate(520, centerY + breathY);
+        ctx.rotate(-17.8 * Math.PI / 180);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+
+        const bodyFont = appState.bodyFontFamily || appState.fontFamily;
+        const isPenOrBrushBody = bodyFont.includes('Nanum Pen') || bodyFont.includes('Nanum Brush');
+        let bodyBaseSize = Math.round((isPenOrBrushBody ? 65 : 53) * appState.fontScale);
+
+        const startX = -155; // 하트 테두리 보호 및 평행 정렬 시작점
+        const maxBodyW = 430; // 안전 너비 (양 그림 및 손 그림 보호)
+
+        // 모든 본문 줄 중 최대 렌더링 폭 측정 (안전폭 초과 시에만 비율 축소)
+        ctx.letterSpacing = '-1px';
+        ctx.font = `700 ${bodyBaseSize}px ${bodyFont}`;
+        let maxMeasuredW = 0;
+        bodyLines.forEach(item => {
+          const w = ctx.measureText(item.text).width;
+          if (w > maxMeasuredW) maxMeasuredW = w;
+        });
+
+        if (maxMeasuredW > maxBodyW) {
+          bodyBaseSize = Math.floor(bodyBaseSize * (maxBodyW / maxMeasuredW));
+        }
+
+        // 행간 규격: 5줄 기준 80px, 3줄 기준 85px (문맥 자동 적응)
+        const baseSpacingVal = bodyLines.length >= 5 ? 80 : 85;
+        const lineSpacing = Math.round(baseSpacingVal * (bodyBaseSize / 53) * appState.fontScale);
+        
+        // 대칭 행간 오프셋 계산 (각 줄의 글씨 크기 100% 동일 유지)
+        const nLines = bodyLines.length;
+        const lineOffsets = bodyLines.map((_, i) => (i - (nLines - 1) / 2) * lineSpacing);
+
+        bodyLines.forEach((item, idx) => {
+          const isHl = appState.highlightLine === item.lineNum;
+          const color = isHl ? appState.highlightColor : (item.color || '#352A25');
+
+          ctx.letterSpacing = '-1px';
+          ctx.font = `800 ${bodyBaseSize}px ${bodyFont}`;
+
+          // 마지막 줄 (5번째 줄 '다시 시작하자.'): 글씨와 100% 동일한 기울기(-17.8도)로 선명한 노란 밑줄 렌더링
+          if (item.lineNum === 5 || (bodyLines.length >= 3 && idx === bodyLines.length - 1)) {
+            const lineTextW = ctx.measureText(item.text).width;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 218, 24, 0.95)'; // 선명하고 화사한 밝은 노란색
+            ctx.lineWidth = 11;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(startX - 6, lineOffsets[idx] + 30);
+            ctx.lineTo(startX + lineTextW + 18, lineOffsets[idx] + 30);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // 편지지 안의 글씨 굵게 강화 (Extra Bold + 외곽선 보강)
+          ctx.fillStyle = color;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.0;
+          ctx.strokeText(item.text, startX, lineOffsets[idx]);
+          ctx.fillText(item.text, startX, lineOffsets[idx]);
+        });
+        ctx.restore();
+
+        // 3. 하단 좋은 글귀 (3칸 유지 · 노란 밑줄 정렬)
+        // 중심: X=540 / 기준: 67px / 자간: -1.5px / 행간: 90px / 3번째 줄 베이스라인 Y=1518
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const quoteFont = appState.quoteFontFamily || appState.fontFamily;
+        const isPenOrBrushQuote = quoteFont.includes('Nanum Pen') || quoteFont.includes('Nanum Brush');
+        let quoteBaseSize = Math.round((isPenOrBrushQuote ? 80 : 67) * appState.fontScale);
+
+        const quoteLines = [
+          appState.quote1,
+          appState.quote2,
+          appState.quote3
+        ].filter(Boolean);
+        const maxQuoteW = 750;
+
+        ctx.letterSpacing = '-1.5px';
+        ctx.font = `600 ${quoteBaseSize}px ${quoteFont}`;
+        let maxQW = 0;
+        quoteLines.forEach(qText => {
+          const qw = ctx.measureText(qText).width;
+          if (qw > maxQW) maxQW = qw;
+        });
+
+        if (maxQW > maxQuoteW) {
+          quoteBaseSize = Math.floor(quoteBaseSize * (maxQuoteW / maxQW));
+        }
+
+        const qSpacing = Math.round(90 * (quoteBaseSize / 67) * appState.fontScale);
+        const qY_last = 1518; // 마지막 줄 베이스라인이 노란 밑줄 위에 자연스럽게 안착
+
+        quoteLines.forEach((qText, qIdx) => {
+          ctx.letterSpacing = '-1.5px';
+          ctx.font = `600 ${quoteBaseSize}px ${quoteFont}`;
+          const curY = qY_last - (quoteLines.length - 1 - qIdx) * qSpacing;
+          ctx.fillStyle = '#303741';
+          ctx.fillText(qText, 540, curY);
+        });
+        ctx.restore();
+
+      } else {
+        // [가로 16:9 모드 렌더링]
+
+        // 좌측 편지지 텍스트 (각도 -14.4도)
+        ctx.save();
+        ctx.translate(450, 480 + breathY);
+        ctx.rotate(-14.4 * Math.PI / 180);
+
+        const lines = [appState.line1, appState.line2, appState.line3];
+        const baseFontSize = Math.round(38 * appState.fontScale);
+        const lineSpacing = 68 * appState.fontScale;
+
+        lines.forEach((lineText, idx) => {
+          const lineNum = idx + 1;
+          const isHl = appState.highlightLine === lineNum;
+          
+          ctx.save();
+          const curY = idx * lineSpacing;
+
+          if (isHl) {
+            ctx.scale(1.06, 1.06);
+            ctx.fillStyle = appState.highlightColor;
+            ctx.font = `800 ${baseFontSize}px ${appState.fontFamily}`;
+          } else {
+            ctx.fillStyle = appState.textColor;
+            ctx.font = `700 ${baseFontSize}px ${appState.fontFamily}`;
+          }
+
+          ctx.fillStyle = isHl ? appState.highlightColor : appState.textColor;
+          ctx.fillText('♥ ' + lineText, 0, curY);
+          ctx.restore();
+        });
+        ctx.restore();
+
+        // 우측 평화로운 여백의 좋은생각 명언 (내용 있을 때만 렌더링)
+        if ((appState.quote1 && appState.quote1.trim()) || (appState.quote2 && appState.quote2.trim())) {
+          ctx.save();
+          ctx.font = `800 ${Math.round(44 * appState.fontScale)}px ${appState.fontFamily}`;
+          ctx.fillStyle = '#8B4513';
+          ctx.textAlign = 'center';
+          ctx.fillText('오늘의 좋은생각', 1380, 420);
+
+          ctx.font = `600 ${Math.round(34 * appState.fontScale)}px ${appState.fontFamily}`;
+          ctx.fillStyle = '#374151';
+          if (appState.quote1) ctx.fillText(appState.quote1, 1380, 520);
+          if (appState.quote2) ctx.fillText(appState.quote2, 1380, 580);
+          ctx.restore();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    // 플레이어 UI 업데이트
+    function updatePlayerUI() {
+      timelineSlider.value = appState.currentFrame;
+      lblFrame.textContent = appState.currentFrame;
+      lblTimeSeconds.textContent = (appState.currentFrame / appState.fps).toFixed(1) + 's';
+    }
+
+    // 플레이어 조작 함수
+    function togglePlay() {
+      appState.isPlaying = !appState.isPlaying;
+      iconPlayPause.textContent = appState.isPlaying ? 'pause' : 'play_arrow';
+    }
+
+    function restartVideo() {
+      appState.currentFrame = 0;
+      appState.isPlaying = true;
+      iconPlayPause.textContent = 'pause';
+      if (appState.enableSound) {
+        sfxAudio.currentTime = 0;
+        sfxAudio.play().catch(()=>{});
+      }
+      updatePlayerUI();
+    }
+
+    function seekFrame(val) {
+      appState.currentFrame = parseInt(val, 10);
+      updatePlayerUI();
+      renderCanvasFrame(appState.currentFrame);
+    }
+
+    function setSpeed(speed) {
+      appState.playbackSpeed = speed;
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.className = 'speed-btn px-2 py-0.5 rounded-lg text-gray-600 hover:text-gray-900 transition';
+      });
+      if (speed === 0.5) document.getElementById('btnSpeed05').className = 'speed-btn px-2 py-0.5 rounded-lg bg-amber-500 text-white font-bold shadow-2xs transition';
+      if (speed === 0.75) document.getElementById('btnSpeed075').className = 'speed-btn px-2 py-0.5 rounded-lg bg-amber-500 text-white font-bold shadow-2xs transition';
+      if (speed === 1.0) document.getElementById('btnSpeed10').className = 'speed-btn px-2 py-0.5 rounded-lg bg-amber-500 text-white font-bold shadow-2xs transition';
+    }
+
+    // 화면 비율 변경 (9:16 vs 16:9)
+    function setAspectRatio(ratio) {
+      appState.aspectRatio = ratio;
+      const frameEl = document.getElementById('canvasViewportFrame');
+      const badgeRes = document.getElementById('badgeResolution');
+
+      if (ratio === '9:16') {
+        frameEl.style.width = '360px';
+        frameEl.style.height = '640px';
+        badgeRes.textContent = '1080×1920 (9:16)';
+        document.getElementById('btnAspectPortrait').className = 'aspect-btn py-2.5 px-3 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm border border-amber-600 shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95';
+        document.getElementById('btnAspectLandscape').className = 'aspect-btn py-2.5 px-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold text-xs sm:text-sm border border-gray-200 flex items-center justify-center gap-1.5 transition active:scale-95';
+      } else {
+        frameEl.style.width = '640px';
+        frameEl.style.height = '360px';
+        badgeRes.textContent = '1920×1080 (16:9)';
+        document.getElementById('btnAspectLandscape').className = 'aspect-btn py-2.5 px-3 rounded-xl bg-amber-500 text-white font-bold text-xs sm:text-sm border border-amber-600 shadow-xs flex items-center justify-center gap-1.5 transition active:scale-95';
+        document.getElementById('btnAspectPortrait').className = 'aspect-btn py-2.5 px-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-gray-700 font-semibold text-xs sm:text-sm border border-gray-200 flex items-center justify-center gap-1.5 transition active:scale-95';
+      }
+      renderCanvasFrame(appState.currentFrame);
+    }
+
+    // 폰트 개별 선택 토글
+    function toggleFontAdvanced() {
+      const group = document.getElementById('fontGroupIndividual');
+      const btn = document.getElementById('btnFontModeToggle');
+      const isHidden = group.classList.contains('hidden');
+      if (isHidden) {
+        group.classList.remove('hidden');
+        btn.textContent = '일괄 선택으로 닫기 ▴';
+        appState.isIndividualFont = true;
+      } else {
+        group.classList.add('hidden');
+        btn.textContent = '부위별 개별 선택 ▾';
+        appState.isIndividualFont = false;
+      }
+      updateDesign();
+    }
+
+    // 일괄 폰트 적용
+    function applyGlobalFont(font) {
+      appState.fontFamily = font;
+      appState.titleFontFamily = font;
+      appState.bodyFontFamily = font;
+      appState.quoteFontFamily = font;
+      if (document.getElementById('selectTitleFont')) document.getElementById('selectTitleFont').value = font;
+      if (document.getElementById('selectBodyFont')) document.getElementById('selectBodyFont').value = font;
+      if (document.getElementById('selectQuoteFont')) document.getElementById('selectQuoteFont').value = font;
+      verifyFontLoaded(font);
+      renderCanvasFrame(appState.currentFrame);
+    }
+
+    // 폰트 로딩 검증 및 오류 표시
+    function verifyFontLoaded(fontStr) {
+      const alertBox = document.getElementById('fontStatusAlert');
+      const alertMsg = document.getElementById('fontStatusMsg');
+      if (!alertBox || !alertMsg) return;
+
+      if (fontStr.includes('MemomentKkukkukk')) {
+        alertBox.classList.remove('hidden');
+        alertMsg.textContent = '⚠️ 메모먼트 꾹꾹체는 웹 임베딩 및 재배포 불가 라이선스로 인해 비활성화되었습니다.';
+        return;
+      }
+      if (fontStr.includes('CucumberSalad')) {
+        alertBox.classList.remove('hidden');
+        alertMsg.textContent = '⚠️ 오이냉체는 웹/서버 임베디드 탑재 시 제작사(얼리폰트) 별도 사전 문의가 필요합니다.';
+        return;
+      }
+
+      // document.fonts 로딩 체크
+      document.fonts.load(`16px ${fontStr}`).then(() => {
+        if (!document.fonts.check(`16px ${fontStr}`)) {
+          alertBox.classList.remove('hidden');
+          alertMsg.textContent = `⚠️ [${fontStr}] 폰트를 브라우저에서 불러오지 못했습니다. 로컬 폰트 설정을 확인하세요.`;
+        } else {
+          alertBox.classList.add('hidden');
+        }
+      }).catch(err => {
+        alertBox.classList.remove('hidden');
+        alertMsg.textContent = `⚠️ 폰트 로드 실패: ${err.message || '파일을 읽을 수 없습니다.'}`;
+      });
+    }
+
+    // 개별 폰트 셀렉트 옵션 초기화
+    function initFontSelects() {
+      const globalSelect = document.getElementById('selectFontFamily');
+      ['selectTitleFont', 'selectBodyFont', 'selectQuoteFont'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && globalSelect) {
+          el.innerHTML = globalSelect.innerHTML;
+          el.value = appState.fontFamily;
+        }
+      });
+    }
+
+    // 상단 태그 텍스트 입력 처리 (최대 10자 제한, 글자수 카운터 및 피드백)
+    function handleBadgeInput(inputEl) {
+      let val = inputEl.value;
+      // 한글 완성형 및 공백 포함 10자 제한
+      if (val.length > 10) {
+        val = val.substring(0, 10);
+        inputEl.value = val;
+        const warn = document.getElementById('badgeWarning');
+        if (warn) warn.classList.remove('hidden');
+      } else {
+        const warn = document.getElementById('badgeWarning');
+        if (warn) warn.classList.add('hidden');
+      }
+      const countEl = document.getElementById('badgeCharCount');
+      if (countEl) {
+        countEl.textContent = `${val.length}/10자 (최대 10자)`;
+      }
+      updateDesign();
+    }
+
+    // 디자인 설정 업데이트
+    function updateDesign() {
+      appState.badgeText = document.getElementById('inputBadgeText').value;
+      appState.line1 = document.getElementById('inputLine1') ? document.getElementById('inputLine1').value : '';
+      appState.line2 = document.getElementById('inputLine2') ? document.getElementById('inputLine2').value : '';
+      appState.line3 = document.getElementById('inputLine3') ? document.getElementById('inputLine3').value : '';
+      appState.line4 = document.getElementById('inputLine4') ? document.getElementById('inputLine4').value : '';
+      appState.line5 = document.getElementById('inputLine5') ? document.getElementById('inputLine5').value : '';
+      appState.quote1 = document.getElementById('inputQuote1') ? document.getElementById('inputQuote1').value : '';
+      appState.quote2 = document.getElementById('inputQuote2') ? document.getElementById('inputQuote2').value : '';
+      appState.quote3 = document.getElementById('inputQuote3') ? document.getElementById('inputQuote3').value : '';
+
+      if (appState.isIndividualFont) {
+        appState.titleFontFamily = document.getElementById('selectTitleFont').value;
+        appState.bodyFontFamily = document.getElementById('selectBodyFont').value;
+        appState.quoteFontFamily = document.getElementById('selectQuoteFont').value;
+        verifyFontLoaded(appState.bodyFontFamily);
+      } else {
+        appState.fontFamily = document.getElementById('selectFontFamily').value;
+        appState.titleFontFamily = appState.fontFamily;
+        appState.bodyFontFamily = appState.fontFamily;
+        appState.quoteFontFamily = appState.fontFamily;
+        verifyFontLoaded(appState.fontFamily);
+      }
+
+      renderCanvasFrame(appState.currentFrame);
+    }
+
+    function setFontScale(scale) {
+      appState.fontScale = parseFloat(scale);
+      document.getElementById('lblFontScale').textContent = `${appState.fontScale.toFixed(2)}x`;
+      renderCanvasFrame(appState.currentFrame);
+    }
+
+    function setHighlightLine(lineNum) {
+      appState.highlightLine = lineNum;
+      for (let i = 0; i <= 5; i++) {
+        const btn = document.getElementById('hlBtn' + i);
+        if (!btn) continue;
+        if (i === lineNum) {
+          btn.className = 'hl-btn py-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold shadow-2xs transition';
+        } else {
+          btn.className = 'hl-btn py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 transition';
+        }
+      }
+      renderCanvasFrame(appState.currentFrame);
+    }
+
+    function setHighlightColor(color) {
+      appState.highlightColor = color;
+      renderCanvasFrame(appState.currentFrame);
+    }
+
+    // 프롬프트 복사 기능
+    function copyPromptToClipboard() {
+      const hlText = appState.highlightLine === 0 ? "없음" : appState.highlightLine + "번째 줄 (" + appState.highlightColor + ")";
+      const promptText = `Static fixed camera angle. A warm vintage parchment-style letter with a soft paper texture, held gently by a hand. Preserve the original composition, handwritten Korean text, red hearts, cute sheep illustration, and small green sprout exactly as shown in the reference image.
+
+The hand holding the letter moves very slightly up and down, creating a gentle natural floating motion. The red hearts softly twinkle and pulse with a subtle warm glow. The small green sprout on the right sways gently back and forth as if touched by a mild breeze.
+
+Written Korean text on note:
+- 1번째 줄: ${appState.line1}
+- 2번째 줄: ${appState.line2}
+- 3번째 줄: ${appState.line3}
+- 4번째 줄: ${appState.line4}
+- 5번째 줄: ${appState.line5} [강조: ${hlText}]
+- 상단 태그: '${appState.badgeText}'
+- 하단 인용 명언: "${appState.quote1} ${appState.quote2}"
+
+All Korean text remains perfectly sharp, readable, stationary, and unchanged. Keep the original colors, illustrations, paper texture, and layout identical throughout the video.
+
+Fixed camera, no zoom, no rotation, no scene transitions, no additional objects, no envelope.
+
+Soft, peaceful, heartwarming atmosphere. Smooth, delicate motion.
+
+Duration: 5 seconds. Aspect ratio: ${appState.aspectRatio}. No speech, no music, no sound effects, no audio.`;
+
+      navigator.clipboard.writeText(promptText).then(() => {
+        showToast('프롬프트가 클립보드에 복사되었습니다! ✨');
+      }).catch(() => {
+        showToast('프롬프트 복사에 실패했습니다.');
+      });
+    }
+
+    // MP4 다운로드
+    async function downloadMp4Video() {
+      const btn = document.getElementById('btnMainDownload');
+      const btnH = document.getElementById('btnHeaderDownloadMp4');
+      btn.disabled = true;
+      btn.classList.add('opacity-80', 'cursor-wait');
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>고화질 5초 영상 녹화 중 (5초)...</span>';
+      
+      showToast('🎬 5초 모션 영상을 렌더링 중입니다. 잠시만 기다려주세요...');
+
+      const stream = canvas.captureStream(30);
+      let recorder;
+      const chunks = [];
+
+      try {
+        const mimeTypes = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm'];
+        let chosenMime = 'video/webm';
+        for (const m of mimeTypes) {
+          if (MediaRecorder.isTypeSupported(m)) {
+            chosenMime = m;
+            break;
+          }
+        }
+
+        recorder = new MediaRecorder(stream, { mimeType: chosenMime });
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: chosenMime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const dateStr = new Date().toISOString().slice(0,10).replace(/-/g, '');
+          a.href = url;
+          a.download = `PLAYON_좋은생각A_${dateStr}_${Date.now()}.mp4`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          btn.disabled = false;
+          btn.classList.remove('opacity-80', 'cursor-wait');
+          btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">movie_filter</span><span>5초 MP4 영상 생성 및 다운로드</span>';
+          showToast('✅ 영상 다운로드가 완료되었습니다!');
+        };
+
+        // 0프레임부터 5초간 재생하며 녹화
+        restartVideo();
+        recorder.start();
+
+        setTimeout(() => {
+          if (recorder.state === 'recording') {
+            recorder.stop();
+          }
+        }, 5100);
+
+      } catch (err) {
+        console.error(err);
+        // Fallback: static rendered video download link
+        const a = document.createElement('a');
+        a.href = 'reports/GoodThoughtA_preview/GoodThoughtA_5s.mp4';
+        a.download = 'PLAYON_좋은생각A_5초.mp4';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        btn.disabled = false;
+        btn.classList.remove('opacity-80', 'cursor-wait');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[20px]">movie_filter</span><span>5초 MP4 영상 생성 및 다운로드</span>';
+        showToast('✅ 5초 MP4 비디오를 다운로드합니다!');
+      }
+    }
+
+    // 카카오톡 공유
+    function shareKakaoNotice() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'PLAY온 — 좋은생각 A 감성 모션',
+          text: `[좋은생각 A] ${appState.line1} / ${appState.line2} / ${appState.line3}`,
+          url: window.location.href,
+        }).catch(() => {});
+      } else {
+        showToast('💬 영상을 다운로드하신 후 카카오톡으로 전송하시면 100% 원본 화질로 공유됩니다!');
+      }
+    }
+
+    // 토스트 팝업 함수
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+
+    // 시작 시 루프 실행
+    window.addEventListener('DOMContentLoaded', () => {
+      initFontSelects();
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+</body>
+</html>

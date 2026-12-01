@@ -507,23 +507,23 @@
         </a>
 
         <!-- Desktop Navigation Tabs (>=1280px) -->
-        <nav class="hidden xl:flex items-center gap-0.5 font-sans text-xs xl:text-[13px] font-medium">
+        <nav class="hidden xl:flex items-center gap-0.5 font-sans text-xs xl:text-[12.5px] 2xl:text-[13px] font-medium min-w-0">
           <!-- 1. 전체메뉴 (첫번째) -->
           <button onclick="navigateTab('home')" id="nav-btn-home"
-            class="nav-tab-btn px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-all text-white font-bold active-tab-button shadow-xs whitespace-nowrap break-keep flex items-center gap-1.5">
+            class="nav-tab-btn px-1.5 2xl:px-3 py-1.5 rounded-lg transition-all text-white font-bold active-tab-button shadow-xs whitespace-nowrap break-keep flex items-center gap-1">
             <span class="material-symbols-outlined text-[17px]">menu</span>
             <span>전체메뉴</span>
           </button>
 
           <!-- 3. 일지·서식자동생성기 -->
           <button onclick="navigateTab('forms')" id="nav-btn-forms"
-            class="nav-tab-btn px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep">
+            class="nav-tab-btn px-1.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep">
             일지·서식자동생성기
           </button>
 
           <!-- 3-2. AI CALL 서비스 (Pickle AI 연동) -->
           <a href="ai-call.html" id="nav-btn-ai-call"
-            class="nav-tab-btn px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-blue-700 hover:bg-blue-50/70 font-medium whitespace-nowrap break-keep flex items-center gap-1.5 cursor-pointer">
+            class="nav-tab-btn px-1.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-blue-700 hover:bg-blue-50/70 font-medium whitespace-nowrap break-keep flex items-center gap-1 cursor-pointer">
             <span class="material-symbols-outlined text-[17px] text-blue-600">phone_in_talk</span>
             <span class="font-bold">AI CALL 서비스</span>
             <span class="text-[9px] px-1.5 py-0.2 rounded bg-blue-100 text-blue-900 font-bold hidden 2xl:inline">Pickle 연동</span>
@@ -532,7 +532,7 @@
           <!-- 4. 영상바이브코딩 (모션그래픽, 모션그래픽 스튜디오) -->
           <div class="relative group" id="nav-group-vibecoding">
             <button id="nav-btn-vibecoding" onclick="toggleVibeDropdown(event)"
-              class="nav-tab-btn flex items-center gap-1.5 px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep cursor-pointer">
+              class="nav-tab-btn flex items-center gap-1 px-1.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep cursor-pointer">
               <span class="material-symbols-outlined text-[17px] text-teal-700">smart_display</span>
               <span class="font-bold">홍보콘텐츠</span>
               <span
@@ -569,7 +569,7 @@
           <!-- 5. 자료실 (드롭다운: 효과음, 도장생성기, 누끼방) -->
           <div class="relative group" id="nav-group-resources">
             <button id="nav-btn-resources" onclick="toggleResourcesDropdown(event)"
-              class="nav-tab-btn flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep cursor-pointer">
+              class="nav-tab-btn flex items-center gap-1 px-1.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep cursor-pointer">
               <span>자료실</span>
               <span
                 class="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover:rotate-180">expand_more</span>
@@ -597,62 +597,63 @@
 
           <!-- 7. 인지훈련워크북 -->
           <button onclick="navigateTab('workbook')" id="nav-btn-workbook"
-            class="nav-tab-btn px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep">
+            class="nav-tab-btn px-1.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep">
             인지훈련워크북
           </button>
 
           <!-- 7. 멤버십 -->
           <button onclick="navigateTab('membership')" id="nav-btn-membership"
-            class="nav-tab-btn px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep">
+            class="nav-tab-btn px-1.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep">
             요금제
           </button>
 
           <!-- 8. 커뮤니티 -->
           <button onclick="navigateTab('community')" id="nav-btn-community"
-            class="nav-tab-btn px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep">
+            class="nav-tab-btn px-1.5 2xl:px-3 py-1.5 rounded-lg transition-all text-gray-600 hover:text-[#0F766E] hover:bg-teal-50/70 font-medium whitespace-nowrap break-keep">
             커뮤니티
           </button>
         </nav>
       </div>
 
       <!-- Right Utility Controls -->
-      <div class="flex items-center gap-1.5 xl:gap-2.5 shrink-0 whitespace-nowrap">
+      <div class="flex items-center gap-1 2xl:gap-2.5 shrink-0 whitespace-nowrap">
         <!-- Login & Admin Links (Admin strictly hidden until verified) -->
         <a href="admin.html" id="auth-admin-link"
           class="hidden px-2.5 py-1.5 rounded-lg bg-teal-800 hover:bg-teal-900 text-white text-xs font-bold transition-colors whitespace-nowrap break-keep shrink-0 cursor-pointer">
           관리자
         </a>
         <button onclick="openTrialPasswordModal()" id="btn-trial-header"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors whitespace-nowrap break-keep shrink-0 cursor-pointer shadow-xs">
-          <span class="material-symbols-outlined text-[18px]">key</span>
-          <span>실무자 무료체험</span>
+          class="inline-flex items-center gap-1 px-2 2xl:px-3 py-1.5 rounded-lg text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors whitespace-nowrap break-keep shrink-0 cursor-pointer shadow-xs">
+          <span class="material-symbols-outlined text-[16px]">key</span>
+          <span class="hidden 2xl:inline">실무자 </span><span>무료체험</span>
         </button>
         <button onclick="openLoginModal()" id="auth-header-btn"
-          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-gray-700 hover:text-[#0F766E] hover:bg-teal-50/70 transition-colors whitespace-nowrap break-keep shrink-0 cursor-pointer">
+          class="hidden md:inline-flex items-center gap-1 px-2 2xl:px-3 py-1.5 rounded-lg text-xs font-bold text-gray-700 hover:text-[#0F766E] hover:bg-teal-50/70 transition-colors whitespace-nowrap break-keep shrink-0 cursor-pointer">
           <span class="material-symbols-outlined text-[18px]">person</span>
           <span class="whitespace-nowrap break-keep">로그인</span>
         </button>
 
         <!-- 🎯 화면 글자 크기 조절 캡슐 버튼 그룹 (로그인 옆 초록계열) -->
-        <div id="font-size-controller" class="inline-flex items-center gap-0.5 p-0.5 sm:p-1 rounded-full bg-teal-50/80 border border-teal-200/90 shadow-2xs text-xs select-none">
+        <div id="font-size-controller" class="hidden sm:inline-flex items-center gap-0.5 p-0.5 rounded-full bg-teal-50/80 border border-teal-200/90 shadow-2xs text-xs select-none">
           <div class="hidden 2xl:flex items-center gap-1 pl-2 pr-1 text-teal-800 font-medium">
             <span class="material-symbols-outlined text-[15px] text-[#0F766E]">format_size</span>
             <span class="font-bold text-[11px] text-[#0F766E]">글자크기</span>
           </div>
-          <button type="button" onclick="setFontScale('normal')" id="btn-font-normal" class="font-scale-btn px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-bold text-[11.5px] sm:text-xs transition-all bg-[#0F766E] text-white shadow-xs cursor-pointer" title="글자크기 100% (기본)">
+          <button type="button" onclick="setFontScale('normal')" id="btn-font-normal" class="font-scale-btn px-1.5 2xl:px-2.5 py-0.5 sm:py-1 rounded-full font-bold text-[10.5px] 2xl:text-xs transition-all bg-[#0F766E] text-white shadow-xs cursor-pointer" title="글자크기 100% (기본)">
             보통
           </button>
-          <button type="button" onclick="setFontScale('large')" id="btn-font-large" class="font-scale-btn px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-bold text-[11.5px] sm:text-xs transition-all text-teal-800 hover:text-[#0F766E] hover:bg-teal-100/70 cursor-pointer" title="글자크기 115% (크게)">
+          <button type="button" onclick="setFontScale('large')" id="btn-font-large" class="font-scale-btn px-1.5 2xl:px-2.5 py-0.5 sm:py-1 rounded-full font-bold text-[10.5px] 2xl:text-xs transition-all text-teal-800 hover:text-[#0F766E] hover:bg-teal-100/70 cursor-pointer" title="글자크기 115% (크게)">
             크게
           </button>
-          <button type="button" onclick="setFontScale('xlarge')" id="btn-font-xlarge" class="font-scale-btn px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full font-bold text-[11.5px] sm:text-xs transition-all text-teal-800 hover:text-[#0F766E] hover:bg-teal-100/70 cursor-pointer" title="글자크기 130% (아주크게)">
+          <button type="button" onclick="setFontScale('xlarge')" id="btn-font-xlarge" class="font-scale-btn px-1.5 2xl:px-2.5 py-0.5 sm:py-1 rounded-full font-bold text-[10.5px] 2xl:text-xs transition-all text-teal-800 hover:text-[#0F766E] hover:bg-teal-100/70 cursor-pointer" title="글자크기 130% (아주크게)">
             아주크게
           </button>
         </div>
 
         <!-- Profile Avatar -->
-        <button onclick="openLoginModal()"
-          class="w-8 h-8 rounded-full bg-[#0F766E] text-white flex items-center justify-center text-sm font-bold shadow-sm hover:ring-2 hover:ring-teal-500/40 transition-all cursor-pointer">
+        <button id="auth-avatar-btn" onclick="openLoginModal(window.PlayonAuth && window.PlayonAuth.currentUser ? 'account' : 'login')"
+          class="w-8 h-8 rounded-full bg-[#0F766E] text-white flex items-center justify-center text-sm font-bold shadow-sm hover:ring-2 hover:ring-teal-500/40 transition-all cursor-pointer"
+          aria-label="계정 메뉴">
           <span class="material-symbols-outlined text-[18px]">person</span>
         </button>
 
@@ -776,7 +777,7 @@
         class="hidden w-full py-2.5 px-4 rounded-xl bg-tertiary-container text-white font-bold text-xs items-center justify-center gap-1.5 shadow-sm">
         <span class="material-symbols-outlined text-[16px]">stars</span> 유튜브 멤버십 연동하기
       </button>
-      <button onclick="openLoginModal(); toggleMobileDrawer();"
+      <button id="mobile-drawer-auth-btn" onclick="openLoginModal(window.PlayonAuth && window.PlayonAuth.currentUser ? 'account' : 'login'); toggleMobileDrawer();"
         class="w-full py-2 px-4 rounded-xl bg-surface-container text-on-surface font-semibold text-xs text-center">
         간편 소셜 로그인
       </button>
@@ -17261,7 +17262,7 @@ window.PlayonAuth = (function () {
         if (currentUser) {
           const email = currentUser.email || '';
           const name = (currentUser.user_metadata && currentUser.user_metadata.display_name) || email.split('@')[0] || '회원';
-          btn.innerHTML = '<span class=\"material-symbols-outlined text-[18px] text-teal-400\">account_circle</span><span class=\"max-w-[90px] truncate whitespace-nowrap break-keep\">' + name + '</span>';
+          btn.innerHTML = '<span class=\"material-symbols-outlined text-[18px] text-teal-400\">account_circle</span><span class=\"max-w-[44px] 2xl:max-w-[90px] truncate whitespace-nowrap break-keep\">' + name + '</span>';
           btn.onclick = function () { openLoginModal('account'); };
 
           const accName = document.getElementById('auth-account-name');
@@ -17270,9 +17271,13 @@ window.PlayonAuth = (function () {
           if (accName) accName.textContent = name;
           if (accEmail) accEmail.textContent = email;
           if (accRole) accRole.textContent = currentRole === 'admin' ? '관리자' : '일반 회원 (member)';
+          const mobileDrawerBtn = document.getElementById('mobile-drawer-auth-btn');
+          if (mobileDrawerBtn) mobileDrawerBtn.textContent = '내 계정 / 로그아웃 (' + name + ')';
         } else {
           btn.innerHTML = '<span class=\"material-symbols-outlined text-[18px]\">person</span><span class=\"whitespace-nowrap break-keep\">로그인</span>';
           btn.onclick = function () { openLoginModal('login'); };
+          const mobileDrawerBtn = document.getElementById('mobile-drawer-auth-btn');
+          if (mobileDrawerBtn) mobileDrawerBtn.textContent = '간편 소셜 로그인';
           hideAdminMenuLinks();
         }
       }
@@ -17869,15 +17874,27 @@ window.PlayonAuth = (function () {
     // PLAY온 결제 및 이용권 활성화 보안 시스템 (Production Security Engine)
     // ============================================================================
 
-    // 1. 운영 환경 vs 개발 환경 명확 분리
-    const IS_PROD_ENV = window.location.hostname === 'playon.kr' || window.location.hostname === 'www.playon.kr';
+    // 1. 운영 환경 vs 개발 환경 명확 분리 (punycode 및 한글 도메인 포함)
+    const IS_PROD_ENV = [
+      'playon.kr',
+      'www.playon.kr',
+      'xn--play-ys0s.com',
+      'www.xn--play-ys0s.com',
+      'play온.com',
+      'www.play온.com'
+    ].includes(window.location.hostname);
+    const TOSS_TEST_CLIENT_KEY = 'test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq';
+    function isTossReviewAccount() {
+      const u = getCurrentUserInfo();
+      return !!(u && u.email && u.email.toLowerCase() === 'toss-review@playon-review.kr');
+    }
     const TOSS_PAYMENTS_CONFIG = {
-      // 운영 도메인에서는 Live Key만 사용, 개발/테스트에서는 공식 Test Key 사용
-      clientKey: IS_PROD_ENV 
+      // 운영 도메인에서는 Live Key만 사용, 개발/테스트 및 심사 전용 계정은 공식 Test Key 사용
+      clientKey: (IS_PROD_ENV && !isTossReviewAccount())
         ? (window.PLAYON_TOSS_LIVE_KEY || '') 
-        : 'test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq',
+        : TOSS_TEST_CLIENT_KEY,
       business: {
-        companyName: 'PLAY온',
+        companyName: '실크로드OK마트 (서비스명: PLAY온)',
         businessNumber: '604-23-63640',
         mailOrderNumber: '제 2026-화도수동-0512 호',
         email: 'specie119@gmail.com',
@@ -17992,12 +18009,17 @@ window.PlayonAuth = (function () {
     }
     window.isPaidUser = isPaidUser;
 
-    // 4. 결제 요청 진입 (토스페이먼츠 심사진행 중 - 결제 서비스 준비 중 안내)
+    // 4. 결제 요청 진입 (일반 회원은 결제 준비 중 차단 유지, 심사 전용 계정은 테스트 결제창 연결)
     function requestMembershipPlan(planType, amount) {
       if (!isUserLoggedIn()) {
         showToast('이용권 결제는 회원 로그인 후 가능합니다. 로그인 또는 회원가입을 진행해주세요.', 'account_circle');
         closeMembershipModal();
         openLoginModal('login');
+        return;
+      }
+      if (isTossReviewAccount()) {
+        closeMembershipModal();
+        openPaymentConfirmModal(planType, amount);
         return;
       }
       closeMembershipModal();
@@ -18057,7 +18079,14 @@ window.PlayonAuth = (function () {
       }
 
       try {
-        const tossPayments = TossPayments(TOSS_PAYMENTS_CONFIG.clientKey);
+        const activeClientKey = isTossReviewAccount()
+          ? TOSS_TEST_CLIENT_KEY
+          : TOSS_PAYMENTS_CONFIG.clientKey;
+        if (!activeClientKey) {
+          showToast('결제 서비스 준비 중입니다. (상용 키 미설정)', 'info');
+          return;
+        }
+        const tossPayments = TossPayments(activeClientKey);
         tossPayments.requestPayment('카드', {
           amount: plan.amount,
           orderId: orderId,
@@ -18125,11 +18154,7 @@ window.PlayonAuth = (function () {
           }
         }
 
-        // 테스트 환경 허용 (개발 서버 5504 또는 로컬)
-        if (!serverConfirmed && !IS_PROD_ENV) {
-          serverConfirmed = true;
-        }
-
+        // [보안 수정] 서버 결제 승인(toss-confirm) 없이는 로컬/테스트 환경에서도 임의 활성화 금지
         if (!serverConfirmed) {
           showToast('서버 결제 승인 검증에 실패하였습니다. 고객센터로 문의해주세요.', 'error');
           return;
