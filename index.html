@@ -17567,7 +17567,12 @@ window.PlayonAuth = (function () {
         currentUser = null;
         currentRole = 'member';
         userState.isLoggedIn = false;
-        try { sessionStorage.removeItem('playon_recovery_active'); } catch (e) {}
+        userState.isMember = false;
+        if (window.PlayonAuth) window.PlayonAuth.serverMembership = null;
+        try {
+          sessionStorage.removeItem('playon_recovery_active');
+          localStorage.removeItem('playon_user');
+        } catch (e) {}
         syncAuthUI();
         closeLoginModal();
         showToast('로그아웃되었습니다.', 'logout');
@@ -17922,17 +17927,9 @@ window.PlayonAuth = (function () {
 
     let selectedPaymentPlan = 'monthly';
 
-    // 2. 인증 및 로그인 회원 확인
+    // 2. 인증 및 로그인 회원 확인 (localStorage 단독 스푸핑 차단: Supabase 세션 필수)
     function isUserLoggedIn() {
-      if (window.PlayonAuth && window.PlayonAuth.currentUser) return true;
-      try {
-        const u = localStorage.getItem('playon_user');
-        if (u) {
-          const obj = JSON.parse(u);
-          if (obj && (obj.email || obj.id)) return true;
-        }
-      } catch (e) {}
-      return false;
+      return !!(window.PlayonAuth && window.PlayonAuth.currentUser);
     }
 
     function getCurrentUserInfo() {
@@ -17944,13 +17941,6 @@ window.PlayonAuth = (function () {
           name: u.user_metadata?.display_name || u.user_metadata?.name || u.email?.split('@')[0] || 'PLAY온 회원'
         };
       }
-      try {
-        const local = localStorage.getItem('playon_user');
-        if (local) {
-          const obj = JSON.parse(local);
-          if (obj.email) return obj;
-        }
-      } catch (e) {}
       return { id: null, email: null, name: '게스트' };
     }
 
