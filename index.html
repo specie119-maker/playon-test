@@ -485,8 +485,8 @@
       anonKey: 'sb_publishable_MH37JAViKBfrw1S2k2GtkA_6jud6j0z'
     };
   </script>
-  <!-- 토스페이먼츠 공식 결제 SDK -->
-  <script src="https://js.tosspayments.com/v1/payment"></script>
+  <!-- 토스페이먼츠 공식 결제 SDK v2 -->
+  <script src="https://js.tosspayments.com/v2/standard"></script>
 </head>
 
 <body
@@ -800,7 +800,7 @@
             <div class="relative flex items-center">
               <span class="material-symbols-outlined absolute left-4 text-[#111827] text-[22px]">search</span>
               <input id="main-search-input" onkeyup="handleHomeSearch(event)" type="text"
-                placeholder="서식·모션그래픽·프롬프트·효과음(SFX)을 찾아보세요..."
+                placeholder="일지자동생성, 인지훈련워크북, 가정통신문자동생성을 찾아보세요..."
                 class="w-full h-13 pl-12 pr-24 rounded-2xl bg-[#F3F4F6] text-[#111827] font-medium placeholder:text-[#4B5563]/70 focus:bg-white focus:ring-2 focus:ring-[#111827]/20 border border-[#E5E7EB] outline-none transition-all shadow-xs" />
               <div class="absolute right-2.5 flex items-center gap-1.5">
                 <span
@@ -8895,7 +8895,7 @@
 
   <div id="paymentConfirmModal"
     class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
-    <div class="bg-white w-full max-w-lg rounded-3xl p-6 sm:p-8 relative shadow-2xl space-y-5 border border-[#E5E7EB]">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8 relative shadow-2xl space-y-5 border border-[#E5E7EB]">
       <button onclick="closePaymentConfirmModal()"
         class="absolute top-4 right-4 text-[#4B5563] hover:text-[#111827] p-1.5 rounded-lg hover:bg-[#F3F4F6] transition-colors"
         aria-label="닫기">
@@ -8948,7 +8948,7 @@
       <div class="space-y-2 text-left pt-1">
         <label class="flex items-center gap-2 cursor-pointer">
           <input type="checkbox" id="agreePaymentTerms" class="w-4 h-4 text-teal-600 rounded border-gray-300 focus:ring-teal-500" checked />
-          <span class="text-xs text-gray-700 font-semibold">구매 조건 확인 및 결제 진행 동의 <span class="text-teal-600">(필수)</span></span>
+          <span class="text-xs text-gray-700 font-semibold">구매 조건 확인 및 단건 기간제 이용권 결제 동의 <span class="text-teal-600">(필수)</span></span>
         </label>
         <p class="text-[10px] text-gray-500 pl-6 leading-relaxed">
           상호: 실크로드OK마트 (PLAY온) | 대표자: 노춘월 | 사업자등록번호: 604-23-63640<br/>
@@ -17762,18 +17762,12 @@ window.PlayonAuth = (function () {
       m.classList.add('opacity-0', 'pointer-events-none');
     }
 
-    function getOrCreateAnonTrialToken() {
-      let token = localStorage.getItem('playon_anon_trial_token');
-      if (!token || token.length < 16) {
-        token = (window.crypto && typeof window.crypto.randomUUID === 'function')
-          ? window.crypto.randomUUID()
-          : ('anon_' + Date.now() + '_' + Math.random().toString(36).slice(2, 14));
-        localStorage.setItem('playon_anon_trial_token', token);
-      }
-      return token;
-    }
-
     function openTrialPasswordModal() {
+      if (!isUserLoggedIn()) {
+        showToast('로그인 후 실무자 무료 체험을 인증해주세요.', 'lock');
+        openLoginModal();
+        return;
+      }
       const modal = document.getElementById('trialPasswordModal');
       const input = document.getElementById('trialPasswordInput');
       const err = document.getElementById('trialModalErrorMsg');
@@ -17815,31 +17809,10 @@ window.PlayonAuth = (function () {
           throw new Error('인증 클라이언트가 초기화되지 않았습니다. 페이지를 새로고침해주세요.');
         }
 
-        // 서버 RPC 함수 호출: 로그인 회원은 기존 RPC, 비로그인 체험자는 익명 체험 세션 RPC 호출
-        let data, error;
-        if (isUserLoggedIn()) {
-          ({ data, error } = await client.rpc('verify_and_claim_field_trial', {
-            p_trial_password: password
-          }));
-        } else {
-          const anonToken = getOrCreateAnonTrialToken();
-          ({ data, error } = await client.rpc('verify_and_claim_anonymous_trial', {
-            p_trial_password: password,
-            p_session_token: anonToken
-          }));
-          if (!error && data && data.success) {
-            window.PlayonAuth = window.PlayonAuth || {};
-            window.PlayonAuth.anonTrial = {
-              is_paid: true,
-              plan: 'trial_72h',
-              plan_name: '현장 실무자 72시간 무료 체험',
-              status: 'active',
-              expires_at: data.expires_at,
-              hours_left: data.hours_left || 72,
-              is_field_trial: true
-            };
-          }
-        }
+        // 서버 RPC 함수 호출: 비밀번호 검증은 Supabase 서버에서만 수행됨
+        const { data, error } = await client.rpc('verify_and_claim_field_trial', {
+          p_trial_password: password
+        });
 
         if (error) {
           throw new Error(error.message || '체험권 인증 처리 중 오류가 발생했습니다.');
@@ -17910,7 +17883,7 @@ window.PlayonAuth = (function () {
       'play온.com',
       'www.play온.com'
     ].includes(window.location.hostname);
-    const TOSS_TEST_CLIENT_KEY = 'test_ck_D5GePWvyJnrK0W0k6q8gLzN97Eoq';
+    const TOSS_TEST_CLIENT_KEY = 'test_gck_ex6BJGQOVDP6pBPEj0wqVW4w2zNb';
     function isTossReviewAccount() {
       const u = getCurrentUserInfo();
       return !!(u && u.email && u.email.toLowerCase() === 'toss-review@playon-review.kr');
@@ -17978,16 +17951,6 @@ window.PlayonAuth = (function () {
           if (obj.email) return obj;
         }
       } catch (e) {}
-      if (window.PlayonAuth && window.PlayonAuth.anonTrial && window.PlayonAuth.anonTrial.is_paid) {
-        return {
-          id: null,
-          email: null,
-          name: '실무자 무료체험',
-          plan: 'trial_72h',
-          isFieldTrial: true,
-          hoursLeft: window.PlayonAuth.anonTrial.hours_left || 72
-        };
-      }
       return { id: null, email: null, name: '게스트' };
     }
 
@@ -17997,14 +17960,6 @@ window.PlayonAuth = (function () {
       if (window.PlayonAuth && window.PlayonAuth.currentUser) {
         const role = window.PlayonAuth.currentUser.role;
         if (role === 'super_admin' || role === 'admin' || role === 'operator' || role === 'pro') return true;
-      }
-
-      // 1-2) 서버 검증된 익명 72시간 무료체험 세션 허용 (이메일/회원가입 불필요)
-      if (window.PlayonAuth && window.PlayonAuth.anonTrial) {
-        const at = window.PlayonAuth.anonTrial;
-        if (at.is_paid === true && at.expires_at && new Date(at.expires_at).getTime() > Date.now()) {
-          return true;
-        }
       }
 
       // 2) 비로그인 상태는 로컬스토리지에 어떤 값이 있든 무조건 유료 차단 (보안 방어)
@@ -18103,8 +18058,8 @@ window.PlayonAuth = (function () {
     }
     window.closePaymentConfirmModal = closePaymentConfirmModal;
 
-    // 5. 토스페이먼츠 결제창 실행 (임의 승인 Fallback 완전 제거)
-    function executeTossPayment() {
+    // 5. 토스페이먼츠 결제창 실행 (toss-create-order 서버 주문 생성 + SDK v2 renderPaymentWindow)
+    async function executeTossPayment() {
       const termsCheck = document.getElementById('agreePaymentTerms');
       if (termsCheck && !termsCheck.checked) {
         alert('구매 조건 확인 및 결제 진행 동의(필수)에 체크해주세요.');
@@ -18113,10 +18068,7 @@ window.PlayonAuth = (function () {
 
       const planType = selectedPaymentPlan;
       const plan = TOSS_PAYMENTS_CONFIG.plans[planType] || TOSS_PAYMENTS_CONFIG.plans.monthly;
-      const orderId = `PLAYON_${planType.toUpperCase()}_${Date.now()}`;
       const user = getCurrentUserInfo();
-
-      closePaymentConfirmModal();
 
       if (typeof TossPayments !== 'function') {
         alert('토스페이먼츠 모듈을 불러오는 중입니다. 잠시 후 다시 시도해주세요.');
@@ -18131,25 +18083,58 @@ window.PlayonAuth = (function () {
           showToast('결제 서비스 준비 중입니다. (상용 키 미설정)', 'info');
           return;
         }
-        const tossPayments = TossPayments(activeClientKey);
-        tossPayments.requestPayment('카드', {
-          amount: plan.amount,
-          orderId: orderId,
-          orderName: plan.name,
-          customerName: user.name || 'PLAY온 회원',
-          customerEmail: user.email || 'customer@playon.kr',
-          successUrl: `${window.location.origin}${window.location.pathname}?payment=success&plan=${planType}&orderId=${orderId}&amount=${plan.amount}`,
-          failUrl: `${window.location.origin}${window.location.pathname}?payment=fail`
-        }).catch(function (error) {
-          if (error.code === 'USER_CANCEL') {
-            showToast('결제가 취소되었습니다.', 'info');
-          } else {
-            // [보안 수정] 오류 시 임의 승인 Fallback 절대 호출 금지
-            showToast(`결제 오류: ${error.message || '다시 시도해주세요.'}`, 'error');
-          }
+
+        const cfg = window.PLAYON_SUPABASE_CONFIG;
+        const sbClient = window.PlayonAuth?.getClient ? window.PlayonAuth.getClient() : null;
+        let token = '';
+        if (sbClient) {
+          const { data: sessData } = await sbClient.auth.getSession();
+          token = sessData?.session?.access_token || '';
+        }
+        if (!cfg?.url || !token) {
+          showToast('로그인 세션이 만료되었습니다. 다시 로그인해주세요.', 'error');
+          return;
+        }
+
+        const orderRes = await fetch(`${cfg.url}/functions/v1/toss-create-order`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ planType })
         });
-      } catch (err) {
-        showToast('결제창 실행 중 오류가 발생했습니다. 다시 시도해주세요.', 'error');
+        const orderData = await orderRes.json();
+        if (!orderRes.ok || !orderData.success) {
+          showToast(`주문 생성 오류: ${orderData.error || '잠시 후 다시 시도해주세요.'}`, 'error');
+          return;
+        }
+
+        closePaymentConfirmModal();
+
+        const tossPayments = TossPayments(activeClientKey);
+        const customerKey = user.id ? `playon_${user.id}` : TossPayments.ANONYMOUS;
+        const widgets = tossPayments.widgets({ customerKey });
+        await widgets.setAmount({ currency: 'KRW', value: orderData.amount });
+        const paymentWindow = await widgets.renderPaymentWindow({
+          orderName: orderData.planName || plan.name
+        });
+        paymentWindow.on('paymentRequest', async () => {
+          await widgets.requestPayment({
+            orderId: orderData.orderId,
+            orderName: orderData.planName || plan.name,
+            customerName: orderData.customerName || user.name || 'PLAY온 회원',
+            customerEmail: orderData.customerEmail || user.email || 'customer@playon.kr',
+            successUrl: `${window.location.origin}${window.location.pathname}?payment=success&plan=${planType}`,
+            failUrl: `${window.location.origin}${window.location.pathname}?payment=fail`
+          });
+        });
+      } catch (error) {
+        if (error && error.code === 'USER_CANCEL') {
+          showToast('결제가 취소되었습니다.', 'info');
+        } else {
+          showToast(`결제 오류: ${(error && error.message) || '다시 시도해주세요.'}`, 'error');
+        }
       }
     }
     window.executeTossPayment = executeTossPayment;
@@ -18178,7 +18163,12 @@ window.PlayonAuth = (function () {
 
         if (cfg && cfg.url) {
           try {
-            const token = window.PlayonAuth?.currentUser?.access_token || '';
+            const sbClient = window.PlayonAuth?.getClient ? window.PlayonAuth.getClient() : null;
+            let token = '';
+            if (sbClient) {
+              const { data: sessData } = await sbClient.auth.getSession();
+              token = sessData?.session?.access_token || '';
+            }
             const res = await fetch(`${cfg.url}/functions/v1/toss-confirm`, {
               method: 'POST',
               headers: {
@@ -18277,29 +18267,11 @@ window.PlayonAuth = (function () {
     }
     window.closePaymentSuccessModal = closePaymentSuccessModal;
 
-    // 8. PC/모바일 멀티 디바이스 실시간 멤버십 동기화 (익명 체험 세션 포함)
+    // 8. PC/모바일 멀티 디바이스 실시간 멤버십 동기화
     async function syncMembershipFromDatabase() {
+      if (!isUserLoggedIn()) return;
       const client = window.PlayonAuth?.getClient ? window.PlayonAuth.getClient() : null;
       if (!client) return;
-
-      if (!isUserLoggedIn()) {
-        const anonToken = localStorage.getItem('playon_anon_trial_token');
-        if (!anonToken) return;
-        try {
-          const { data, error } = await client.rpc('get_anonymous_trial_status', {
-            p_session_token: anonToken
-          });
-          if (!error && data) {
-            window.PlayonAuth = window.PlayonAuth || {};
-            window.PlayonAuth.anonTrial = data;
-            userState.isMember = !!(data.is_paid && data.expires_at && new Date(data.expires_at).getTime() > Date.now());
-            syncQuotaUI();
-          }
-        } catch (e) {
-          console.log('[익명 체험 DB 동기화 대기]', e);
-        }
-        return;
-      }
 
       try {
         const { data, error } = await client.rpc('get_my_membership_status');
