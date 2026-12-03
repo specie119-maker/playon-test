@@ -810,22 +810,6 @@
               </div>
             </div>
           </div>
-
-          <!-- 간소화된 1줄 추천 키워드 링크 (해시태그 알약 칩 제거 & 연한 회색 텍스트 링크 형태) -->
-          <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500 pt-0.5">
-            <span class="text-slate-400 font-medium">추천:</span>
-            <button type="button" onclick="filterByTag('노인장기요양')"
-              class="hover:text-primary transition-colors">노인장기요양</button>
-            <span class="text-slate-300">·</span>
-            <button type="button" onclick="filterByTag('상담일지')"
-              class="hover:text-primary transition-colors">상담일지</button>
-            <span class="text-slate-300">·</span>
-            <button type="button" onclick="filterByTag('설교프롬프트')"
-              class="hover:text-primary transition-colors">설교프롬프트</button>
-            <span class="text-slate-300">·</span>
-            <button type="button" onclick="navigateTab('tools')"
-              class="hover:text-primary transition-colors">도장생성기</button>
-          </div>
         </div>
       </div>
 
@@ -8957,15 +8941,15 @@
       <!-- 약관 동의 체크 -->
       <div class="space-y-2 text-left pt-1">
         <label class="flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" id="agreePaymentTerms" class="w-4 h-4 text-teal-600 rounded border-gray-300 focus:ring-teal-500" />
+          <input type="checkbox" id="agreePaymentTerms" onchange="window.handlePaymentTermsCheckbox(this)" class="w-4 h-4 text-teal-600 rounded border-gray-300 focus:ring-teal-500" />
           <span class="text-xs text-gray-700 font-semibold">구매 조건 및 이용약관·개인정보·환불정책 확인 후 결제 진행 동의 <span class="text-teal-600">(필수)</span></span>
         </label>
         <div class="flex flex-wrap gap-2 pl-6 text-[11px]">
-          <button type="button" onclick="openPolicyModal('terms', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">이용약관 보기</button>
+          <button type="button" id="pay-policy-btn-terms" onclick="openPolicyModal('terms', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">이용약관 보기</button>
           <span class="text-gray-300">|</span>
-          <button type="button" onclick="openPolicyModal('privacy', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">개인정보처리방침 보기</button>
+          <button type="button" id="pay-policy-btn-privacy" onclick="openPolicyModal('privacy', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">개인정보처리방침 보기</button>
           <span class="text-gray-300">|</span>
-          <button type="button" onclick="openPolicyModal('refund', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">환불·취소 정책 보기</button>
+          <button type="button" id="pay-policy-btn-refund" onclick="openPolicyModal('refund', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">환불·취소 정책 보기</button>
         </div>
         <p class="text-[10px] text-gray-500 pl-6 leading-relaxed">
           상호: 실크로드OK마트 (PLAY온) | 대표자: 노춘월 | 사업자등록번호: 604-23-63640<br/>
@@ -18033,7 +18017,7 @@ window.PlayonAuth = (function () {
       }
       closeMembershipModal();
       showToast('결제 서비스 준비 중입니다. (토스페이먼츠 심사진행 중)', 'info');
-      alert("결제 서비스 준비 중입니다.\n\n현재 토스페이먼츠 가맹점 심사가 진행 중입니다.\n심사 승인이 완료되는 대로 안전한 정기 결제 서비스가 정식 오픈될 예정입니다.");
+      alert("결제 서비스 준비 중입니다.\n\n현재 토스페이먼츠 가맹점 심사가 진행 중입니다.\n심사 승인이 완료되는 대로 안전한 기간제 이용권 결제 서비스가 정식 오픈될 예정입니다.");
     }
     window.requestMembershipPlan = requestMembershipPlan;
 
@@ -18052,6 +18036,8 @@ window.PlayonAuth = (function () {
 
       const termsCheck = document.getElementById('agreePaymentTerms');
       if (termsCheck) termsCheck.checked = false;
+      window._paymentPolicyAgreed = { terms: false, privacy: false, refund: false };
+      if (typeof window.syncPaymentPolicyButtonsUI === 'function') window.syncPaymentPolicyButtonsUI();
 
       if (modal) {
         modal.classList.remove('opacity-0', 'pointer-events-none');
@@ -27037,8 +27023,8 @@ ${bodyText}
   <!-- POLICY MODAL (이용가이드 / 이용약관 / 개인정보 / 환불정책)     -->
   <!-- ============================================================== -->
   <div id="policyModal" class="fixed inset-0 z-[70] bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-      <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between bg-gray-50">
+    <div style="max-height: 85vh; min-height: 0; display: flex; flex-direction: column;" class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div style="flex-shrink: 0;" class="px-6 py-4 border-b border-gray-200 flex items-center justify-between bg-gray-50">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-[20px] text-gray-700">policy</span>
           <h3 id="policyModalTitle" class="font-bold text-base sm:text-lg text-gray-900">PLAY온 정책 및 안내</h3>
@@ -27055,15 +27041,15 @@ ${bodyText}
         <button onclick="loadPolicy('refund')" id="policy-tab-refund" class="policy-tab-btn px-3 py-2 border-b-2 border-transparent text-gray-500 hover:text-black shrink-0 cursor-pointer">환불 및 취소 정책</button>
       </div>
 
-      <div class="p-6 overflow-y-auto flex-1 text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-wrap font-sans space-y-4" id="policyModalBody">
+      <div style="flex: 1 1 auto; overflow-y: auto; min-height: 0;" class="p-6 text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-wrap font-sans space-y-4" id="policyModalBody">
         로딩 중...
       </div>
 
-      <div class="px-6 py-3 border-t border-gray-200 bg-gray-50 flex items-center justify-between gap-2 text-xs text-gray-500">
+      <div style="flex-shrink: 0;" class="px-6 py-3 border-t border-gray-200 bg-gray-50 flex items-center justify-between gap-2 text-xs text-gray-500">
         <span>문의: specie119@gmail.com</span>
         <div class="flex items-center gap-2">
-          <button type="button" id="policyModalAgreeBtn" onclick="agreeCurrentPolicy()" class="hidden px-4 py-2 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white font-bold text-xs transition-colors cursor-pointer">동의합니다</button>
-          <button type="button" onclick="closePolicyModal()" class="px-4 py-2 rounded-lg bg-gray-900 hover:bg-black text-white font-bold text-xs transition-colors cursor-pointer">닫기</button>
+          <button type="button" id="policyModalAgreeBtn" onclick="agreeCurrentPolicy()" class="hidden whitespace-nowrap shrink-0 px-4 py-2 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white font-bold text-xs transition-colors cursor-pointer">동의합니다</button>
+          <button type="button" onclick="closePolicyModal()" class="whitespace-nowrap shrink-0 px-4 py-2 rounded-lg bg-gray-900 hover:bg-black text-white font-bold text-xs transition-colors cursor-pointer">닫기</button>
         </div>
       </div>
     </div>
@@ -27151,10 +27137,43 @@ ${bodyText}
       }
     };
 
+    window._paymentPolicyAgreed = { terms: false, privacy: false, refund: false };
+
+    window.syncPaymentPolicyButtonsUI = function() {
+      const map = { terms: '이용약관 보기', privacy: '개인정보처리방침 보기', refund: '환불·취소 정책 보기' };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById('pay-policy-btn-' + k);
+        if (!btn) return;
+        const ok = !!(window._paymentPolicyAgreed && window._paymentPolicyAgreed[k]);
+        btn.textContent = ok ? (map[k] + ' ✓') : map[k];
+      });
+    };
+
+    window.handlePaymentTermsCheckbox = function(el) {
+      if (!el || !el.checked) return;
+      const ag = window._paymentPolicyAgreed || { terms: false, privacy: false, refund: false };
+      const next = ['terms', 'privacy', 'refund'].find(k => !ag[k]);
+      if (next) {
+        el.checked = false;
+        showToast('이용약관·개인정보처리방침·환불정책을 확인 후 동의해 주세요.', 'info');
+        window.openPolicyModal(next, 'payment');
+      }
+    };
+
     window.agreeCurrentPolicy = function() {
       const t = window._currentPolicyType;
       const src = window._currentPolicySource;
       if (src === 'payment' || t === 'refund') {
+        if (!window._paymentPolicyAgreed) window._paymentPolicyAgreed = { terms: false, privacy: false, refund: false };
+        if (t === 'terms' || t === 'privacy' || t === 'refund') {
+          window._paymentPolicyAgreed[t] = true;
+        }
+        window.syncPaymentPolicyButtonsUI();
+        const next = ['terms', 'privacy', 'refund'].find(k => !window._paymentPolicyAgreed[k]);
+        if (next) {
+          window.openPolicyModal(next, 'payment');
+          return;
+        }
         const payChk = document.getElementById('agreePaymentTerms');
         if (payChk) payChk.checked = true;
       } else if (t === 'terms') {
