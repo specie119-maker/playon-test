@@ -8600,22 +8600,32 @@
           </div>
         </div>
 
-        <div class="p-3 bg-gray-50 rounded-xl space-y-2 text-xs border border-gray-200">
-          <label class="flex items-center gap-2 cursor-pointer font-medium text-gray-800">
-            <input id="auth-signup-terms" type="checkbox" required class="w-4 h-4 rounded text-[#0F766E] focus:ring-[#0F766E]" />
-            <span>[필수] 이용약관 동의</span>
+        <div class="p-3.5 bg-gray-50 rounded-xl space-y-2.5 text-xs border border-gray-200">
+          <label class="flex items-center gap-2 cursor-pointer font-bold text-gray-900 pb-2 border-b border-gray-200">
+            <input id="auth-signup-agree-all" type="checkbox" onchange="window.toggleAllSignupConsent(this.checked)" class="w-4 h-4 rounded text-[#0F766E] focus:ring-[#0F766E]" />
+            <span>전체 동의 (필수 및 선택 약관 모두 동의)</span>
           </label>
-          <label class="flex items-center gap-2 cursor-pointer font-medium text-gray-800">
-            <input id="auth-signup-privacy" type="checkbox" required class="w-4 h-4 rounded text-[#0F766E] focus:ring-[#0F766E]" />
-            <span>[필수] 개인정보 수집 및 이용 동의</span>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer text-gray-600">
-            <input id="auth-signup-marketing" type="checkbox" class="w-4 h-4 rounded text-[#0F766E] focus:ring-[#0F766E]" />
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer font-medium text-gray-800">
+              <input id="auth-signup-terms" type="checkbox" required onchange="window.syncSignupConsentUI()" class="w-4 h-4 rounded text-[#0F766E] focus:ring-[#0F766E]" />
+              <span><strong class="text-[#0F766E]">[필수]</strong> 이용약관 동의</span>
+            </label>
+            <button type="button" onclick="openPolicyModal('terms', 'signup')" class="text-[11px] font-bold text-[#0F766E] underline hover:text-[#0D625B] cursor-pointer shrink-0">전문 보기</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer font-medium text-gray-800">
+              <input id="auth-signup-privacy" type="checkbox" required onchange="window.syncSignupConsentUI()" class="w-4 h-4 rounded text-[#0F766E] focus:ring-[#0F766E]" />
+              <span><strong class="text-[#0F766E]">[필수]</strong> 개인정보 수집·이용 동의</span>
+            </label>
+            <button type="button" onclick="openPolicyModal('privacy', 'signup')" class="text-[11px] font-bold text-[#0F766E] underline hover:text-[#0D625B] cursor-pointer shrink-0">전문 보기</button>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer text-gray-600 pt-0.5">
+            <input id="auth-signup-marketing" type="checkbox" onchange="window.syncSignupConsentUI()" class="w-4 h-4 rounded text-[#0F766E] focus:ring-[#0F766E]" />
             <span>[선택] 이벤트 및 혜택 알림 수신 동의</span>
           </label>
         </div>
 
-        <button id="auth-signup-submit" type="submit"
+        <button id="auth-signup-submit" type="submit" disabled
           class="w-full min-h-[48px] rounded-xl bg-[#0F766E] hover:bg-[#0D625B] text-white font-bold text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
           회원가입 완료
         </button>
@@ -8947,9 +8957,16 @@
       <!-- 약관 동의 체크 -->
       <div class="space-y-2 text-left pt-1">
         <label class="flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" id="agreePaymentTerms" class="w-4 h-4 text-teal-600 rounded border-gray-300 focus:ring-teal-500" checked />
-          <span class="text-xs text-gray-700 font-semibold">구매 조건 확인 및 단건 기간제 이용권 결제 동의 <span class="text-teal-600">(필수)</span></span>
+          <input type="checkbox" id="agreePaymentTerms" class="w-4 h-4 text-teal-600 rounded border-gray-300 focus:ring-teal-500" />
+          <span class="text-xs text-gray-700 font-semibold">구매 조건 및 이용약관·개인정보·환불정책 확인 후 결제 진행 동의 <span class="text-teal-600">(필수)</span></span>
         </label>
+        <div class="flex flex-wrap gap-2 pl-6 text-[11px]">
+          <button type="button" onclick="openPolicyModal('terms', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">이용약관 보기</button>
+          <span class="text-gray-300">|</span>
+          <button type="button" onclick="openPolicyModal('privacy', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">개인정보처리방침 보기</button>
+          <span class="text-gray-300">|</span>
+          <button type="button" onclick="openPolicyModal('refund', 'payment')" class="text-teal-700 underline font-semibold hover:text-teal-900 cursor-pointer">환불·취소 정책 보기</button>
+        </div>
         <p class="text-[10px] text-gray-500 pl-6 leading-relaxed">
           상호: 실크로드OK마트 (PLAY온) | 대표자: 노춘월 | 사업자등록번호: 604-23-63640<br/>
           통신판매신고: 제 2026-화도수동-0512 호 | 구매안전서비스: 제 2026-1606296 호<br/>
@@ -17372,12 +17389,14 @@ window.PlayonAuth = (function () {
               data: {
                 display_name: name || email.split('@')[0],
                 terms_agreed: 'true',
+                terms_version: 'v1.0',
                 terms_agreed_at: nowIso,
                 privacy_agreed: 'true',
+                privacy_version: 'v1.0',
                 privacy_agreed_at: nowIso,
                 agreed_terms: true,
                 agreed_privacy: true,
-                marketing_agreed: (document.getElementById('auth-signup-marketing') || document.getElementById('auth-agree-marketing') || {}).checked || false
+                marketing_agreed: !!((document.getElementById('auth-signup-marketing') || document.getElementById('auth-agree-marketing') || {}).checked)
               }
             }
           });
@@ -18032,7 +18051,7 @@ window.PlayonAuth = (function () {
       if (amountEl) amountEl.textContent = plan.amount.toLocaleString('ko-KR') + '원';
 
       const termsCheck = document.getElementById('agreePaymentTerms');
-      if (termsCheck) termsCheck.checked = true;
+      if (termsCheck) termsCheck.checked = false;
 
       if (modal) {
         modal.classList.remove('opacity-0', 'pointer-events-none');
@@ -27017,7 +27036,7 @@ ${bodyText}
   <!-- ============================================================== -->
   <!-- POLICY MODAL (이용가이드 / 이용약관 / 개인정보 / 환불정책)     -->
   <!-- ============================================================== -->
-  <div id="policyModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+  <div id="policyModal" class="fixed inset-0 z-[70] bg-black/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
       <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between bg-gray-50">
         <div class="flex items-center gap-2">
@@ -27040,9 +27059,12 @@ ${bodyText}
         로딩 중...
       </div>
 
-      <div class="px-6 py-3 border-t border-gray-200 bg-gray-50 flex items-center justify-between text-xs text-gray-500">
+      <div class="px-6 py-3 border-t border-gray-200 bg-gray-50 flex items-center justify-between gap-2 text-xs text-gray-500">
         <span>문의: specie119@gmail.com</span>
-        <button onclick="closePolicyModal()" class="px-4 py-2 rounded-lg bg-gray-900 hover:bg-black text-white font-bold text-xs transition-colors cursor-pointer">닫기</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="policyModalAgreeBtn" onclick="agreeCurrentPolicy()" class="hidden px-4 py-2 rounded-lg bg-[#0F766E] hover:bg-[#0D625B] text-white font-bold text-xs transition-colors cursor-pointer">동의합니다</button>
+          <button type="button" onclick="closePolicyModal()" class="px-4 py-2 rounded-lg bg-gray-900 hover:bg-black text-white font-bold text-xs transition-colors cursor-pointer">닫기</button>
+        </div>
       </div>
     </div>
   </div>
@@ -27090,12 +27112,61 @@ ${bodyText}
       }
     };
 
-    window.openPolicyModal = function(type = 'terms') {
+    window.syncSignupConsentUI = function() {
+      const t = document.getElementById('auth-signup-terms');
+      const p = document.getElementById('auth-signup-privacy');
+      const m = document.getElementById('auth-signup-marketing');
+      const all = document.getElementById('auth-signup-agree-all');
+      const btn = document.getElementById('auth-signup-submit');
+      const tOk = !!(t && t.checked);
+      const pOk = !!(p && p.checked);
+      const mOk = !!(m && m.checked);
+      if (all) all.checked = (tOk && pOk && mOk);
+      if (btn) btn.disabled = !(tOk && pOk);
+    };
+
+    window.toggleAllSignupConsent = function(checked) {
+      ['auth-signup-terms', 'auth-signup-privacy', 'auth-signup-marketing'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = !!checked;
+      });
+      window.syncSignupConsentUI();
+    };
+
+    window._currentPolicyType = 'terms';
+    window._currentPolicySource = '';
+
+    window.openPolicyModal = function(type = 'terms', source = '') {
+      window._currentPolicyType = type;
+      window._currentPolicySource = source;
       const modal = document.getElementById('policyModal');
+      const agreeBtn = document.getElementById('policyModalAgreeBtn');
+      if (agreeBtn) {
+        const showAgree = (type === 'terms' || type === 'privacy' || type === 'refund' || source === 'signup' || source === 'payment');
+        agreeBtn.classList.toggle('hidden', !showAgree);
+      }
       if (modal) {
         modal.classList.remove('hidden');
         window.loadPolicy(type);
       }
+    };
+
+    window.agreeCurrentPolicy = function() {
+      const t = window._currentPolicyType;
+      const src = window._currentPolicySource;
+      if (src === 'payment' || t === 'refund') {
+        const payChk = document.getElementById('agreePaymentTerms');
+        if (payChk) payChk.checked = true;
+      } else if (t === 'terms') {
+        const el = document.getElementById('auth-signup-terms');
+        if (el) el.checked = true;
+        window.syncSignupConsentUI();
+      } else if (t === 'privacy') {
+        const el = document.getElementById('auth-signup-privacy');
+        if (el) el.checked = true;
+        window.syncSignupConsentUI();
+      }
+      window.closePolicyModal();
     };
 
     window.closePolicyModal = function() {
