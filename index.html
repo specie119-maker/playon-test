@@ -8141,7 +8141,7 @@
             요금제 안내
           </h1>
           <p class="text-xs sm:text-sm text-gray-600">
-            기관의 필요에 맞게 FREE, 월간, 연간 요금제를 선택하세요. (모든 요금 부가세 포함)
+            기관의 필요에 맞게 FREE, 30일, 365일 이용권을 선택하세요. (모든 요금 부가세 포함 · 자동결제 없음, 만료 후 FREE 전환)
           </p>
         </div>
 
@@ -8179,7 +8179,7 @@
             </div>
           </div>
 
-          <!-- 2. 월간 (월 29,000원) - Highlight -->
+          <!-- 2. 30일 이용권 (29,000원) - Highlight -->
           <div class="bg-white rounded-2xl border-2 border-black p-6 flex flex-col justify-between shadow-md relative group">
             <div
               class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#0F766E] text-white text-[11px] font-bold shadow-xs">
@@ -8187,10 +8187,10 @@
             </div>
             <div class="space-y-4">
               <div class="space-y-1">
-                <span class="text-xs font-bold text-[#0F766E] uppercase">기관 정기 구독</span>
-                <h3 class="text-xl font-bold text-gray-900">월간 요금제</h3>
+                <span class="text-xs font-bold text-[#0F766E] uppercase">단건 이용권 (자동결제 없음)</span>
+                <h3 class="text-xl font-bold text-gray-900">30일 이용권</h3>
                 <div class="text-3xl font-black text-gray-900">
-                  월 29,000원 <span class="text-xs font-normal text-gray-500">(부가세 포함)</span>
+                  29,000원 <span class="text-xs font-normal text-gray-500">(30일 / 부가세 포함)</span>
                 </div>
               </div>
               <ul class="space-y-2.5 text-xs sm:text-sm text-gray-700 pt-2 border-t border-gray-100">
@@ -8219,12 +8219,12 @@
             <div class="pt-6">
               <button onclick="requestMembershipPlan('monthly', 29000)"
                 class="w-full py-3 rounded-xl bg-[#242424] hover:bg-black text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
-                월간 요금제 신청 (29,000원)
+                30일 이용권 결제 (29,000원)
               </button>
             </div>
           </div>
 
-          <!-- 3. 연간 (연 330,000원) -->
+          <!-- 3. 365일 이용권 (330,000원) -->
           <div class="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs hover:border-gray-400 transition-all relative">
             <div
               class="absolute -top-3 right-6 px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-bold shadow-xs">
@@ -8232,16 +8232,16 @@
             </div>
             <div class="space-y-4">
               <div class="space-y-1">
-                <span class="text-xs font-bold text-amber-600 uppercase">12개월 연간 플랜</span>
-                <h3 class="text-xl font-bold text-gray-900">연간 요금제</h3>
+                <span class="text-xs font-bold text-amber-600 uppercase">단건 이용권 (자동결제 없음)</span>
+                <h3 class="text-xl font-bold text-gray-900">365일 이용권</h3>
                 <div class="text-3xl font-black text-gray-900">
-                  연 330,000원 <span class="text-xs font-normal text-gray-500">(부가세 포함)</span>
+                  330,000원 <span class="text-xs font-normal text-gray-500">(365일 / 부가세 포함)</span>
                 </div>
               </div>
               <ul class="space-y-2.5 text-xs sm:text-sm text-gray-600 pt-2 border-t border-gray-100">
                 <li class="flex items-center gap-2">
                   <span class="material-symbols-outlined text-[17px] text-amber-600 font-bold">check</span>
-                  <strong>월간 요금제와 동일한 전 기능 제공</strong>
+                  <strong>30일 이용권과 동일한 전 기능 제공</strong>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="material-symbols-outlined text-[17px] text-amber-600 font-bold">check</span>
@@ -8249,7 +8249,7 @@
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="material-symbols-outlined text-[17px] text-amber-600 font-bold">check</span>
-                  <span class="font-bold text-gray-900">월간 12회 결제 대비 18,000원 할인</span>
+                  <span class="font-bold text-gray-900">30일 이용권 12회 결제 대비 18,000원 할인</span>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="material-symbols-outlined text-[17px] text-amber-600 font-bold">check</span>
@@ -8260,7 +8260,7 @@
             <div class="pt-6">
               <button onclick="requestMembershipPlan('yearly', 330000)"
                 class="w-full py-3 rounded-xl bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs sm:text-sm font-bold transition-all shadow-2xs cursor-pointer">
-                연간 요금제 신청 (330,000원)
+                365일 이용권 결제 (330,000원)
               </button>
             </div>
           </div>
@@ -8721,7 +8721,7 @@
     </div>
   </div>
 
-  <!-- B. PLAY온 공식 정기 이용권 모달 -->
+  <!-- B. PLAY온 공식 기간제 이용권 모달 -->
   <div id="membershipModal"
     class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-200">
     <div
@@ -8738,7 +8738,7 @@
           <span class="material-symbols-outlined text-[30px] text-[#F3F4F6]">workspace_premium</span>
         </div>
         <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 text-[#0F766E] text-xs font-bold border border-teal-200">PLAY온 공식 멤버십</span>
-        <h3 class="font-headline font-bold text-2xl text-[#111827]">정기 이용권 안내</h3>
+        <h3 class="font-headline font-bold text-2xl text-[#111827]">기간제 이용권 안내</h3>
         <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
           장기요양기관 돌봄·행정·홍보의 모든 기능을 제한 없이 이용하세요.
         </p>
@@ -8765,10 +8765,10 @@
         <div class="p-4 rounded-2xl bg-[#F8F9FA] border-2 border-[#0F766E] flex flex-col justify-between relative shadow-xs">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-[#0F766E]">월간 정기구독</span>
+              <span class="text-xs font-bold text-[#0F766E]">30일 단건 이용권</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">추천</span>
             </div>
-            <div class="text-xl font-black text-gray-900">월 29,000원</div>
+            <div class="text-xl font-black text-gray-900">29,000원</div>
             <div class="text-[11px] text-gray-500">부가세 포함 / 1개월 이용</div>
             <ul class="text-[11px] text-gray-600 space-y-1 pt-2 border-t border-gray-200">
               <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-teal-700">check</span> 10종 서식 자동생성 무제한</li>
@@ -8778,7 +8778,7 @@
           </div>
           <button onclick="requestMembershipPlan('monthly', 29000)"
             class="mt-4 w-full py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#0D625B] text-white text-xs font-bold transition-all shadow-xs cursor-pointer">
-            월간 이용권 선택
+            30일 이용권 선택
           </button>
         </div>
 
@@ -8786,20 +8786,20 @@
         <div class="p-4 rounded-2xl bg-[#F8F9FA] border border-gray-200 flex flex-col justify-between relative shadow-xs hover:border-amber-400 transition-colors">
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-amber-700">연간 12개월 플랜</span>
+              <span class="text-xs font-bold text-amber-700">365일 단건 이용권</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">1.8만원 할인</span>
             </div>
-            <div class="text-xl font-black text-gray-900">연 330,000원</div>
+            <div class="text-xl font-black text-gray-900">330,000원</div>
             <div class="text-[11px] text-gray-500">부가세 포함 / 12개월 이용</div>
             <ul class="text-[11px] text-gray-600 space-y-1 pt-2 border-t border-gray-200">
-              <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-amber-700">check</span> 월간 요금제 동일 전 기능</li>
+              <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-amber-700">check</span> 30일 이용권 동일 전 기능</li>
               <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-amber-700">check</span> 12개월 안정적 이용 보장</li>
               <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-amber-700">check</span> 기관 예산 회계처리 최적화</li>
             </ul>
           </div>
           <button onclick="requestMembershipPlan('yearly', 330000)"
             class="mt-4 w-full py-2.5 rounded-xl bg-[#242424] hover:bg-black text-white text-xs font-bold transition-all shadow-xs cursor-pointer">
-            연간 이용권 선택
+            365일 이용권 선택
           </button>
         </div>
       </div>
@@ -8924,7 +8924,7 @@
       <div class="bg-[#F9FAFB] rounded-2xl p-4 sm:p-5 border border-gray-200/80 space-y-3">
         <div class="flex justify-between items-center pb-2.5 border-b border-gray-200">
           <span class="text-xs text-gray-500 font-semibold">선택 상품</span>
-          <span id="confirm-plan-name" class="text-sm font-bold text-gray-900">PLAY온 월간 정기 이용권</span>
+          <span id="confirm-plan-name" class="text-sm font-bold text-gray-900">PLAY온 30일 이용권</span>
         </div>
         <div class="flex justify-between items-center pb-2.5 border-b border-gray-200">
           <span class="text-xs text-gray-500 font-semibold">이용 기간</span>
@@ -8950,7 +8950,7 @@
           <span>토스페이먼츠(Toss Payments) 테스트 결제 안내</span>
         </div>
         <p class="text-[11px] text-amber-700 leading-relaxed">
-          본 결제는 테스트 가맹점 환경으로 실제 카드 대금이 청구되지 않습니다. 카드번호 및 가상 결제를 안심하고 테스트하실 수 있습니다.
+          본 이용권은 자동결제가 없는 단건 결제 상품이며, 이용기간 만료 후 FREE로 전환되어 재이용 시 직접 결제합니다. (테스트 가맹점 환경으로 실제 카드 대금은 청구되지 않습니다.)
         </p>
       </div>
 
@@ -9007,7 +9007,7 @@
       <div class="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-200 text-left text-xs space-y-2">
         <div class="flex justify-between">
           <span class="text-gray-500 font-medium">결제 이용권:</span>
-          <span id="success-modal-plan" class="font-bold text-gray-900">월간 정기 이용권</span>
+          <span id="success-modal-plan" class="font-bold text-gray-900">30일 이용권</span>
         </div>
         <div class="flex justify-between">
           <span class="text-gray-500 font-medium">결제 승인 금액:</span>
@@ -9310,7 +9310,7 @@
           if (u.plan === 'trial_72h' || u.isFieldTrial) {
             badge.textContent = '실무자 72h 무료체험 (' + (u.hoursLeft || 72) + '시간 남음)';
           } else {
-            badge.textContent = '정기 이용권: 무제한';
+            badge.textContent = '기간제 이용권: 무제한';
           }
         } else {
           badge.textContent = '무료 회원';
@@ -9325,7 +9325,7 @@
           if (u.plan === 'trial_72h' || u.isFieldTrial) {
             homeStatus.textContent = '현장 실무자 72시간 무료 체험 중: 전 기능 무제한 이용';
           } else {
-            homeStatus.textContent = '정기 이용권 회원: 무제한 이용';
+            homeStatus.textContent = '기간제 이용권 회원: 무제한 이용';
           }
         } else {
           homeStatus.textContent = '무료 회원: 상담일지·색칠하기 무료 제공';
@@ -9336,7 +9336,7 @@
       const inspText = document.getElementById('inspector-quota-text');
       const inspBar = document.getElementById('inspector-quota-bar');
       if (inspText) {
-        inspText.textContent = isPaidUser() ? '무제한 (정기 이용권)' : '무료 회원 (기본 서식/색칠)';
+        inspText.textContent = isPaidUser() ? '무제한 (기간제 이용권)' : '무료 회원 (기본 서식/색칠)';
       }
       if (inspBar) {
         inspBar.style.width = isPaidUser() ? '100%' : '30%';
@@ -9361,7 +9361,7 @@
     function handleQuotaDownload(filename) {
       if (isPaidUser()) {
         triggerFileDownload(filename);
-        showToast('정기 이용권 전용 다운로드가 시작되었습니다.', 'verified');
+        showToast('기간제 이용권 전용 다운로드가 시작되었습니다.', 'verified');
         return;
       }
       openMembershipModal();
@@ -18048,7 +18048,7 @@ window.PlayonAuth = (function () {
       plans: {
         monthly: {
           id: 'monthly',
-          name: 'PLAY온 월간 정기 이용권',
+          name: 'PLAY온 30일 이용권',
           period: '1개월 (30일 무제한)',
           days: 30,
           amount: 29000,
@@ -18056,7 +18056,7 @@ window.PlayonAuth = (function () {
         },
         yearly: {
           id: 'yearly',
-          name: 'PLAY온 연간 정기 이용권',
+          name: 'PLAY온 365일 이용권',
           period: '12개월 (365일 무제한)',
           days: 365,
           amount: 330000,
@@ -18395,7 +18395,7 @@ window.PlayonAuth = (function () {
       if (modal) {
         modal.classList.add('opacity-0', 'pointer-events-none');
       }
-      showToast('🎉 PLAY온 정기 이용권이 정상 활성화되었습니다!', 'verified');
+      showToast('🎉 PLAY온 기간제 이용권이 정상 활성화되었습니다!', 'verified');
     }
     window.closePaymentSuccessModal = closePaymentSuccessModal;
 
