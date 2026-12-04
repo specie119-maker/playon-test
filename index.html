@@ -8489,6 +8489,22 @@
       <!-- 상태 / 오류 / 인증 안내 배너 -->
       <div id="auth-status-banner" class="hidden p-3 rounded-xl text-xs font-semibold leading-relaxed" role="alert"></div>
 
+      <!-- 토스페이먼츠 심사 전용 간편 로그인 패널 (?toss_review= 링크 접속 시에만 표시) -->
+      <div id="toss-review-login-panel" class="hidden p-4 rounded-2xl border-2 border-[#0F766E]/30 bg-teal-50/70 space-y-2.5">
+        <div class="flex items-center gap-2 text-[#0F766E] font-extrabold text-sm">
+          <span class="material-symbols-outlined text-[20px]">verified_user</span>
+          <span>토스페이먼츠 심사 전용 간편 로그인</span>
+        </div>
+        <p class="text-xs text-gray-700 leading-relaxed">
+          심사용 계정(<strong class="font-bold">toss-review@playon-review.kr</strong>)으로 비밀번호 입력 없이 안전하게 로그인합니다.
+          <span id="toss-review-expiry-text" class="block text-[11px] text-gray-500 mt-0.5"></span>
+        </p>
+        <button id="toss-review-login-btn" type="button" onclick="window.PlayonAuth.handleTossReviewLogin()"
+          class="w-full min-h-[44px] rounded-xl bg-[#0F766E] hover:bg-[#0D625B] text-white font-bold text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+          심사 계정으로 간편 로그인
+        </button>
+      </div>
+
       <!-- 1) 로그인 화면 -->
       <form id="auth-view-login" onsubmit="window.PlayonAuth.handleLogin(event)" class="space-y-3">
         <div>
@@ -17716,6 +17732,126 @@ window.PlayonAuth = (function () {
             showBanner('복구 인증 세션이 만료되었거나 유효하지 않습니다. 아래에서 재설정 메일을 다시 요청해 주세요.', 'error');
           }
         }
+
+        await checkTossReviewLink();
+      }
+
+      async function checkTossReviewLink() {
+        const panel = document.getElementById('toss-review-login-panel');
+        const expiryEl = document.getElementById('toss-review-expiry-text');
+        const urlParams = new URLSearchParams(window.location.search);
+        let token = (urlParams.get('toss_review') || '').trim();
+        let openedFromUrl = false;
+        if (token) {
+          openedFromUrl = true;
+          try { sessionStorage.setItem('playon_toss_review_token', token); } catch (e) {}
+        } else {
+          try { token = (sessionStorage.getItem('playon_toss_review_token') || '').trim(); } catch (e) {}
+        }
+        if (!token) {
+          if (panel) panel.classList.add('hidden');
+          return;
+        }
+
+        const cfg = window.PLAYON_SUPABASE_CONFIG || {};
+        if (!cfg.url || !cfg.anonKey) return;
+
+        try {
+          const resp = await fetch(cfg.url + '/functions/v1/toss-review-login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': cfg.anonKey,
+              'Authorization': 'Bearer ' + cfg.anonKey
+            },
+            body: JSON.stringify({ token: token, action: 'status' })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.valid) {
+            try { sessionStorage.removeItem('playon_toss_review_token'); } catch (e) {}
+            if (panel) panel.classList.add('hidden');
+            if (openedFromUrl) {
+              openLoginModal('login');
+              showBanner(data.error || '유효하지 않거나 만료/폐기된 심사 접속 링크입니다.', 'error');
+            }
+            return;
+          }
+
+          if (panel) panel.classList.remove('hidden');
+          if (expiryEl && data.expires_at) {
+            const expDate = new Date(data.expires_at);
+            expiryEl.textContent = '링크 유효기간: ' + expDate.toLocaleDateString('ko-KR') + ' 까지';
+          }
+          if (openedFromUrl && !currentUser) {
+            openLoginModal('login');
+          }
+        } catch (err) {
+          if (panel) panel.classList.add('hidden');
+        }
+      }
+
+      async function handleTossReviewLogin() {
+        hideBanner();
+        const client = getClient();
+        const cfg = window.PLAYON_SUPABASE_CONFIG || {};
+        if (!client || !cfg.url || !cfg.anonKey) {
+          showBanner('인증 서버가 아직 연결되지 않았습니다.', 'error');
+          return;
+        }
+        const urlParams = new URLSearchParams(window.location.search);
+        let token = (urlParams.get('toss_review') || '').trim();
+        if (!token) {
+          try { token = (sessionStorage.getItem('playon_toss_review_token') || '').trim(); } catch (e) {}
+        }
+        if (!token) {
+          showBanner('심사 전용 접속 토큰을 찾을 수 없습니다.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('toss-review-login-btn');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = '심사 계정 로그인 중...';
+        }
+        try {
+          const resp = await fetch(cfg.url + '/functions/v1/toss-review-login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': cfg.anonKey,
+              'Authorization': 'Bearer ' + cfg.anonKey
+            },
+            body: JSON.stringify({ token: token, action: 'login' })
+          });
+          const resData = await resp.json().catch(() => ({}));
+          if (!resp.ok || !resData.token_hash) {
+            showBanner(resData.error || '심사 전용 로그인 링크가 만료되었거나 폐기되었습니다.', 'error');
+            return;
+          }
+
+          const { data, error } = await client.auth.verifyOtp({
+            token_hash: resData.token_hash,
+            type: 'magiclink'
+          });
+          if (error || !data || !data.user) {
+            showBanner('심사 계정 세션 생성에 실패했습니다: ' + (error ? error.message : '알 수 없는 오류'), 'error');
+            return;
+          }
+
+          currentUser = data.user;
+          userState.isLoggedIn = true;
+          syncAuthUI();
+          await syncAdminMenuUI();
+          closeLoginModal();
+          showToast((currentUser.email || '심사자') + '님, 환영합니다!', 'login');
+        } catch (err) {
+          showBanner('심사 로그인 처리 중 오류가 발생했습니다: ' + (err && err.message ? err.message : ''), 'error');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = '심사 계정으로 간편 로그인';
+          }
+        }
       }
 
       
@@ -17737,6 +17873,7 @@ window.PlayonAuth = (function () {
         switchMode: switchMode,
         showBanner: showBanner,
         handleLogin: handleLogin,
+        handleTossReviewLogin: handleTossReviewLogin,
         handleSignup: handleSignup,
         handleResetPassword: handleResetPassword,
         handleUpdatePassword: handleUpdatePassword,
